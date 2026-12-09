@@ -1,0 +1,10 @@
+NEW QUESTION 3 AWS Elastic Load Balancer supports SSL termination. 
+A. Tru
+B. For specific availability zones only.
+C. False D. Tru
+E. For specific regions only
+F. Tru 
+G. For all regions 
+Answer: D
+ Explanation: 
+You can configure your load balancer in ELB (Elastic Load Balancing) to use a SSL certificate in order to improve your system security.The load balancer uses the certificate to terminate and then decrypt requests before sending them to the back-end instances. Elastic Load Balancing uses AWS Identity and Access Management (IAM) to upload your certificate to your load balancer. Reference: http://docs.aws.amazon.com/EIasticLoadBaIancing/latest/DeveIoperGuide/US_SettingUpLoadBaIancerH TTPS.htmI
