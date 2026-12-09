@@ -1,0 +1,201 @@
+✅ 1️⃣ Creating CompletableFuture
+✔ completedFuture(value)
+
+Creates an already-completed future.
+
+CompletableFuture<Integer> cf = CompletableFuture.completedFuture(10);
+
+✔ supplyAsync(Supplier)
+
+Runs async task that returns a value.
+
+CompletableFuture<Integer> cf = CompletableFuture.supplyAsync(() -> 10);
+
+✔ runAsync(Runnable)
+
+Runs async task with NO return value.
+
+CompletableFuture<Void> cf = CompletableFuture.runAsync(() -> System.out.println("Run"));
+
+✔ supplyAsync/runAsync with custom executor
+
+Use custom thread pool.
+
+CompletableFuture.supplyAsync(() -> 10, executor);
+
+✅ 2️⃣ Chaining (Next stages)
+✔ thenApply(fn)
+
+Transform result (sync).
+
+cf.thenApply(x -> x * 2);
+
+✔ thenApplyAsync(fn)
+
+Transform result (async, different thread).
+
+cf.thenApplyAsync(x -> x * 2);
+
+✔ thenAccept(consumer)
+
+Use the result but return nothing.
+
+cf.thenAccept(System.out::println);
+
+✔ thenAcceptAsync(consumer)
+
+Use result asynchronously.
+
+cf.thenAcceptAsync(System.out::println);
+
+✔ thenRun(runnable)
+
+Run action after completion (no input, no output).
+
+cf.thenRun(() -> System.out.println("Done"));
+
+✔ thenRunAsync(runnable)
+
+Same but async.
+
+cf.thenRunAsync(() -> System.out.println("Done"));
+
+✅ 3️⃣ Combining Futures
+✔ thenCombine(f2, (a, b) -> …)
+
+Combine two independent results.
+
+f1.thenCombine(f2, (a, b) -> a + b);
+
+✔ thenAcceptBoth(f2, (a, b) -> …)
+
+Consume two results, no return.
+
+f1.thenAcceptBoth(f2, (a, b) -> System.out.println(a + b));
+
+✔ runAfterBoth(f2, runnable)
+
+Run after both complete.
+
+f1.runAfterBoth(f2, () -> System.out.println("Both done"));
+
+✔ runAfterEither(f2, runnable)
+
+Run when either one completes.
+
+f1.runAfterEither(f2, () -> System.out.println("One done"));
+
+✔ applyToEither(f2, fn)
+
+Use the first result.
+
+f1.applyToEither(f2, x -> x * 2);
+
+✅ 4️⃣ Composition
+✔ thenCompose(fn)
+
+Chain dependent async tasks (flatMap).
+
+cf.thenCompose(x -> CompletableFuture.supplyAsync(() -> x * 2));
+
+✅ 5️⃣ Multiple Futures
+✔ allOf(f1, f2, …)
+
+Wait for all futures.
+
+CompletableFuture<Void> all = CompletableFuture.allOf(f1, f2);
+
+✔ anyOf(f1, f2, …)
+
+Complete when any one completes.
+
+CompletableFuture<Object> first = CompletableFuture.anyOf(f1, f2);
+
+✅ 6️⃣ Exception Handling
+✔ exceptionally(fn)
+
+Recover with fallback value on error.
+
+cf.exceptionally(ex -> 0);
+
+✔ handle((result, ex) -> …)
+
+Handle both success and failure.
+
+cf.handle((res, ex) -> ex != null ? 0 : res);
+
+✔ whenComplete((result, ex) -> …)
+
+Run side-effect after completion (does NOT change result).
+
+cf.whenComplete((res, ex) -> System.out.println(res));
+
+✅ 7️⃣ Manually Completing Future
+✔ complete(value)
+
+Manually complete future with value.
+
+cf.complete(20);
+
+✔ completeExceptionally(ex)
+
+Manually fail the future.
+
+cf.completeExceptionally(new RuntimeException());
+
+✔ completeAsync(Supplier)
+
+Complete the future asynchronously.
+
+cf.completeAsync(() -> "Hello");
+
+✅ 8️⃣ Timeout Methods (Java 9+)
+✔ orTimeout(seconds)
+
+Timeout → exception.
+
+cf.orTimeout(3, TimeUnit.SECONDS);
+
+✔ completeOnTimeout(defaultValue, seconds)
+
+Timeout → return default value.
+
+cf.completeOnTimeout("default", 2, TimeUnit.SECONDS);
+
+✅ 9️⃣ Cancelling
+✔ cancel(true/false)
+
+Cancel computation.
+
+cf.cancel(true);
+
+✅ 🔟 Blocking Methods (not preferred)
+✔ get()
+
+Waits + throws checked exception.
+
+cf.get();
+
+✔ join()
+
+Waits + throws unchecked exception.
+
+cf.join();
+
+⭐ FINAL ONE-PAGE CHEAT SHEET (Most Rememberable)
+Category	Method	One-line Use
+Create	supplyAsync	Run async task with return value
+	runAsync	Run async task without return
+Chain	thenApply	Transform result (sync)
+	thenApplyAsync	Transform async (different thread)
+	thenAccept	Consume result
+	thenRun	Run next task without needing result
+Compose	thenCompose	Chain dependent async tasks
+Combine	thenCombine	Merge two results
+	allOf	Wait for all
+	anyOf	First-to-finish
+Error	exceptionally	Fallback value on error
+	handle	Handle success + failure
+Manual	complete	Complete future manually
+Timeout	orTimeout	Timeout → exception
+	completeOnTimeout	Timeout → default value

@@ -1,0 +1,180 @@
+Definition of streams
+
+Stream creation (from collections, arrays, files, generators)
+
+Types of streams (sequential, parallel)
+
+Stream pipeline structure (source → intermediate operations → terminal operations)
+
+Intermediate operations (map, filter, distinct, sorted, peek, limit, skip, flatMap)
+
+Terminal operations (forEach, collect, reduce, count, min, max, anyMatch, allMatch, noneMatch, findFirst, findAny, toArray)
+
+Collectors (toList, toSet, toMap, joining, groupingBy, partitioningBy, counting, summing, averaging, mapping, reducing, collectingAndThen)
+
+Primitive streams (IntStream, LongStream, DoubleStream)
+
+Stream to primitive conversions (mapToInt, mapToLong, mapToDouble)
+
+Primitive to object conversions (boxed)
+
+Optional results from streams (Optional, OptionalInt, OptionalDouble, OptionalLong)
+
+Short‑circuiting operations (limit, findFirst, anyMatch, noneMatch, allMatch)
+
+Infinite streams (Stream.generate, Stream.iterate)
+
+Parallel streams (parallelStream, parallel())
+
+Performance considerations of parallel streams
+
+Stream ordering and stability
+
+Stateful vs stateless operations
+
+Side effects in streams (avoid, use peek carefully)
+
+Stream reuse limitation (cannot reuse once consumed)
+
+Exception handling in streams
+
+Combining streams (concat, flatMap)
+
+Stream reduction (reduce, collect)
+
+Stream mapping and transformation
+
+Stream filtering and slicing
+
+Stream sorting (sorted, Comparator)
+
+Stream grouping and aggregation
+
+Stream partitioning
+
+Stream joining (Collectors.joining)
+
+Stream statistics (summaryStatistics)
+
+Stream with files (Files.lines, Files.list)
+
+Stream with I/O and NIO
+
+Stream with dates and ranges (LocalDate, IntStream.range)
+
+Stream debugging (peek)
+
+Stream best practices (immutability, readability, avoiding side effects)
+
+Limitations of streams (single use, debugging difficulty, overhead in small collections)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. Introduction to Streams
+Purpose and benefits of Streams
+
+What streams are (concept vs collections)
+
+Difference between streams and collections
+
+Stream pipeline (source → intermediate ops → terminal ops)
+
+2. Stream Creation
+From Collections (stream(), parallelStream())
+
+From Arrays (Arrays.stream())
+
+Using Stream.of()
+
+Infinite streams (Stream.generate(), Stream.iterate())
+
+File I/O streams (Files.lines())
+
+3. Types of Streams
+Object streams (Stream<T>)
+
+Primitive streams (IntStream, LongStream, DoubleStream)
+
+Sequential vs Parallel streams
+
+4. Intermediate Operations (Lazy)
+filter, map, mapToInt, mapToLong, mapToDouble, flatMap, flatMapToInt, flatMapToLong, flatMapToDouble, distinct, sorted, limit, skip, peek, mapToObj, boxed, asDoubleStream, asLongStream, and concat.
+
+5. Terminal Operations (Trigger Execution)
+forEach(), forEachOrdered()
+
+toArray()
+
+collect() (Collectors API)
+
+reduce()
+
+count()
+
+min(), max()
+
+findFirst(), findAny()
+
+anyMatch(), allMatch(), noneMatch()
+
+6. Collectors API (java.util.stream.Collectors)
+toList(), toSet(), toMap()
+
+joining()
+
+groupingBy() and partitioningBy()
+
+summarizingInt(), averagingInt()
+
+mapping(), reducing()
+
+Custom collectors
+
+7. Advanced Concepts
+Lazy evaluation
+
+Short-circuiting operations
+
+Stateful vs stateless operations
+
+Parallel streams and ForkJoinPool
+
+Spliterator (how streams traverse data)
+
+Performance considerations
+
+Ordering and thread-safety issues
+
+8. Special Topics
+Stream vs Optional
+
+Stream vs Iterator
+
+Debugging streams (peek())
+
+Best practices and anti-patterns
+
+Common pitfalls (e.g., reusing streams, side effects)
+
+9. Real-world Use Cases
+Data filtering and transformation
+
+Aggregation and statistics
+
+Grouping and partitioning
+
+Parallel data processing

@@ -1,0 +1,272 @@
+🧩 1. Core Language Features
+1.1 Lambda Expressions
+
+Syntax and structure of lambda expressions
+
+Functional interfaces and target typing
+
+Capturing variables (effectively final variables)
+
+Method references and constructor references
+
+Scope and access rules
+
+1.2 Functional Interfaces
+
+Definition (@FunctionalInterface annotation)
+
+Built-in functional interfaces in java.util.function:
+
+Predicate<T>
+
+Function<T, R>
+
+Consumer<T>
+
+Supplier<T>
+
+UnaryOperator<T>
+
+BinaryOperator<T>
+
+BiFunction<T, U, R>
+
+BiConsumer<T, U>
+
+BiPredicate<T, U>
+
+Custom functional interfaces
+
+1.3 Method References
+
+Types:
+
+Reference to a static method
+
+Reference to an instance method of a particular object
+
+Reference to an instance method of an arbitrary object of a particular type
+
+Reference to a constructor
+
+Syntax and examples
+
+1.4 Default and Static Methods in Interfaces
+
+Motivation and purpose
+
+Syntax (default and static keywords)
+
+Multiple inheritance conflict resolution
+
+Usage examples
+
+🔁 2. Streams API (java.util.stream)
+2.1 Introduction
+
+Purpose and benefits of Streams
+
+Streams vs Collections
+
+Stream pipeline (source → intermediate ops → terminal ops)
+
+
+2.2 Stream Creation
+
+From Collections
+
+From Arrays
+
+Using Stream.of(), Stream.generate(), Stream.iterate()
+
+File I/O streams (via Files.lines())
+
+2.3 Intermediate Operations
+
+filter(), map(), flatMap()
+
+distinct(), sorted(), peek()
+
+limit(), skip()
+
+2.4 Terminal Operations
+
+forEach(), forEachOrdered()
+
+toArray(), collect()
+
+reduce()
+
+count(), min(), max()
+
+anyMatch(), allMatch(), noneMatch()
+
+findFirst(), findAny()
+
+2.5 Collectors (java.util.stream.Collectors)
+
+toList(), toSet(), toMap()
+
+joining()
+
+groupingBy() and partitioningBy()
+
+mapping(), reducing()
+
+Custom collectors
+
+2.6 Parallel Streams
+
+Creating parallel streams
+
+Performance considerations
+
+Ordering and thread-safety issues
+
+📅 3. New Date and Time API (java.time)
+3.1 Core Classes
+
+LocalDate, LocalTime, LocalDateTime
+
+ZonedDateTime, OffsetDateTime, OffsetTime
+
+Instant
+
+Period and Duration
+
+ZoneId, ZoneOffset, Clock
+
+3.2 Formatting and Parsing
+
+DateTimeFormatter
+
+Predefined formatters and custom patterns
+
+3.3 Temporal Adjusters and Queries
+
+TemporalAdjuster and built-in adjusters (firstDayOfMonth, etc.)
+
+Custom adjusters
+
+3.4 Backward Compatibility
+
+Conversion between old (java.util.Date, Calendar) and new APIs
+
+🧠 4. Optional Class (java.util.Optional)
+
+Purpose (null-safety and avoiding NullPointerException)
+
+Methods:
+
+of(), ofNullable(), empty()
+
+isPresent(), ifPresent(), orElse(), orElseGet(), orElseThrow()
+
+map(), flatMap(), filter()
+
+⚙️ 5. Java 8 Enhancements in Collections Framework
+
+forEach() method added to Iterable
+
+removeIf(), replaceAll(), and sort() methods
+
+Stream support for collections (stream() and parallelStream())
+
+Map enhancements:
+
+forEach()
+
+getOrDefault()
+
+putIfAbsent()
+
+compute(), computeIfAbsent(), computeIfPresent()
+
+merge()
+
+replace()
+
+🚀 6. Concurrency Enhancements
+
+CompletableFuture (java.util.concurrent)
+
+Asynchronous computation
+
+thenApply(), thenAccept(), thenRun(), thenCombine()
+
+Exception handling in async chains
+
+Parallel streams in concurrency context
+
+New methods in ConcurrentHashMap:
+
+forEach(), reduce(), search(), etc.
+
+🧩 7. Nashorn JavaScript Engine (Removed in Java 15)
+
+Running JavaScript inside the JVM
+
+jjs tool
+
+Integration between Java and JavaScript
+
+🧰 8. Type Annotations and Repeating Annotations
+8.1 Type Annotations
+
+New targets: TYPE_USE, TYPE_PARAMETER
+
+Use cases: generics, casts, implements clauses, etc.
+
+8.2 Repeating Annotations
+
+Declaring repeatable annotations using @Repeatable
+
+🧾 9. Miscellaneous Language and Library Improvements
+
+Method parameter reflection (Parameter API)
+
+New StringJoiner class
+
+Base64 encoding/decoding API (java.util.Base64)
+
+JDBC 4.2 enhancements (support for java.time types)
+
+Annotations on type parameters
+
+Improved type inference for generics
+
+Parallel array sorting (Arrays.parallelSort())
+
+🧮 10. JVM and Tools Enhancements
+
+New jjs tool (for Nashorn)
+
+New javac and JVM performance improvements
+
+Compact Profiles (subset JVMs for embedded use)
+
+Permanent generation (PermGen) removed, replaced by Metaspace
+
+New version string scheme
+
+⚡ 11. API Additions
+
+java.util.function package
+
+java.util.stream package
+
+java.time package
+
+java.util.Optional
+
+Updates in java.util, java.lang, and java.util.concurrent
+
+🧩 12. Summary of Key Packages Introduced or Updated
+Package	Description
+java.util.function	Functional interfaces
+java.util.stream	Stream API
+java.time.*	Date and Time API
+java.util.Optional	Optional class
+java.util.concurrent	CompletableFuture, updates
+java.lang.reflect	Parameter reflection
+java.util	New methods in Collection and Map

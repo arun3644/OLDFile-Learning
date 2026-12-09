@@ -1,0 +1,204 @@
+1️⃣ CompletableFuture Basics
+
+What it is: A CompletableFuture represents a computation that will complete in the future, often asynchronously.
+
+Why it’s useful: Unlike Future, it allows:
+
+Non-blocking code → You don’t have to wait for the result immediately.
+
+Chained callbacks → Execute actions after completion without blocking.
+
+Combining multiple futures → Merge results from multiple async tasks.
+
+Async pipelines → Process results step by step in a chain.
+
+Example:
+
+CompletableFuture<String> cf = CompletableFuture.supplyAsync(() -> "Hello");
+System.out.println(cf.get()); // blocks until result is ready
+
+
+Here, "Hello" is computed asynchronously.
+
+2️⃣ Creating CompletableFuture
+
+Ways to create:
+
+completedFuture(value) – already completed future.
+
+runAsync(Runnable) – runs a task asynchronously, no return value.
+
+supplyAsync(Supplier<T>) – runs a task asynchronously and returns a value.
+
+Example:
+
+CompletableFuture<Integer> cf = CompletableFuture.supplyAsync(() -> 10);
+
+
+This executes in the common ForkJoinPool by default.
+
+3️⃣ runAsync() vs supplyAsync()
+Method	Returns	Use case
+runAsync(Runnable)	CompletableFuture<Void>	Async task without a result
+supplyAsync(Supplier<T>)	CompletableFuture<T>	Async task with a result
+
+Examples:
+
+CompletableFuture.runAsync(() -> System.out.println("No return"));
+CompletableFuture<Integer> cf = CompletableFuture.supplyAsync(() -> 99);
+
+4️⃣ Chaining – thenApply, thenAccept, thenRun
+
+thenApply → transform the result and return a new value.
+
+thenAccept → consume the result, no return.
+
+thenRun → no input, no output, just run a task after completion.
+
+Example:
+
+CompletableFuture.supplyAsync(() -> 10)
+    .thenApply(n -> n * 2)       // transforms result to 20
+    .thenAccept(System.out::println); // prints 20
+
+
+Chaining allows building pipelines of async operations.
+
+5️⃣ Async Variants – thenApplyAsync, thenAcceptAsync
+
+These run continuations in a separate thread pool, not blocking the calling thread.
+
+Better for non-blocking async pipelines.
+
+Example:
+
+CompletableFuture.supplyAsync(() -> 10)
+    .thenApplyAsync(n -> n * 2)
+    .thenAcceptAsync(System.out::println);
+
+6️⃣ Combining Two Futures – thenCombine()
+
+Combines two independent async tasks and merges their results.
+
+Useful when tasks can run in parallel but their results are needed together.
+
+Example:
+
+CompletableFuture<Integer> f1 = CompletableFuture.supplyAsync(() -> 10);
+CompletableFuture<Integer> f2 = CompletableFuture.supplyAsync(() -> 20);
+
+CompletableFuture<Integer> result = f1.thenCombine(f2, (a, b) -> a + b);
+System.out.println(result.get()); // 30
+
+7️⃣ Running Two Tasks Together – allOf() and anyOf()
+
+allOf() → wait for all futures to complete.
+
+anyOf() → wait for the first completed future.
+
+Example:
+
+CompletableFuture<Integer> f1 = CompletableFuture.supplyAsync(() -> 10);
+CompletableFuture<Integer> f2 = CompletableFuture.supplyAsync(() -> 20);
+
+CompletableFuture<Void> all = CompletableFuture.allOf(f1, f2);
+
+8️⃣ Exception Handling – exceptionally() and handle()
+
+exceptionally() → fallback value if an exception occurs.
+
+handle() → handles both success and failure.
+
+Example:
+
+CompletableFuture<Integer> cf = CompletableFuture.supplyAsync(() -> 10 / 0)
+    .exceptionally(e -> 0);
+
+CompletableFuture<Integer> cf2 = CompletableFuture.supplyAsync(() -> 10 / 0)
+    .handle((res, ex) -> ex != null ? 0 : res);
+
+9️⃣ thenCompose() – FlatMap for Futures
+
+Used when the callback returns another CompletableFuture.
+
+Useful for dependent async tasks.
+
+Example:
+
+CompletableFuture<Integer> cf = CompletableFuture.supplyAsync(() -> 10)
+    .thenCompose(n -> CompletableFuture.supplyAsync(() -> n * 2));
+
+
+Unlike thenApply, which returns a value, thenCompose flattens nested futures.
+
+🔟 Manual Completion – complete()
+
+You can manually complete a future without waiting for async computation.
+
+CompletableFuture<Integer> cf = new CompletableFuture<>();
+cf.complete(42); // completes future immediately
+
+1️⃣1️⃣ Cancellation – cancel()
+CompletableFuture<String> cf = new CompletableFuture<>();
+cf.cancel(true); // stops the future
+
+1️⃣2️⃣ Timeout Support (Java 9+)
+cf.orTimeout(3, TimeUnit.SECONDS);           // exception if timeout
+cf.completeOnTimeout("default", 2, TimeUnit.SECONDS); // default value on timeout
+
+1️⃣3️⃣ Delayed Completion – completeAsync()
+cf.completeAsync(() -> "Hello"); // completes in background
+
+1️⃣4️⃣ Using Custom Executor
+
+You can control the thread pool for async execution.
+
+ExecutorService pool = Executors.newFixedThreadPool(2);
+
+CompletableFuture.supplyAsync(() -> 10, pool)
+    .thenApplyAsync(n -> n * 2, pool);
+
+1️⃣5️⃣ Chaining vs Combining – Quick Summary
+Feature	Purpose
+thenApply	Transform result
+thenCompose	Dependent futures
+thenCombine	Combine independent results
+allOf	Wait for all
+anyOf	Wait for first
+1️⃣6️⃣ CompletableFuture vs Future
+Future	CompletableFuture
+Cannot chain	Can chain
+Cannot combine	Can combine
+Blocking get()	Non-blocking
+No callbacks	Supports callbacks
+No manual completion	Manual completion
+1️⃣7️⃣ CompletableFuture + Executor Framework
+ExecutorService pool = Executors.newFixedThreadPool(3);
+
+CompletableFuture<Integer> cf =
+    CompletableFuture.supplyAsync(() -> 100, pool)
+    .thenApplyAsync(x -> x + 1, pool);
+
+
+Lets you control threads for async tasks.
+
+1️⃣8️⃣ Real-World Example – API + DB Parallel
+CompletableFuture<String> api = CompletableFuture.supplyAsync(() -> callApi());
+CompletableFuture<String> db  = CompletableFuture.supplyAsync(() -> queryDb());
+
+CompletableFuture<String> finalValue = api.thenCombine(db, (a, b) -> a + " " + b);
+
+
+Shows parallel calls + merging results – common interview example.
+
+📌 Most Asked Interview Questions
+
+Difference between thenApply, thenCompose, and thenCombine.
+
+How does error handling work? (exceptionally, handle)
+
+How to combine multiple futures? (allOf, anyOf)
+
+How to avoid blocking calls?
+
+Future vs CompletableFuture differences.
