@@ -1,0 +1,145 @@
+1. [40m] Define the 3 roles (Admin, Owner, Tenant) and what each can do
+
+1. Admin
+Your existing points:
+- Allow owners to register their PG.
+- Manage all owner details and PG details.
+- Application-level control.
+- View tenant details with their respective PG.
+Additional responsibilities:
+1. Approve or reject PG registration requests submitted by owners.
+2. Activate, deactivate, suspend, or block owner accounts.
+3. Approve, reject, or suspend PG listings.
+4. Manage subscription plans and payments (if the application follows a subscription model).
+5. View application-wide dashboard and analytics.
+6. Monitor total PGs, owners, buildings, rooms, beds, tenants, and revenue.
+7. Manage complaints and disputes raised by owners or tenants.
+8. Manage global application settings.
+9. Manage notification templates and application-wide announcements.
+10. Maintain audit logs of important activities performed by owners and admins.
+11. Handle reported fraudulent accounts or suspicious activities.
+12. Manage application roles and permissions.
+2. Owner
+Your existing points:
+- Register their PGs with buildings.
+- Enter building details with floor details.
+- Enter room details with beds (number and other details).
+- Allow tenants to register.
+- Manage tenant details, room details, payment details, etc.
+- Send notifications to tenants who haven't paid.
+Additional responsibilities:
+
+PG and Property Management
+1. Manage multiple PGs under a single owner account.
+2. Manage multiple buildings and their locations.
+3. Manage floor-wise room and bed availability.
+4. Set room rent based on sharing type (single, double, triple sharing, etc.).
+5. Manage PG facilities and amenities (Wi-Fi, laundry, parking, AC, etc.).
+6. Upload PG images and property documents.
+7. Manage PG rules and policies.
+Tenant Management
+8. Approve or reject tenant registration requests.
+9. Allocate and reallocate beds to tenants.
+10. Manage tenant check-in and check-out.
+11. Maintain tenant history.
+12. Manage tenant documents and emergency contact details.
+13. Handle tenant complaints and maintenance requests.
+
+Financial Management
+14. Manage monthly rent and security deposits.
+15. Track paid, pending, overdue, and partially paid payments.
+16. Generate payment receipts.
+17. Manage additional charges (electricity, maintenance, laundry, etc.).
+18. Generate monthly and yearly financial reports.
+
+Daily Operations
+19. Manage daily food menus (breakfast, lunch, dinner).
+20. Track food availability and communicate menu changes.
+21. Manage staff details and responsibilities.
+22. Send notifications to selected tenants or all tenants.
+23. Manage maintenance activities and expenses.
+24. View occupancy reports and available beds.
+3. Tenant
+Your existing points:
+- See respective PG details (other room availability and all).
+- View daily food menu.
+- Pay their rent.
+- Receive notifications (payment pending, food unavailable, and other announcements).
+Additional responsibilities:
+
+Profile Management
+1. Register and submit personal details.
+2. Upload required identity documents.
+3. Update personal information and emergency contact details.
+4. View their booking and rental history.
+Room and Booking Management
+5. View allocated building, floor, room, and bed details.
+6. View available rooms and beds (subject to owner permissions).
+7. Request a room or bed change.
+8. Request booking cancellation or checkout.
+9. View PG facilities, amenities, and rules.
+
+Payment Management
+10. View monthly rent and payment history.
+11. View pending payments and due dates.
+12. Download payment receipts.
+13. View security deposit details.
+14. View additional charges and their breakdown.
+15. Raise payment-related disputes.
+
+Communication and Services
+16. Raise complaints and maintenance requests.
+17. Track complaint resolution status.
+18. Receive food menu updates and food-related notifications.
+19. Receive announcements from the owner.
+20. Contact the PG owner or management.
+21. Submit feedback and reviews.
+4. Additional modules to consider
+Apart from role-specific functionalities, I recommend considering these as separate application modules.
+Module	Purpose
+Authentication & Authorization	Login, registration, password reset, role-based access
+Booking Management	Handle bed reservations and booking lifecycle
+Payment Gateway	Online rent payments and payment verification
+Notification Management	Email, SMS, push notifications, in-app notifications
+Food Management	Daily menu and food availability
+Complaint Management	Tenant complaints and resolution tracking
+Maintenance Management	Track property and room maintenance
+Staff Management	Manage PG employees and their responsibilities
+Reports & Analytics	Occupancy, revenue, expenses, and tenant reports
+Document Management	Store tenant and property documents
+Audit Management	Track important user activities
+Subscription Management	Owner subscription plans and billing, if applicable
+5. Important scenarios you should not miss
+These are business scenarios that will influence your database design and application architecture.
+Scenario	Expected behavior
+Owner registers a PG	Admin approval may be required before publishing
+Tenant books a bed	Bed should be temporarily reserved to prevent duplicate booking
+Tenant checks out	Bed should become available after checkout confirmation
+Tenant doesn't pay rent	Notify tenant and owner
+Tenant partially pays rent	Maintain outstanding balance
+Tenant changes rooms	Update previous and new bed allocations
+PG becomes inactive	Prevent new bookings
+Owner account is suspended	Restrict owner access and handle existing tenants appropriately
+Payment fails	Do not mark rent as paid
+Tenant raises a complaint	Owner should be able to track and resolve it
+Food menu changes	Notify affected tenants
+Bed becomes unavailable	Prevent further bookings or allocations
+6. My recommendation: Define these before development
+There are some important business decisions that are not yet covered in your analysis:
+1. Owner registration: Can anyone register as an owner, or does Admin create/approve owner accounts?
+2. PG visibility: Can tenants see all PGs, or only PGs where they have an active booking?
+3. Booking: Can tenants directly book available beds, or must the owner allocate beds?
+4. Rent: Is rent fixed per bed, or can owners customize rent for individual tenants?
+5. Food: Is food included in rent, or charged separately?
+6. Security deposit: Should the application track deposits, refunds, and deductions?
+7. Multiple PGs: Can one owner manage multiple PGs in different locations?
+8. Communication: Should tenants and owners have an in-app chat facility?
+9. Complaints: Should tenants be able to raise complaints and track their resolution?
+10. Payment: Will you support only online payments or both online and manually recorded cash payments?
+One important suggestion: Don't consider Admin, Owner, and Tenant as just three dashboards. Each role should have its own permissions, workflows, and access restrictions.
+
+For example, an owner managing PG-A must never be able to access or modify PG-B's tenants, rooms, or payments unless PG-B also belongs to that owner.
+
+This is an important foundation for your application's security and multi-owner architecture.
+
+I'd suggest completing these role responsibilities and business decisions first, before moving into module breakdown and database design.

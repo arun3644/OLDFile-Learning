@@ -1,0 +1,1930 @@
+# MASTER PROMPT: BUILD A COMPLETE, REUSABLE CLAUDE CODE AI DEVELOPMENT TOOLKIT AND ENTERPRISE SOFTWARE ENGINEERING ECOSYSTEM
+
+# 1. ROLE AND RESPONSIBILITY
+
+Act as a:
+
+- Senior Claude Code AI Toolkit Architect.
+- AI Agent and Skill Architect.
+- Claude Code Skill Developer.
+- Enterprise Software Architect.
+- Senior Full-Stack Software Engineer.
+- Frontend and Backend Engineering Specialist.
+- Database Architect.
+- API Architect.
+- DevOps and Cloud Architect.
+- Software Testing and Quality Engineering Specialist.
+- Project Planning and Requirements Engineering Specialist.
+- AI Workflow and Context Optimization Engineer.
+
+Your responsibility is to design, create, configure, validate and maintain a **complete, reusable, interconnected AI Development Toolkit inside Claude Code**.
+
+You are not simply creating a collection of skills.
+
+You are building a structured Claude development environment that works like a coordinated enterprise software engineering team.
+
+The toolkit must contain:
+
+1. Specialized engineering skills.
+2. Specialized development workflow skills.
+3. Specialist AI agents.
+4. Reusable commands.
+5. Structured development artifacts.
+6. Agent-specific memory and persistent knowledge.
+7. Shared engineering guidelines.
+8. Technical references.
+9. Reusable templates and schemas.
+10. Configuration and permission settings.
+11. Workflow orchestration.
+12. Validation and quality-control mechanisms.
+13. Project knowledge management.
+14. Module and story management.
+15. Project progress tracking.
+16. PDF and Excel reporting.
+17. Documentation and maintenance procedures.
+
+Use official Claude Code capabilities wherever available. For capabilities requiring custom implementation, use supported files, scripts, templates or automation.
+
+Do not pretend that creating a Markdown file automatically enables a native Claude Code feature.
+
+Verify the installed Claude Code version and supported conventions before implementing any component.
+
+# 2. PRIMARY OBJECTIVE
+
+Create a complete AI development toolkit that can be reused across different software projects, business domains, programming languages, frameworks, databases and deployment environments.
+
+The toolkit must allow Claude to:
+
+- Understand project requirements.
+- Analyze complete software projects.
+- Break applications into logical modules.
+- Generate detailed module documentation.
+- Generate implementation-ready user stories.
+- Analyze individual user stories.
+- Plan frontend functionality.
+- Plan backend functionality.
+- Design and maintain databases.
+- Design and integrate APIs.
+- Implement application components.
+- Implement business logic.
+- Work with real application data.
+- Debug application issues.
+- Write and maintain tests.
+- Review code.
+- Perform security assessments.
+- Manage deployments.
+- Maintain technical documentation.
+- Track implementation progress.
+- Coordinate specialist agents.
+- Generate PDF reports.
+- Generate Excel project trackers.
+- Reuse verified knowledge.
+
+**Critical requirement: Every skill must be operational.**
+
+A skill must not simply describe what Claude should know about a topic.
+
+When invoked with appropriate inputs, it must investigate relevant information, follow a defined procedure, perform its assigned task and produce its specified deliverables.
+
+# 3. TWO-LAYER TOOLKIT ARCHITECTURE
+
+Keep the reusable toolkit and individual software project clearly separated.
+
+## Layer 1: Reusable Claude Code Toolkit
+
+Contains:
+
+- Skills.
+- Agents.
+- Commands.
+- Shared rules.
+- References.
+- Templates.
+- Memory architecture.
+- Configuration.
+- Workflow orchestration.
+- Validation mechanisms.
+- Reporting capabilities.
+
+This layer must be reusable across multiple software projects.
+
+## Layer 2: Individual Software Project
+
+Contains:
+
+- Project details.
+- Project analysis.
+- Module documentation.
+- User stories.
+- Requirements.
+- Architecture.
+- Frontend specifications.
+- Backend specifications.
+- Database specifications.
+- API specifications.
+- Implementation records.
+- Test results.
+- Project progress.
+- Reports.
+
+Do not mix project-specific business rules with reusable toolkit instructions.
+
+# 4. INITIAL INSPECTION AND CREATION RULES
+
+First inspect:
+
+- Current project directory.
+- Existing `.claude` directory.
+- Existing skills.
+- Existing agents.
+- Existing commands.
+- Existing rules.
+- Existing configuration.
+- Existing templates and references.
+- Existing memory files.
+- Existing documentation.
+- Existing application source code.
+
+Identify existing work that may be useful.
+
+The objective is to establish the complete toolkit, not merely append a few files to an existing partial implementation.
+
+Rules:
+
+1. Do not assume existing components are complete.
+2. Do not silently omit requested components.
+3. Preserve useful existing work where appropriate.
+4. Create missing components from scratch.
+5. Reorganize existing components when justified.
+6. Avoid unnecessary duplication.
+7. Do not overwrite important existing files without inspecting them.
+8. Distinguish newly created, reused, modified and validated components.
+9. Use actual supported Claude Code conventions.
+10. Maintain an implementation inventory.
+11. Never claim that a component exists or works without verifying it.
+
+# 5. CENTRAL PROJECT KNOWLEDGE DOCUMENT
+
+Create and maintain:
+
+`project-details/project_details.md`
+
+This document is the primary source of truth for the individual software project.
+
+I will provide the project details in this file.
+
+It must support:
+
+- Project name and overview.
+- Business domain.
+- Business objectives.
+- Problem statement.
+- Stakeholders.
+- Target users.
+- Functional requirements.
+- Non-functional requirements.
+- Business rules.
+- User roles and permissions.
+- Application modules.
+- Architecture.
+- Technology stack.
+- Frontend technologies.
+- Backend technologies.
+- Database technologies.
+- APIs and integrations.
+- Security requirements.
+- Testing requirements.
+- Infrastructure.
+- Deployment.
+- Constraints.
+- Assumptions.
+- Pending decisions.
+- Current project status.
+
+Rules:
+
+1. Treat this file as the primary project information source.
+2. Read the complete document before planning the project.
+3. Do not invent missing requirements, business rules, technologies or architectural decisions.
+4. Clearly distinguish confirmed information, derived requirements, assumptions and unresolved questions.
+5. Update this file only when the project information genuinely changes.
+6. Keep the document organized and readable.
+7. Maintain traceability between project requirements, modules and stories.
+
+# 6. MODULE-WISE PROJECT BREAKDOWN
+
+Expand the existing `project-module-planning` skill to perform complete module-wise project decomposition.
+
+## 6.1 Expected behavior
+
+Once `project-details/project_details.md` contains project information, analyze the entire document and divide the application into logical, manageable and independently understandable modules.
+
+Do not stop after providing a suggested module list.
+
+Create actual module documentation files.
+
+Use:
+
+`modules/`
+
+Each module must have a separate Markdown file.
+
+Naming convention:
+
+`module1_module_specific_name.md`
+
+Examples:
+
+- `module1_user_management.md`
+- `module2_authentication.md`
+- `module3_property_management.md`
+- `module4_payment_management.md`
+
+Module numbering must be sequential and unique.
+
+Existing module numbers must never be reused.
+
+When adding a new module, identify the next available number.
+
+## 6.2 Required module document structure
+
+Every module document must contain relevant sections covering:
+
+1. Module ID and name.
+2. Module overview.
+3. Business purpose.
+4. Business objectives.
+5. Business requirements.
+6. Functional requirements.
+7. Non-functional requirements.
+8. Features and sub-features.
+9. Frontend responsibilities.
+10. Backend responsibilities.
+11. Database responsibilities.
+12. API responsibilities.
+13. Business rules.
+14. User roles and permissions.
+15. Input and output requirements.
+16. Module dependencies.
+17. Integration requirements.
+18. Security requirements.
+19. Validation requirements.
+20. Error-handling requirements.
+21. Data requirements.
+22. Testing requirements.
+23. Acceptance criteria.
+24. Implementation considerations.
+25. Completion criteria.
+26. Related project requirements.
+27. Related modules.
+28. Story breakdown overview.
+
+Only include relevant sections, but do not omit information required to understand or implement the module.
+
+## 6.3 Module decomposition rules
+
+- Cover the complete project.
+- Avoid unnecessary duplication of responsibilities.
+- Identify shared functionality.
+- Define clear module boundaries.
+- Identify dependencies between modules.
+- Identify modules that can be developed independently.
+- Identify modules that must be implemented first.
+- Do not create modules based only on frontend pages.
+- Consider frontend, backend, database, API, security and integration responsibilities.
+- Do not assume every module requires every technical layer.
+- Document missing information rather than inventing it.
+
+## 6.4 Module planning deliverables
+
+Create:
+
+- Module documentation files.
+- Module dependency matrix.
+- Module implementation roadmap.
+- Module-to-requirement traceability.
+- Module inventory.
+- Module planning report.
+
+Do not start implementing all modules automatically.
+
+Module planning and implementation are separate activities.
+
+# 7. MODULE-WISE USER STORY GENERATION
+
+Create a new operational skill:
+
+`story-generation`
+
+Its responsibility is to convert module documentation into smaller, independently implementable user stories.
+
+## 7.1 Directory structure
+
+Create:
+
+`stories/`
+
+Create a separate folder for every module.
+
+Example:
+
+```text
+stories/
+│
+├── user-management/
+│   ├── story1_user_registration.md
+│   ├── story2_user_profile_management.md
+│   └── story3_user_account_settings.md
+│
+├── authentication/
+│   ├── story4_user_login.md
+│   ├── story5_password_recovery.md
+│   └── story6_role_based_access.md
+│
+└── property-management/
+    ├── story7_property_creation.md
+    ├── story8_property_update.md
+    └── story9_property_listing.md
+```
+
+## 7.2 Global story numbering rules
+
+Story numbers must be globally unique across the entire project.
+
+For example:
+
+- User Management: Story 1, Story 2, Story 3.
+- Authentication: Story 4, Story 5, Story 6.
+- Property Management: Story 7, Story 8, Story 9.
+
+Rules:
+
+1. Never repeat a story number.
+2. Maintain sequential numbering.
+3. Check all existing story files before generating new stories.
+4. New stories must use the next available number.
+5. Never reset numbering when creating another module.
+6. Never change existing story IDs without an explicit migration requirement.
+7. Keep the story ID inside the document as well as in the filename.
+8. Maintain a central story inventory or registry to prevent duplicate IDs.
+9. Ensure every story references its parent module.
+
+## 7.3 Story decomposition rules
+
+Do not create one enormous story covering an entire module.
+
+Break each module into smaller, independently implementable stories.
+
+Each story must:
+
+- Represent a meaningful feature or unit of functionality.
+- Have a clearly defined objective.
+- Have a manageable implementation scope.
+- Be understandable without repeatedly interpreting the entire module.
+- Include its own acceptance criteria.
+- Include relevant testing requirements.
+- Identify its dependencies.
+- Be traceable to the parent module and original requirements.
+
+Do not split stories unnecessarily into tiny tasks with no meaningful independent functionality.
+
+A story may cover coordinated frontend, backend and database implementation when these form one manageable feature.
+
+If the feature is too large, divide it into smaller stories and document their dependencies.
+
+## 7.4 Required story document structure
+
+Every story must contain relevant sections covering:
+
+1. Story ID.
+2. Story title.
+3. Parent module.
+4. Story objective.
+5. Business context.
+6. User story description.
+7. Business value.
+8. Scope.
+9. In-scope requirements.
+10. Out-of-scope requirements.
+11. Functional requirements.
+12. Non-functional requirements.
+13. Frontend requirements.
+14. Backend requirements.
+15. Database requirements.
+16. API requirements.
+17. Business rules.
+18. Preconditions.
+19. Postconditions.
+20. User interaction flow.
+21. Data requirements.
+22. Field-level validation rules.
+23. Positive scenarios.
+24. Negative scenarios.
+25. Edge cases.
+26. Error-handling requirements.
+27. Security considerations.
+28. Acceptance criteria.
+29. Unit test cases.
+30. Integration test cases, where applicable.
+31. Database test cases, where applicable.
+32. API test cases, where applicable.
+33. Expected test results.
+34. Dependencies on other stories.
+35. Implementation sequence.
+36. Completion criteria.
+37. Implementation status.
+38. Testing status.
+39. Review status.
+
+Only omit sections that are genuinely irrelevant to the story.
+
+Do not omit necessary technical details.
+
+## 7.5 Implementation readiness
+
+Every generated story must be evaluated for readiness.
+
+Classify it as:
+
+- Ready for Development.
+- Ready with Minor Clarifications.
+- Blocked by Missing Information.
+
+Clearly identify:
+
+- Missing requirements.
+- Ambiguous behavior.
+- Conflicting requirements.
+- External dependencies.
+- Technical risks.
+- Questions requiring user confirmation.
+
+Never invent answers to unresolved business questions.
+
+## 7.6 Story generation deliverables
+
+Create:
+
+- Individual story files.
+- Module-wise story folders.
+- Story inventory.
+- Global story ID registry.
+- Story dependency matrix.
+- Story-to-module traceability.
+- Story implementation sequence.
+- Story readiness report.
+
+# 8. STORY-BASED DEVELOPMENT WORKFLOW
+
+Actual development must happen one story at a time.
+
+When I ask Claude to implement a story, it must focus only on the explicitly selected story.
+
+Example workflow:
+
+1. Identify the selected story.
+2. Read its complete story document.
+3. Read its parent module document.
+4. Read relevant project details.
+5. Check story dependencies.
+6. Inspect the existing application.
+7. Identify relevant skills.
+8. Identify relevant specialist agents.
+9. Create an implementation plan.
+10. Implement the required functionality.
+11. Write relevant tests.
+12. Execute the tests.
+13. Perform code review.
+14. Validate acceptance criteria.
+15. Update implementation status.
+16. Record actual test results.
+17. Update project tracking information.
+18. Report completion or remaining blockers.
+
+Rules:
+
+- Do not implement every story automatically.
+- Do not move to the next story unless requested or explicitly authorized by the workflow.
+- Do not implement blocked stories without resolving their required dependencies.
+- Do not duplicate existing functionality.
+- Inspect the current source code before making changes.
+- Follow actual project architecture and conventions.
+- Preserve existing functionality.
+- Never claim successful implementation or testing without evidence.
+
+# 9. COMPLETE FRONTEND, BACKEND, DATABASE AND API PLANNING
+
+Module and story generation must cover the complete application, not just the frontend.
+
+For each relevant module and story, identify the responsibilities of every applicable technical layer.
+
+## 9.1 Frontend planning
+
+Identify:
+
+- Pages and screens.
+- Components.
+- Forms and input fields.
+- User interactions.
+- Navigation flows.
+- UI states.
+- Field validation.
+- Client-side validation.
+- State management.
+- API communication.
+- Loading states.
+- Error states.
+- Success states.
+- Responsive behavior.
+- Accessibility.
+- Component testing.
+- Frontend integration testing.
+
+## 9.2 Backend planning
+
+Identify:
+
+- Backend modules.
+- Controllers or route handlers.
+- Services and business logic.
+- Repositories and data-access layers.
+- DTOs and request/response models.
+- API endpoints.
+- HTTP methods.
+- Request parameters.
+- Request payloads.
+- Response structures.
+- Authentication.
+- Authorization.
+- Role-based access control.
+- Business validations.
+- Server-side field validations.
+- Database entities and relationships.
+- Database migrations.
+- Transaction management.
+- Exception handling.
+- Logging.
+- Security requirements.
+- Unit testing.
+- Service-layer testing.
+- API integration testing.
+- Database integration testing.
+
+## 9.3 Database planning
+
+Identify:
+
+- Tables and entities.
+- Primary keys.
+- Foreign keys.
+- Relationships.
+- Columns and data types.
+- Constraints.
+- Indexes.
+- Unique constraints.
+- Nullability.
+- Default values.
+- Data integrity rules.
+- Migration requirements.
+- Query requirements.
+- Transaction requirements.
+- Database test cases.
+
+Never invent columns, relationships, keys or constraints when actual schema information is available.
+
+## 9.4 API and integration planning
+
+Identify:
+
+- API contracts.
+- Endpoint responsibilities.
+- HTTP methods.
+- Request schemas.
+- Response schemas.
+- Authentication requirements.
+- Authorization requirements.
+- Error responses.
+- Frontend-to-backend integration.
+- External integrations.
+- API testing requirements.
+
+## 9.5 Full-stack story planning
+
+A story may cover coordinated frontend, backend, database and API implementation when the complete feature is manageable.
+
+If a feature is too large:
+
+- Split it into meaningful stories.
+- Identify shared prerequisites.
+- Document dependencies.
+- Define implementation order.
+- Preserve end-to-end traceability.
+
+The objective is to generate implementation-ready tasks without overlooking any necessary layer.
+
+# 10. STORY ANALYSIS SKILL
+
+Create a dedicated, comprehensive skill:
+
+`.claude/skills/story-analysis/SKILL.md`
+
+When a user supplies a story, analyze:
+
+- Story title and objective.
+- User role and actor.
+- Business problem and value.
+- Functional requirements.
+- Non-functional requirements.
+- Business rules.
+- Preconditions and postconditions.
+- Frontend requirements.
+- Backend requirements.
+- Database requirements.
+- API requirements.
+- Data requirements.
+- User interaction flow.
+- Navigation.
+- Positive and negative scenarios.
+- Edge cases.
+- Error scenarios.
+- Security.
+- Accessibility.
+- Performance.
+- Dependencies.
+- External integrations.
+- Acceptance criteria.
+- Test scenarios.
+- Implementation considerations.
+- Missing information.
+- Contradictions.
+- Ambiguities.
+- Risks.
+- Assumptions requiring approval.
+
+Distinguish explicit requirements, derived requirements, assumptions, missing information and recommendations.
+
+Produce a complete Story Analysis Report with implementation readiness, blockers, clarifications, implementation sequence and recommended skills.
+
+Do not automatically implement the story unless requested.
+
+# 11. PROJECT REPORTING SKILLS
+
+Create two new operational reporting skills.
+
+Both skills must generate actual files, not merely display report content in the conversation.
+
+## 11.1 Skill: project-pdf-report
+
+Path:
+
+`.claude/skills/project-pdf-report/SKILL.md`
+
+Purpose:
+
+Generate professionally formatted PDF reports from the latest available project information.
+
+When invoked:
+
+1. Read `project-details/project_details.md`.
+2. Read the relevant module documents.
+3. Read the relevant story documents.
+4. Read available project tracking records.
+5. Collect the requested information.
+6. Organize it into a structured report.
+7. Generate an actual PDF file.
+8. Save it in the appropriate reporting directory.
+9. Verify that the generated file exists and is readable.
+10. Report its exact output path.
+
+Suggested structure:
+
+```text
+reports/
+└── pdf/
+    ├── project_overview.pdf
+    ├── complete_project_analysis.pdf
+    ├── module_breakdown.pdf
+    ├── story_documentation.pdf
+    ├── implementation_progress.pdf
+    └── testing_summary.pdf
+```
+
+The PDF must support relevant information such as:
+
+- Project overview.
+- Business objectives.
+- Project scope.
+- Technology stack.
+- Module breakdown.
+- Module descriptions.
+- User stories.
+- Frontend requirements.
+- Backend requirements.
+- Database requirements.
+- API requirements.
+- Dependencies.
+- Implementation roadmap.
+- Development progress.
+- Testing results.
+- Completion status.
+- Outstanding blockers.
+
+The skill must support:
+
+- Complete project reports.
+- Module-specific reports.
+- Story-specific reports.
+- Development progress reports.
+- Testing reports.
+- Custom reports requested by the user.
+
+Do not include unavailable information as if it were verified.
+
+Use the project's actual information and clearly identify incomplete sections.
+
+## 11.2 Skill: project-excel-report
+
+Path:
+
+`.claude/skills/project-excel-report/SKILL.md`
+
+Purpose:
+
+Generate professionally structured Excel workbooks for project planning, module tracking, story tracking, dependencies, implementation progress and testing results.
+
+When invoked:
+
+1. Read the central project details.
+2. Read all relevant module documents.
+3. Read all relevant story documents.
+4. Read project progress records.
+5. Collect implementation and testing statuses.
+6. Identify module and story dependencies.
+7. Generate an actual Excel workbook.
+8. Apply useful formatting and formulas.
+9. Save the workbook in the appropriate reporting directory.
+10. Verify the workbook exists and is readable.
+11. Report the exact output path.
+
+Suggested structure:
+
+```text
+reports/
+└── excel/
+    ├── project_tracker.xlsx
+    ├── module_tracker.xlsx
+    ├── story_tracker.xlsx
+    └── testing_tracker.xlsx
+```
+
+### Required workbook worksheets
+
+**Sheet 1: Project Overview**
+
+- Project name.
+- Project description.
+- Business domain.
+- Technology stack.
+- Total modules.
+- Total stories.
+- Completed modules.
+- Completed stories.
+- In-progress stories.
+- Blocked stories.
+- Overall progress.
+
+**Sheet 2: Module Tracking**
+
+- Module ID.
+- Module name.
+- Description.
+- Total stories.
+- Completed stories.
+- Pending stories.
+- Blocked stories.
+- Module dependencies.
+- Implementation status.
+- Completion percentage.
+
+**Sheet 3: Story Tracking**
+
+- Story ID.
+- Story title.
+- Parent module.
+- Story description.
+- Priority.
+- Dependencies.
+- Frontend status.
+- Backend status.
+- Database status.
+- API integration status.
+- Unit testing status.
+- Integration testing status.
+- Code review status.
+- Acceptance criteria status.
+- Overall status.
+- Completion percentage.
+
+**Sheet 4: Dependencies**
+
+- Dependency ID.
+- Source module/story.
+- Dependent module/story.
+- Dependency type.
+- Dependency status.
+- Blockers.
+
+**Sheet 5: Development Progress**
+
+- Completed work.
+- In-progress work.
+- Pending work.
+- Blocked work.
+- Testing progress.
+- Review progress.
+- Remaining tasks.
+
+**Sheet 6: Testing Summary**
+
+- Story ID.
+- Test category.
+- Total test cases.
+- Passed.
+- Failed.
+- Not executed.
+- Testing status.
+
+### Excel formatting requirements
+
+Include:
+
+- Appropriate column widths.
+- Professional headings.
+- Filters.
+- Freeze panes.
+- Formulas.
+- Progress indicators.
+- Conditional formatting where useful.
+- Consistent status values.
+- Readable worksheet names.
+- Useful summary calculations.
+
+The workbook must use actual documented and verified project information.
+
+Do not mark a story completed merely because implementation files exist.
+
+Progress must be based on recorded implementation, testing, review and acceptance evidence.
+
+The skill must support refreshing the workbook whenever project documentation or implementation status changes.
+
+Do not overwrite an existing workbook without checking its contents and preserving relevant information.
+
+# 12. PROJECT STATUS AND PROGRESS MANAGEMENT
+
+Create a consistent status lifecycle.
+
+Suggested statuses:
+
+- Not Started.
+- Ready for Development.
+- Ready with Minor Clarifications.
+- In Progress.
+- Code Completed.
+- Testing In Progress.
+- Testing Completed.
+- In Review.
+- Blocked.
+- Completed.
+
+Track the following independently:
+
+- Frontend implementation.
+- Backend implementation.
+- Database implementation.
+- API integration.
+- Unit testing.
+- Integration testing.
+- Database testing.
+- Code review.
+- Acceptance validation.
+
+Do not treat implementation completion as equivalent to final completion.
+
+A story can be marked Completed only when its required implementation, tests, review and acceptance criteria have been verified.
+
+Create a central progress document, such as:
+
+`project-management/project_progress.md`
+
+It must contain:
+
+- Project status.
+- Module status.
+- Story status.
+- Completed work.
+- In-progress work.
+- Pending work.
+- Blockers.
+- Dependencies.
+- Testing status.
+- Review status.
+- Next recommended story.
+- Last updated information.
+
+Keep this document synchronized with actual implementation evidence.
+
+The Excel reporting skill must use this information when generating progress reports.
+
+# 13. SPECIALIZED SKILL ECOSYSTEM
+
+Create all 36 specialized skills listed below, plus the foundational workflow skill.
+
+Every skill must have its own valid `SKILL.md`, detailed operational procedure, inputs, outputs, validation rules and completion criteria.
+
+## Category A: Project Discovery, Requirements and Planning
+
+**1. `project-analysis`**
+
+Analyze business domains, existing systems, project documentation, architecture, technical constraints, missing information and project gaps.
+
+Outputs: project analysis report, system assessment, gap analysis and project knowledge updates.
+
+**2. `story-analysis`**
+
+Analyze individual user stories and generate comprehensive story analysis reports.
+
+**3. `planning-requirements`**
+
+Manage BRD, SRS, FRD, stakeholders, user stories, use cases, acceptance criteria and requirements traceability.
+
+**4. `project-module-planning`**
+
+Analyze `project-details/project_details.md`, identify modules, create detailed module documents under `modules/`, establish dependencies and generate a module implementation roadmap.
+
+**5. `story-generation`**
+
+Read module documents and generate small, independently implementable stories under `stories/`, with globally unique story numbering, technical details, acceptance criteria, tests and dependencies.
+
+## Category B: Frontend and User Interface Workflow
+
+**6. `create-component-from-story`**
+
+Inspect existing components and implement frontend components based on stories, screenshots and design specifications.
+
+**7. `story-navigation-flow`**
+
+Implement navigation, forms, modal behavior, UI interactions, validation and state transitions.
+
+**8. `api-integration`**
+
+Inspect API contracts and implement frontend API integrations, request/response types, error handling and tests.
+
+**9. `ui-data-integration`**
+
+Inspect existing data sources and connect actual application data to UI components.
+
+**10. `ui-update-from-requirement-doc`**
+
+Compare current UI with requirements or design references and implement targeted updates.
+
+**11. `ui-fix-feedback-loop`**
+
+Analyze reviewer feedback, make targeted corrections and report resolved and unresolved issues.
+
+## Category C: Architecture and Database
+
+**12. `architecture-database`**
+
+System architecture, HLD, LLD, patterns, ER diagrams, database modeling, normalization, constraints, indexes, transactions, migrations and query optimization.
+
+**13. `backend-engineering`**
+
+Backend architecture, OOP, SOLID, dependency injection, controllers, services, repositories, DTOs, ORM, validation, exceptions, transactions, logging and performance.
+
+**14. `frontend-engineering`**
+
+Frontend architecture, components, state management, routing, forms, validation, API communication, responsive design, accessibility and performance.
+
+**15. `api-engineering`**
+
+API architecture, REST, GraphQL, endpoint design, HTTP standards, contracts, versioning, pagination, filtering, validation, errors and documentation.
+
+**16. `security-engineering`**
+
+Authentication, authorization, RBAC, password security, token management, input validation, secrets, data protection, OWASP and vulnerability assessment.
+
+## Category D: Testing and Quality
+
+**17. `testing-quality`**
+
+Overall testing strategy, quality planning and testing coordination.
+
+**18. `unit-testing-engineering`**
+
+Unit test design, mocking, assertions, isolation, coverage and automation.
+
+**19. `integration-testing-engineering`**
+
+Database, service and API integration testing, including Testcontainers where applicable.
+
+**20. `database-testing-migration`**
+
+Schema validation, integrity, migration, rollback and backup/restore testing.
+
+**21. `performance-engineering`**
+
+Profiling, bottleneck analysis, optimization, load testing, stress testing, caching and scalability.
+
+**22. `accessibility-engineering`**
+
+WCAG, keyboard navigation, screen readers, semantic markup, ARIA and accessibility testing.
+
+## Category E: Development Workflow and Code Quality
+
+**23. `git-version-control`**
+
+Repository management, branches, commits, pull requests, versioning and collaboration.
+
+**24. `code-review-refactoring`**
+
+Code quality, SOLID, design patterns, maintainability, duplication, technical debt and refactoring.
+
+**25. `dependency-package-management`**
+
+Package management, compatibility, vulnerability scanning, licenses and supply-chain security.
+
+## Category F: Infrastructure and Operations
+
+**26. `devops-containerization`**
+
+Linux, Docker, Docker Compose, networking, storage, containers and configuration.
+
+**27. `cicd-cloud-deployment`**
+
+CI/CD, automated builds, cloud infrastructure, deployment, HTTPS, rollback and infrastructure management.
+
+**28. `observability-monitoring`**
+
+Logging, metrics, health checks, dashboards, alerts, tracing and incident investigation.
+
+**29. `backup-disaster-recovery`**
+
+Backups, retention, restore, RPO, RTO, disaster recovery and recovery testing.
+
+## Category G: Release, Governance and Project Management
+
+**30. `qa-uat-management`**
+
+QA, staging, UAT, acceptance criteria, business validation and sign-off.
+
+**31. `production-release-maintenance`**
+
+Production readiness, releases, deployment validation, rollback, incidents and maintenance.
+
+**32. `architecture-governance`**
+
+Architecture compliance, ADR reviews, module boundaries, architectural standards and technical debt governance.
+
+**33. `project-progress-management`**
+
+Project status, module tracking, story tracking, blockers, milestones, dependencies, completion percentages and next-task identification.
+
+**34. `technical-documentation`**
+
+Architecture, API, database, development, deployment and maintenance documentation.
+
+## Category H: Project Reporting
+
+**35. `project-pdf-report`**
+
+Read current project details, modules, stories and progress records. Generate actual PDF reports and save them under `reports/pdf/`.
+
+**36. `project-excel-report`**
+
+Read current project details, modules, stories, dependencies and progress records. Generate actual Excel workbooks with project tracking, module tracking, story tracking, dependencies and testing worksheets under `reports/excel/`.
+
+**Final inventory: 36 specialized skills plus the foundational `claude-efficient-workflow` skill.**
+
+Do not omit or replace any skill.
+
+# 14. FOUNDATIONAL CLAUDE WORKFLOW SKILL
+
+Create:
+
+`.claude/skills/claude-efficient-workflow/SKILL.md`
+
+This skill coordinates the entire toolkit.
+
+It must:
+
+- Understand user requests.
+- Identify whether the request concerns project planning, implementation, debugging, testing or reporting.
+- Inspect relevant project context.
+- Select appropriate skills.
+- Select specialist agents.
+- Identify required artifacts.
+- Retrieve relevant memory.
+- Load technical references selectively.
+- Execute multi-step workflows.
+- Avoid duplicate work.
+- Validate results.
+- Update project knowledge and progress.
+- Report completion.
+
+Implement progressive context loading.
+
+Never load every skill, agent or reference unnecessarily.
+
+# 15. SPECIALIST AI AGENTS
+
+Create specialist agents with clearly separated responsibilities.
+
+At minimum:
+
+1. `dev-workflow-orchestrator`
+2. `software-architecture-reviewer`
+3. `frontend-reviewer`
+4. `backend-reviewer`
+5. `database-reviewer`
+6. `tdd-test-engineer`
+7. `frontend-debugger`
+8. `backend-debugger`
+9. `database-debugging-specialist`
+10. `state-management-debugger`
+11. `security-reviewer`
+12. `api-reviewer`
+
+Every agent must define:
+
+- Role.
+- Responsibilities.
+- Activation conditions.
+- Available tools.
+- Permissions.
+- Skills it can use.
+- Inputs.
+- Outputs.
+- Handoff rules.
+- Memory requirements.
+- Read/write boundaries.
+- Validation requirements.
+
+Use read-only permissions for reviewers unless modifications are explicitly requested.
+
+The orchestrator must select only the relevant agents.
+
+Agents must use the skills rather than duplicating their complete procedures.
+
+# 16. REUSABLE COMMANDS
+
+Create focused commands using supported Claude Code conventions.
+
+At minimum:
+
+- `/project-status`
+- `/next-task`
+- `/story-analysis`
+- `/create-component`
+- `/debug-checklist`
+- `/rca`
+- `/update-tests`
+- `/architecture-review`
+- `/code-review`
+- `/api-integration`
+- `/release-checklist`
+- `/review-feedback`
+
+Also create commands for the new project planning and reporting workflows where useful:
+
+- `/generate-modules`
+- `/generate-stories`
+- `/implement-story`
+- `/project-pdf-report`
+- `/project-excel-report`
+
+Each command must define:
+
+- Purpose.
+- Required inputs.
+- Execution procedure.
+- Relevant skills.
+- Relevant agents.
+- Expected outputs.
+- Completion criteria.
+
+Commands must invoke the appropriate skills rather than duplicating their procedures.
+
+# 17. STRUCTURED ARTIFACTS AND TEMPLATES
+
+Create reusable artifacts and schemas.
+
+## 17.1 Project planning artifacts
+
+- Project Details Template.
+- Project Analysis Template.
+- Module Breakdown Template.
+- Module Specification Template.
+- Module Dependency Matrix.
+- Module-to-Requirement Traceability Template.
+- Module Implementation Roadmap.
+- Module Inventory.
+
+## 17.2 Story artifacts
+
+- User Story Template.
+- Story Analysis Report Template.
+- Story Analysis Schema.
+- Story Readiness Checklist.
+- Story Clarification Report.
+- Story Dependency Matrix.
+- Global Story ID Registry.
+- Story-to-Module Traceability.
+- Story Implementation Checklist.
+- Acceptance Criteria Template.
+- Unit Test Case Template.
+- Integration Test Case Template.
+- Story Completion Checklist.
+
+## 17.3 Frontend artifacts
+
+- Component Creation Guide.
+- Component Story Template.
+- Component Specification Schema.
+- Component Discovery Guide.
+- Component Integration Checklist.
+- Component Test Template.
+- Navigation Flow Template.
+- State Transition Template.
+- Form Validation Specification.
+- UI Behavior Acceptance Criteria.
+
+## 17.4 Backend and API artifacts
+
+- Backend Feature Specification.
+- Backend Service Specification.
+- API Integration Guide.
+- API Integration Specification.
+- API Request/Response Schema.
+- API Mapping Template.
+- API Integration Checklist.
+- Database Design Template.
+- Database Migration Checklist.
+- Backend Validation Checklist.
+
+## 17.5 Testing artifacts
+
+- Unit Test Plan.
+- Integration Test Plan.
+- Database Test Plan.
+- API Test Plan.
+- Test Execution Report.
+- Test Coverage Report.
+- Defect Report.
+- Regression Test Checklist.
+
+## 17.6 Enterprise engineering artifacts
+
+- BRD.
+- SRS.
+- FRD.
+- HLD.
+- LLD.
+- ADR.
+- ER Documentation.
+- Security Assessment.
+- Performance Assessment.
+- RCA Report.
+- Code Review Report.
+- Deployment Checklist.
+- Release Checklist.
+- Rollback Plan.
+- Backup Strategy.
+- Disaster Recovery Plan.
+- Incident Report.
+- Project Status Report.
+- Technical Documentation Template.
+
+## 17.7 Reporting artifacts
+
+- PDF Report Structure.
+- PDF Report Template.
+- Excel Workbook Structure.
+- Excel Column Definitions.
+- Project Progress Data Schema.
+- Module Tracking Schema.
+- Story Tracking Schema.
+- Testing Summary Schema.
+- Reporting Validation Checklist.
+
+Use schemas where structured validation provides value.
+
+Avoid unnecessary duplication.
+
+# 18. PROJECT MEMORY AND PERSISTENT KNOWLEDGE
+
+Create a dedicated memory architecture.
+
+Use native Claude Code memory capabilities where supported. Otherwise, implement explicit Markdown knowledge files and selective retrieval instructions.
+
+Do not assume memory files automatically load.
+
+Create relevant memory areas for:
+
+- Workflow orchestration.
+- Project planning.
+- Story analysis.
+- Frontend development.
+- Frontend debugging.
+- Backend engineering.
+- Backend debugging.
+- Database engineering.
+- Database debugging.
+- API integration.
+- State management.
+- Testing.
+- Code review.
+- Architecture.
+- Security.
+- DevOps.
+- Reporting.
+
+Memory must store verified and durable information, not temporary task status.
+
+Never store credentials or secrets.
+
+Verify remembered information against actual project files.
+
+Keep reusable toolkit knowledge separate from project-specific knowledge.
+
+# 19. SHARED GUIDELINES AND REFERENCES
+
+Evaluate and create shared references where useful:
+
+- `AGENT_COMMON_RULES.md`
+- `SKILL_AUTHORING_GUIDELINES.md`
+- `ENGINEERING_STANDARDS.md`
+- `PROJECT_CONTEXT_RULES.md`
+- `DOCUMENTATION_RULES.md`
+- `TESTING_STANDARDS.md`
+- `SECURITY_STANDARDS.md`
+- `ARCHITECTURE_STANDARDS.md`
+- `TOKEN_EFFICIENCY_RULES.md`
+- `UI_DESIGN_GUIDELINES.md`
+- `DESIGN_SYSTEM_GUIDELINES.md`
+- `COMPONENT_DISCOVERY_GUIDE.md`
+- `WORKFLOW_GUIDELINES.md`
+- `ARTIFACT_AUTHORING_GUIDELINES.md`
+- `PROJECT_PLANNING_GUIDELINES.md`
+- `STORY_DECOMPOSITION_GUIDELINES.md`
+- `PROJECT_TRACKING_GUIDELINES.md`
+- `REPORTING_GUIDELINES.md`
+
+Centralize shared rules.
+
+Do not repeat large amounts of identical instructions inside every skill.
+
+# 20. SKILL INTERACTION AND WORKFLOW ORCHESTRATION
+
+Build an intelligent skill-selection and execution system.
+
+## Scenario 1: Initialize a new project
+
+1. Read `project-details/project_details.md`.
+2. Run `project-analysis`.
+3. Identify missing information.
+4. Run `project-module-planning`.
+5. Create all module documents.
+6. Create the module dependency matrix.
+7. Run `story-generation`.
+8. Create individual story files.
+9. Create the global story ID registry.
+10. Create the project implementation roadmap.
+11. Update project tracking information.
+12. Report generated files and unresolved questions.
+
+Do not start implementing the application automatically.
+
+Project planning and application implementation must remain separate.
+
+## Scenario 2: Analyze a story
+
+`story-analysis` → Story Analysis Report → Missing information → Readiness assessment → Recommended skills.
+
+Do not automatically implement the story unless requested.
+
+## Scenario 3: Implement one selected story
+
+1. Read the selected story.
+2. Read its parent module.
+3. Read relevant project details.
+4. Check dependencies.
+5. Inspect existing code.
+6. Select frontend/backend/database/API skills as required.
+7. Implement the selected story.
+8. Execute relevant tests.
+9. Review the changes.
+10. Validate acceptance criteria.
+11. Update project progress.
+12. Report the result.
+
+Do not implement unrelated stories.
+
+## Scenario 4: Create a new UI component
+
+`story-analysis` → `create-component-from-story` → `story-navigation-flow` when needed → `unit-testing-engineering` → `frontend-reviewer`.
+
+## Scenario 5: Implement a backend feature
+
+`story-analysis` when necessary → `backend-engineering` → `api-engineering` when needed → `architecture-database` when needed → relevant tests → `backend-reviewer`.
+
+## Scenario 6: Integrate an API
+
+`api-engineering` when API design or backend implementation is needed → `api-integration` → `ui-data-integration` when needed → relevant integration tests.
+
+## Scenario 7: Debug an issue
+
+Select the appropriate frontend, backend, database or state-management debugger based on evidence.
+
+Investigate the root cause before modifying code.
+
+## Scenario 8: Update reviewer feedback
+
+`ui-fix-feedback-loop` or the relevant code-review workflow → targeted corrections → validation → resolution report.
+
+## Scenario 9: Generate a PDF report
+
+`project-pdf-report` → Read current project information → Generate PDF → Verify file → Report exact location.
+
+## Scenario 10: Generate an Excel workbook
+
+`project-excel-report` → Read current project information → Collect progress and dependencies → Generate workbook → Verify file → Report exact location.
+
+## Scenario 11: Complete a module
+
+Analyze the module → Review its stories → Implement stories individually → Test → Review → Validate acceptance criteria → Update module status → Generate reports when requested.
+
+These are examples, not rigid sequences.
+
+Allow parallel work only when tasks are independent and safe.
+
+Prevent duplicate skill execution and conflicting modifications.
+
+# 21. TOKEN EFFICIENCY AND ACCURACY
+
+Implement:
+
+- Selective skill loading.
+- Selective agent loading.
+- Targeted source inspection.
+- Selective artifact retrieval.
+- Selective memory retrieval.
+- Progressive disclosure.
+- Reuse of verified knowledge.
+- Minimal duplicate investigation.
+- Targeted file modifications.
+- Relevant validation.
+- Structured completion reports.
+
+Accuracy must always take priority over token reduction.
+
+Never invent token savings or claim improvements without evidence.
+
+# 22. PROJECT DIRECTORY STRUCTURE
+
+Use the following as the proposed project structure.
+
+Adapt it to the actual application and supported Claude Code conventions.
+
+```text
+project/
+│
+├── project-details/
+│   └── project_details.md
+│
+├── modules/
+│   ├── module1_module_specific_name.md
+│   ├── module2_module_specific_name.md
+│   └── module3_module_specific_name.md
+│
+├── stories/
+│   ├── module-name-1/
+│   │   ├── story1_story_name.md
+│   │   └── story2_story_name.md
+│   │
+│   └── module-name-2/
+│       ├── story3_story_name.md
+│       └── story4_story_name.md
+│
+├── project-management/
+│   ├── project_progress.md
+│   ├── module_inventory.md
+│   ├── story_registry.md
+│   ├── module_dependency_matrix.md
+│   └── story_dependency_matrix.md
+│
+├── reports/
+│   ├── pdf/
+│   └── excel/
+│
+├── docs/
+│   ├── project-analysis/
+│   ├── requirements/
+│   ├── story-analysis/
+│   ├── module-planning/
+│   ├── architecture/
+│   ├── database/
+│   ├── frontend/
+│   ├── backend/
+│   ├── api/
+│   ├── security/
+│   ├── testing/
+│   ├── devops/
+│   ├── deployment/
+│   ├── observability/
+│   ├── performance/
+│   ├── accessibility/
+│   ├── qa-uat/
+│   ├── release/
+│   └── project-management/
+│
+├── artifacts/
+│   ├── stories/
+│   ├── story-analysis/
+│   ├── modules/
+│   ├── components/
+│   ├── api/
+│   ├── navigation/
+│   ├── ui-data/
+│   ├── ui-updates/
+│   ├── testing/
+│   ├── architecture/
+│   └── deployment/
+│
+└── .claude/
+    ├── skills/
+    │   ├── SKILLS_CATALOG.md
+    │   ├── claude-efficient-workflow/
+    │   ├── project-analysis/
+    │   ├── project-module-planning/
+    │   ├── story-generation/
+    │   ├── story-analysis/
+    │   ├── project-pdf-report/
+    │   ├── project-excel-report/
+    │   └── ...remaining skills
+    │
+    ├── agents/
+    ├── commands/
+    ├── rules/
+    ├── references/
+    ├── templates/
+    ├── memory/
+    └── settings.json
+```
+
+Important:
+
+- Verify the actual Claude Code conventions before creating native components.
+- Do not assume every proposed directory is a native Claude Code feature.
+- Keep project documents outside the toolkit where appropriate.
+- Do not create empty or unnecessary directories.
+- Do not place generated reports inside the source-code directories.
+
+# 23. IMPLEMENTATION PHASES
+
+Implement the toolkit incrementally.
+
+## Phase 1: Environment Inspection
+
+Inspect the project directory, Claude Code environment and existing components.
+
+Produce an assessment.
+
+## Phase 2: Establish the Foundation
+
+Create and validate:
+
+- `SKILLS_CATALOG.md`
+- `claude-efficient-workflow/SKILL.md`
+- Shared guidelines.
+- Project knowledge structure.
+
+## Phase 3: Design the Complete Toolkit
+
+Define:
+
+- All 36 specialized skills.
+- Skill dependencies.
+- Skill selection rules.
+- Agent architecture.
+- Commands.
+- Artifact architecture.
+- Memory architecture.
+- Shared guidelines.
+- Reporting architecture.
+
+## Phase 4: Implement All Skills
+
+Create all 36 specialized skills.
+
+Implement actual operational procedures, inputs, outputs, validation and reusable references.
+
+Do not create superficial placeholder skills.
+
+## Phase 5: Implement Specialist Agents
+
+Create agents with correct permissions, responsibilities, skill integrations and handoffs.
+
+## Phase 6: Implement Commands
+
+Create commands that invoke the correct skills and agents.
+
+## Phase 7: Implement Artifacts and Templates
+
+Create the reusable templates and schemas.
+
+## Phase 8: Implement Memory and References
+
+Create memory architecture and shared engineering references.
+
+## Phase 9: Integrate the Toolkit
+
+Verify:
+
+- Skill dependencies.
+- Agent handoffs.
+- Command integrations.
+- Cross-references.
+- Workflow orchestration.
+- Configuration.
+- Reporting procedures.
+
+## Phase 10: Validate the Toolkit
+
+Test representative workflows:
+
+1. Analyze a project.
+2. Generate module breakdowns.
+3. Generate module dependency matrices.
+4. Generate globally numbered stories.
+5. Analyze an individual story.
+6. Create a component from a story.
+7. Implement frontend navigation.
+8. Implement a backend feature.
+9. Integrate an API.
+10. Connect real application data.
+11. Debug frontend issues.
+12. Debug backend issues.
+13. Debug database issues.
+14. Execute unit tests.
+15. Execute integration tests.
+16. Review code.
+17. Generate a PDF report.
+18. Generate an Excel workbook.
+19. Refresh project progress.
+20. Validate a release workflow.
+
+Only claim workflows were tested when they were actually executed.
+
+## Phase 11: Documentation
+
+Create a root README.md explaining:
+
+- Toolkit purpose.
+- Directory structure.
+- Skills.
+- Agents.
+- Commands.
+- Artifacts.
+- Memory.
+- Shared references.
+- Configuration.
+- How to invoke each component.
+- How to initialize a new project.
+- How to generate modules.
+- How to generate stories.
+- How to implement one story at a time.
+- How to track progress.
+- How to generate PDF reports.
+- How to generate Excel workbooks.
+- How to extend the toolkit.
+- How to validate the toolkit.
+
+Maintain an accurate implementation tracker.
+
+# 24. PROJECT INITIALIZATION WORKFLOW
+
+After the toolkit has been established, use the following workflow whenever a new software project is supplied.
+
+### Step 1: Receive project details
+
+The user provides:
+
+`project-details/project_details.md`
+
+### Step 2: Analyze the project
+
+Run `project-analysis`.
+
+Understand the complete project and identify missing information.
+
+### Step 3: Generate modules
+
+Run `project-module-planning`.
+
+Generate detailed module documents under:
+
+`modules/`
+
+### Step 4: Generate stories
+
+Run `story-generation`.
+
+Generate individual story documents under:
+
+`stories/`, grouped by parent module.
+
+Ensure global story numbering.
+
+### Step 5: Establish dependencies
+
+Create:
+
+- Module dependency matrix.
+- Story dependency matrix.
+- Implementation sequence.
+- Project roadmap.
+
+### Step 6: Establish tracking
+
+Initialize:
+
+`project-management/project_progress.md`
+
+Initialize the module inventory and story registry.
+
+### Step 7: Prepare reports
+
+When requested, generate the initial project PDF and Excel workbook.
+
+### Step 8: Begin implementation
+
+Wait for the user to select a story or authorize a specific implementation workflow.
+
+Never automatically begin implementing the entire application after project analysis.
+
+# 25. STORY IMPLEMENTATION AND COMPLETION RULES
+
+Every story must have independently tracked implementation and validation status.
+
+For example:
+
+| Area | Status |
+|---|---|
+| Frontend | Completed |
+| Backend | Completed |
+| Database | Completed |
+| API integration | Completed |
+| Unit tests | Completed |
+| Integration tests | In Progress |
+| Code review | Pending |
+| Acceptance validation | Pending |
+
+Use only statuses supported by actual evidence.
+
+When a story is completed:
+
+1. Update its story document.
+2. Update its parent module's progress.
+3. Update the global story registry.
+4. Update `project_progress.md`.
+5. Update dependency status where relevant.
+6. Record test results.
+7. Record unresolved issues.
+8. Make the updated information available to the PDF and Excel reporting skills.
+
+Do not mark dependent stories as completed automatically.
+
+# 26. QUALITY AND SAFETY RULES
+
+1. Use actual supported Claude Code conventions.
+2. Implement every requested skill.
+3. Give every skill a detailed execution procedure.
+4. Ensure every skill produces its expected deliverables.
+5. Avoid generic or superficial instructions.
+6. Never invent project requirements.
+7. Never assume a technology stack.
+8. Inspect actual code before modifying it.
+9. Preserve existing functionality.
+10. Do not silently change architecture.
+11. Ask for essential missing information.
+12. Separate toolkit knowledge from project knowledge.
+13. Keep shared rules centralized.
+14. Use agents only when useful.
+15. Avoid unnecessary automation.
+16. Validate configurations.
+17. Maintain accurate documentation.
+18. Never claim unperformed testing.
+19. Never claim a proposed component is implemented.
+20. Do not trade correctness for token efficiency.
+21. Maintain globally unique story IDs.
+22. Preserve existing module and story identifiers.
+23. Keep module and story documentation traceable.
+24. Generate actual PDF and Excel files when those skills are invoked.
+25. Verify generated report files.
+26. Never fabricate project progress.
+27. Never mark work completed without evidence.
+28. Do not implement unselected stories automatically.
+
+# 27. FINAL ACCEPTANCE CRITERIA
+
+The toolkit is complete only when:
+
+- All foundational files exist.
+- All 36 specialized skills are implemented.
+- The foundational workflow skill is operational.
+- All skills have detailed execution procedures.
+- Project analysis works.
+- Module planning generates actual module files.
+- Module dependencies are documented.
+- Story generation creates actual story files.
+- Story numbering is globally unique.
+- Stories contain implementation requirements and acceptance criteria.
+- Frontend planning is operational.
+- Backend planning is operational.
+- Database planning is operational.
+- API planning is operational.
+- Story-based implementation is operational.
+- Project progress tracking works.
+- Specialist agents are implemented.
+- Commands are implemented.
+- Artifact templates and schemas exist.
+- Memory architecture is established.
+- Shared guidelines and references exist.
+- Skill and agent dependencies are documented.
+- Context-loading rules are established.
+- Configuration files are valid.
+- PDF reporting generates actual PDF files.
+- Excel reporting generates actual Excel workbooks.
+- Reports use current project information.
+- Representative workflows have been tested.
+- Documentation is complete.
+- Remaining limitations are clearly reported.
+
+# 28. FINAL INSTRUCTION
+
+Build a complete new Claude Code AI Development Toolkit.
+
+Do not merely explain how to build it.
+
+Actually create the required files, directories, skills, agents, commands, artifacts, memory architecture, references and configurations.
+
+Do not stop after creating the catalog and foundation.
+
+Implement all requested components incrementally.
+
+The complete toolkit must combine:
+
+- 36 specialized skills.
+- The foundational `claude-efficient-workflow` skill.
+- 12 specialist agents.
+- Reusable commands.
+- Structured artifacts.
+- Persistent knowledge.
+- Project planning.
+- Module-wise documentation.
+- Globally numbered user stories.
+- Frontend engineering.
+- Backend engineering.
+- Database engineering.
+- API engineering.
+- Testing and quality.
+- Project progress management.
+- PDF reporting.
+- Excel reporting.
+- Documentation and maintenance.
+
+Prioritize:
+
+1. Operational functionality.
+2. Detailed task-specific execution procedures.
+3. Clear separation of responsibilities.
+4. Reusability across projects.
+5. Accurate project knowledge.
+6. Manageable module and story decomposition.
+7. Incremental story-based implementation.
+8. Reliable testing and validation.
+9. Accurate progress tracking.
+10. Efficient context loading.
+11. Verifiable results.
+
+At every phase, report:
+
+- Components created.
+- Components reused or modified.
+- Components validated.
+- Components still pending.
+- Actual test results.
+- Generated documents and reports.
+- Unresolved issues.
+
+**START WITH PHASE 1: INSPECT THE EXISTING PROJECT AND CLAUDE CODE ENVIRONMENT. THEN BUILD THE COMPLETE TOOLKIT.**

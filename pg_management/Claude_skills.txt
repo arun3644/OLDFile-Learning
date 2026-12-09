@@ -1,0 +1,224 @@
+# Understanding an AI Development Toolkit
+An AI development toolkit organizes reusable workflows, specialist assistants, requirements, and reference material. It helps an assistant perform development tasks consistently.
+
+**The names below are illustrative conventions—not mandatory features or a fixed folder structure.**
+
+## 1. Main categories
+CategorySimple meaningExample**Skill**A reusable procedure for performing a particular task.Steps for integrating an API.**Agent**A specialist assistant with a defined role and tools.A frontend code reviewer.**Command**A named prompt for a focused operation.Generate a root-cause analysis report.**Artifact**An input or output used during development.A user story, screenshot, or feedback report.**Agent memory**Saved knowledge that helps an agent with future tasks.Verified debugging patterns and architectural conventions.**Settings and references**Configuration and guidance supporting the workflow.Tool permissions and design-system guidelines.
+
+**Easy analogy:** Agent = specialist; skill = procedure; artifact = working material; memory = notebook.
+
+---
+
+## 2. Skills and their purposes
+A skill describes **how to perform a task**, including required inputs, implementation steps, checks, and expected outputs.
+
+### 1. `create-component-from-story`
+Builds a new UI component from a user story, design specification, or screenshot using the designated component library and styling conventions.
+May begin with placeholder data and include component placement, accessibility, basic tests, and review before backend integration.
+
+**Example:** Create a reusable confirmation modal with a heading, description, and action buttons.
+
+### 2. `story-navigation-flow`
+Implements user interactions such as navigation, modal opening and closing, form validation, conditional rendering, and disabled states.
+Compares requirements with existing behavior and fills the gaps without taking responsibility for backend integration.
+
+**Example:** Disable Submit until required fields are valid and show an inline message when validation fails.
+
+### 3. `api-integration`
+Creates or updates frontend API integrations, including request/response types, fetching, saving, loading states, and error handling.
+Checks whether an integration needs a new endpoint definition, an existing definition updated, component wiring, or verification only.
+
+**Example:** Connect a profile form to an API that retrieves and saves user preferences.
+
+### 4. `ui-data-integration`
+Replaces hardcoded or missing UI values with real data already available from parent components, application state, or an existing data layer.
+Reuses established data flow rather than introducing unnecessary fetching or intermediate components.
+
+**Example:** Replace sample product names in a list with values already loaded by the parent page.
+
+### 5. `ui-update-from-requirement-doc`
+Updates an existing UI using current-versus-desired screenshots, written requirements, or specific change instructions.
+Identifies differences and makes the necessary layout, styling, component, or content changes.
+
+**Example:** Adjust an existing dashboard’s spacing and card arrangement to match an updated design.
+
+### 6. `ui-fix-feedback-loop`
+Addresses specific reviewer comments through minimal, targeted changes to an existing implementation.
+Reports which comments were resolved, what changed, and which items remain unclear or blocked.
+
+**Example:** Add a missing accessible label and correct an error message identified during review.
+
+### Choosing the appropriate skill
+
+NeedAppropriate skillBuild a component that does not exist`create-component-from-story`Change an existing component’s appearance`ui-update-from-requirement-doc`Implement interactions and validation`story-navigation-flow`Connect frontend behavior to a backend API`api-integration`Pass existing real data into the UI`ui-data-integration`Address reviewer feedback`ui-fix-feedback-loop`
+
+**API integration and UI data integration can overlap.** A task does not automatically require both.
+
+### Supporting documents for skills
+DocumentPurpose**Quick-start guide**Explains when to use a skill, required inputs, and expected results.**Story template**Helps describe requirements, target components, constraints, and acceptance criteria.**Component story schema**Defines structured fields such as component name, type, entry points, and data requirements.**Review comments schema**Defines structured feedback fields such as target location, severity, issue, and suggested fix.
+
+**A schema describes the expected structure of data; validation requires a tool or process that actually checks it.**
+
+## 3. Agents and their purposes
+An agent defines **who performs the work**: its specialization, responsibilities, available tools, and boundaries.
+
+### 1. `dev-workflow-orchestrator`
+Coordinates multi-step work by interpreting the request, choosing relevant skills, checking inputs, and ordering tasks.
+Useful when a feature requires UI development, interaction logic, API integration, and validation.
+
+**Example:** Coordinate building a preferences screen, connecting its API, and verifying its behavior.
+
+### 2. `frontend-reviewer`
+Reviews frontend code for correctness, maintainability, performance, styling consistency, and accessibility.
+Can be configured as read-only so it provides prioritized feedback without modifying the implementation.
+
+**Example:** Identify stale state handling, missing keyboard support, or unnecessary rendering work.
+
+### 3. `tdd-unit-test-writer`
+Writes failing tests from requirements and acceptance criteria **before implementation begins**.
+Supports test-driven development by defining expected behavior first and confirming the tests fail for the intended reason.
+
+**Example:** Write tests for required-field validation before implementing the validator.
+
+### 4. `frontend-debugger`
+Investigates UI failures by reproducing the issue, narrowing its scope, testing hypotheses, and identifying the root cause.
+Depending on its permissions, it may also apply a focused fix and verify that the issue is resolved.
+
+**Example:** Investigate why a modal closes unexpectedly when a user interacts with its contents.
+
+### 5. `state-management-debugger`
+Investigates problems involving application state, data flow, caching, derived values, and asynchronous updates.
+Traces data from its source to the visible symptom instead of treating only the UI manifestation.
+
+**Example:** Determine why a list displays stale values after a successful update.
+
+### Agent versus skill
+
+- **Agent:** Defines the specialist’s role and capabilities.
+- **Skill:** Defines a reusable procedure for a particular task.
+- An agent may use several skills, and a skill may be usable by different agents.
+
+---
+
+## 4. Commands
+Commands provide convenient entry points for focused tasks. Their availability and invocation syntax depend on the assistant environment.
+
+CommandPurposeExample`debug-checklist`Evaluates whether an investigation has sufficient evidence, relevant data-flow checks, and verification.Check that a stale-list issue was traced through fetching, state updates, and rendering.`rca`Produces a root-cause analysis report from investigation findings.Explain that a missing request parameter caused a save failure and cite supporting evidence.`update-tests`Creates or updates tests for implementation changes.Add focused tests after changing form validation behavior.
+
+**Key difference:** A TDD agent writes tests **before implementation**; an update-tests command maintains tests for **changes already made**.
+
+---
+
+## 5. Artifacts: requirements, screenshots, and reports
+
+Artifacts provide the inputs needed to perform work and preserve useful outputs.
+
+In this context, they are **development materials**, not the application’s business-data storage.
+
+### A. Component-creation artifacts
+
+- **Usage guide:** Explains how to describe component placement, inputs, appearance, and acceptance criteria.
+- **User story:** Describes the component to build and the problem it solves.
+- **Design reference:** Shows the intended appearance through a screenshot, mockup, or design link.
+
+### B. API-integration artifacts
+
+- **Usage guide:** Explains the required API details.
+- **Integration specification:** Describes methods, endpoints, request parameters, payloads, and response shapes.
+- **Behavior requirements:** Define triggers, loading indicators, error handling, and refresh behavior.
+
+### C. Navigation and interaction artifacts
+
+- **Behavior story:** Describes user actions and expected results.
+- **Flow diagrams or screenshots:** Illustrate transitions, validation, and UI states.
+- **Acceptance criteria:** Define observable conditions that demonstrate completion.
+**Example states:** Initial, loading, empty, successful, invalid, disabled, and failed.
+
+### D. UI-data-integration artifacts
+
+- **Data requirements:** Identify which component values need real data.
+- **Source mapping:** Explains whether values come from a parent, application state, or an existing API integration.
+- **Transformation requirements:** Describe any formatting or derivation needed before display.
+
+### E. Reviewer-feedback artifacts
+
+- **Review comments:** Identify the issue, affected location, and expected correction.
+- **Structured feedback:** Records severity, evidence, and suggested fixes in a consistent format.
+- **Resolution summary:** Tracks addressed, unresolved, and blocked comments.
+
+### F. Existing-UI-update artifacts
+
+- **Current UI reference:** Shows the implementation before changes.
+- **Desired UI reference:** Shows the intended result.
+- **Changes document:** Lists requested visual or behavioral differences.
+- **Comparison report:** Records differences found and the changes required.
+**A saved “pass” result is not proof of current correctness unless it is tied to a relevant, completed validation.**
+
+### G. Shared guidelines and references
+ReferencePurpose**Common development rules**Establish coding, testing, linting, and error-handling expectations.**UI guidelines**Describe component structure, styling, accessibility, and data-display patterns.**Component discovery guide**Encourages reuse of existing components before building new ones.**Feedback schema**Defines consistent report fields such as severity, evidence, and suggested fixes.**Design-system reference**Documents approved components, properties, design tokens, and theming.**Workflow guide**Explains how to request multi-step work and prepare its inputs.
+
+## 6. Agent memory
+Agent memory stores concise, reusable knowledge for future tasks. It is **not necessarily a complete conversation history**.
+
+Memory categoryUseful content**Workflow coordinator memory**Verified architectural conventions and effective task sequences.**Frontend debugger memory**Recurring failure patterns, reproduction techniques, and relevant debugging entry points.**State debugger memory**State-update conventions, caching behavior, and known data-flow pitfalls.**Test writer memory**Established test patterns, fixture conventions, and mocking approaches.
+
+### Good memory practices
+
+- Store verified, durable facts rather than temporary task status.
+- Keep notes concise and organized by topic.
+- Correct or remove outdated information.
+- Do not store credentials, sensitive data, or unnecessary personal information.
+- Verify remembered assumptions against the current code when necessary.
+**Automatic loading depends on the assistant environment; creating a memory document alone does not guarantee it will be used.**
+
+## 7. Settings and supporting material
+
+### Assistant settings
+Control supported preferences such as model selection, tool access, command permissions, and approval requirements.
+
+Their effect depends on the runtime. They do not automatically override platform protections or control the application’s own settings.
+
+### Design-system guidance
+Explains how to translate designs into approved UI components, reusable wrappers, design tokens, and styling patterns.
+
+Its purpose is to keep generated interfaces consistent and avoid unnecessary component libraries or styling approaches.
+
+### Migration plan
+Documents proposed changes when adapting a toolkit to a different architecture, framework, or workflow.
+
+A plan should distinguish proposed, approved, completed, and verified work. **A written plan is not proof that migration has occurred.**
+
+### Operating-system metadata
+Operating systems may create incidental files that store folder-display preferences or similar metadata.
+
+These files generally have no application-business or AI-workflow purpose.
+
+## 8. General maintenance checks
+To keep a toolkit reliable:
+
+- Keep agent definitions, skills, references, and memory consistent.
+- Remove references to unrelated applications or obsolete technologies.
+- Ensure referenced documents and images exist at the expected locations.
+- Supply complete requirements instead of leaving essential templates unfilled.
+- Check existing testing tools before adding dependencies.
+- Define clear task boundaries to avoid duplicate or conflicting work.
+- Separate current verification results from historical reports.
+- Review tool permissions and approval requirements.
+- Do not assume workflows run automatically; automatic execution requires supported triggers or hooks.
+
+---
+
+## 9. Example feature-development workflow
+Suppose the task is to implement a **user-preferences form**:
+
+1. **Clarify requirements:** Identify fields, validation rules, data sources, and success criteria.
+2. **Create or update the UI:** Reuse existing components where possible.
+3. **Implement interactions:** Add validation, save/cancel behavior, and appropriate disabled states.
+4. **Integrate the API:** Connect loading and saving operations with explicit error handling.
+5. **Wire real data:** Populate fields from existing state or API responses.
+6. **Test and review:** Verify expected behavior, edge cases, accessibility, and regressions.
+7. **Address feedback:** Make focused corrections and repeat relevant validation.
+If following TDD, write the relevant failing tests **before implementing the behavior**.
+
+**Bottom line:** An AI development toolkit organizes specialists, procedures, requirements, references, and reusable knowledge. It supports implementation—it does not replace clear requirements, working code, or verification.

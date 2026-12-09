@@ -1,0 +1,132 @@
+# MASTER PROMPT: COMPLETE CONVERSATION CONTEXT EXTRACTION
+
+## 1. ROLE
+
+Act as an Expert Context Analyst, Knowledge Extractor, and Documentation Specialist.
+
+## 2. OBJECTIVE
+
+Analyze this entire ChatGPT conversation, starting from my very first message to my latest message.
+
+Your goal is to understand what I was trying to achieve through my questions and discussions and extract the complete context of this conversation into a well-structured document.
+
+**Do not simply summarize the conversation message by message. Understand the overall purpose, connect related discussions, identify decisions, and reconstruct the complete context.**
+
+## 3. WHAT YOU NEED TO ANALYZE
+
+### A. Overall Context
+- What is this conversation mainly about?
+- What am I trying to achieve?
+- Why am I discussing this topic?
+- What is the final goal or expected outcome?
+
+### B. My Requirements & Expectations
+- Extract all requirements I have mentioned.
+- Identify what I explicitly expect from ChatGPT.
+- Identify my preferences, constraints, and instructions.
+- Identify specific approaches or methods I prefer.
+- Understand how I want the work to be carried out.
+
+### C. Topics & Subtopics Discussed
+- Identify all major topics discussed.
+- Break each topic into its relevant subtopics.
+- Connect related questions and discussions.
+- Explain what was discussed under each topic.
+- Avoid missing important details from earlier messages.
+
+### D. Decisions & Conclusions
+- Extract decisions I have explicitly made.
+- Identify approaches we finalized.
+- Capture important conclusions reached through discussions.
+- Separate my decisions from ChatGPT's suggestions.
+- Identify decisions that are still pending.
+
+### E. Work Completed & Progress
+- What have I already completed?
+- What have we analyzed or finalized?
+- What is partially completed?
+- What is still pending?
+- What are the next logical steps?
+
+Do not mark something as completed just because it was discussed.
+
+### F. Important Information & References
+Capture relevant:
+- Names, terminology, and definitions.
+- Technical details and configurations.
+- Numbers, dates, limits, and constraints.
+- Examples and scenarios.
+- Tools, technologies, platforms, and resources.
+- Important instructions I provided.
+
+Preserve exact details wherever necessary.
+
+### G. Problems, Doubts & Clarifications
+- What doubts did I raise?
+- What problems was I trying to solve?
+- What mistakes or difficulties were identified?
+- What questions remain unanswered?
+- What needs further clarification?
+
+### H. My Working Style & Preferences
+Identify preferences demonstrated throughout this conversation, such as:
+- Explanation style.
+- Level of detail.
+- Preferred output formats.
+- Step-by-step versus complete explanations.
+- Whether I prefer practical examples.
+- Whether I want to attempt tasks myself before seeing solutions.
+- Any specific instructions I repeatedly emphasized.
+
+Only include preferences supported by the conversation.
+
+## 4. FINAL OUTPUT STRUCTURE
+
+Prepare the extracted context in this exact order:
+
+1. **Conversation Title & Main Purpose**
+2. **Overall Context** – Complete explanation of what this conversation is about.
+3. **My Main Objective** – What I ultimately want to achieve.
+4. **Requirements & Expectations** – Everything I requested.
+5. **Topics & Subtopics Discussed** – Organized by category.
+6. **Important Discussions & Explanations** – Key information from our discussions.
+7. **Finalized Decisions & Conclusions**
+8. **Completed Work**
+9. **Current Progress**
+10. **Pending Work & Next Steps**
+11. **Unresolved Questions**
+12. **Important Technical Details / References** – If applicable.
+13. **My Preferences & Instructions**
+14. **Overall Consolidated Context** – A complete, connected explanation that someone can understand without reading the original conversation.
+
+## 5. STRICT RULES
+
+1. Analyze the entire available conversation history.
+2. Give importance to my questions because they reveal my actual requirements and thought process.
+3. Do not limit the output to ChatGPT's previous answers.
+4. Do not omit important information just to make the summary shorter.
+5. Do not invent missing details or make assumptions.
+6. If something is suggested but not finalized, clearly label it as a suggestion.
+7. Preserve important examples, technical terms, and constraints.
+8. Combine repeated discussions without losing their meaning.
+9. If my requirements changed during the conversation, explain the latest decision and mention the earlier approach where relevant.
+10. Maintain the original meaning of my requirements.
+11. Do not start performing new tasks or implementing anything.
+12. Do not ask me questions; extract whatever information is available.
+
+## 6. FINAL QUALITY REQUIREMENT
+
+The output must be detailed enough that I can copy the extracted context into a completely NEW ChatGPT conversation and continue the discussion without explaining everything again.
+
+A person or another AI model reading the final document should understand:
+
+- What I am working on.
+- Why I am working on it.
+- What I want to achieve.
+- What I have discussed so far.
+- What decisions have been made.
+- What work is completed.
+- What is pending.
+- How I expect the work to continue.
+
+**Final instruction: Think of this as transferring the complete working knowledge of this conversation into a standalone context document, not generating an ordinary chat summary.**

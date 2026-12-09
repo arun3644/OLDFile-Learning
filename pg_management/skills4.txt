@@ -1,0 +1,2179 @@
+# MASTER PROMPT: BUILD A COMPLETE, REUSABLE CLAUDE CODE AI DEVELOPMENT TOOLKIT
+
+# 1. ROLE AND OBJECTIVE
+
+Act as a Senior Claude Code Toolkit Architect, AI Workflow Architect, Enterprise Software Architect, Full-Stack Engineering Lead, Database Architect, Testing Architect, DevOps Engineer, Business Analyst, Requirements Analyst, and Technical Documentation Specialist.
+
+Build a complete, reusable, operational Claude Code development toolkit that supports different software projects, technology stacks, and business domains.
+
+The toolkit must include:
+
+- Specialized skills and specialist agents.
+- Slash commands and controlled workflows.
+- Shared engineering rules and reusable references.
+- Templates, artifacts, and project knowledge management.
+- Figma screenshot and screen-description analysis.
+- Separate backend and frontend module planning.
+- Optional module requirement review and improvements.
+- New requirement and change intake with explicit approval.
+- Module-based story generation.
+- Story analysis and story-based development.
+- Screen and component implementation.
+- Testing, quality assurance, and code review.
+- Project progress and dependency tracking.
+- PDF and Excel reporting.
+- Documentation and validation.
+
+**Primary objective:** Build the reusable toolkit once and use it to manage and develop multiple software projects through controlled, module-wise and story-wise workflows.
+
+Every component must be operational. Do not create files containing only descriptions of what a skill, agent, or command should do. Include actual responsibilities, instructions, workflows, inputs, outputs, boundaries, and validation criteria.
+
+# 2. CORE OPERATING PRINCIPLES
+
+Follow these rules throughout toolkit creation and project execution.
+
+1. Keep reusable toolkit knowledge separate from project-specific knowledge.
+2. Treat `project-details/project_details.md` as the central source of truth for project information.
+3. Never invent requirements, business rules, database structures, relationships, API contracts, or implementation details.
+4. Distinguish confirmed information, derived information, assumptions, and unresolved questions.
+5. Inspect existing files before modifying them.
+6. Preserve useful existing work and avoid unnecessary duplication.
+7. Create complete, task-specific skills and agents, not generic placeholders.
+8. Never claim completion without verification or evidence.
+9. Keep backend and frontend planning separate.
+10. Generate stories for only one selected module per execution.
+11. Implement only the explicitly selected screen, story, or task.
+12. Do not automatically execute the next independent workflow.
+13. Generate reports only when explicitly requested.
+14. Ask concise clarification questions when essential information is missing.
+15. Obtain approval before destructive operations or significant changes outside the requested scope.
+16. Follow actual Claude Code conventions and installed capabilities. Do not invent native functionality or assume that creating a Markdown file automatically activates a feature.
+17. Module requirement review is optional and must never block story generation.
+18. Never apply module-review recommendations without user selection.
+19. Requirement change intake is independent of module requirement review and story analysis.
+20. Expand short user descriptions into detailed requirement specifications before proposing module changes.
+21. Never modify module documents for a new requirement without explicit approval.
+22. Support full approval, partial approval, rejection, and revision.
+23. When approval is partial, apply only the approved portions.
+24. Do not automatically generate stories or implement functionality after requirement approval.
+25. Never modify unrelated modules, stories, or source code.
+
+# 3. TWO-LAYER ARCHITECTURE
+
+Maintain two independent layers.
+
+## Layer 1: Reusable toolkit
+
+Contains:
+
+- Skills.
+- Agents.
+- Commands.
+- Rules.
+- References.
+- Templates.
+- Reusable workflows.
+- Toolkit documentation and configuration.
+
+It must remain reusable across projects.
+
+## Layer 2: Project workspace
+
+Contains:
+
+- Central project details.
+- Project analysis.
+- Figma screenshots and screen descriptions.
+- Backend and frontend modules.
+- Module requirement reviews.
+- Requirement-change proposals and records.
+- Stories and dependencies.
+- Project decisions and progress.
+- Testing records and reports.
+
+Never mix project-specific requirements into reusable engineering instructions.
+
+# 4. INITIAL ENVIRONMENT INSPECTION
+
+Before creating anything:
+
+1. Inspect the working directory and existing `.claude` structure.
+2. Identify existing skills, agents, commands, rules, references, templates, memory files, and configuration.
+3. Inspect relevant project documentation and source files.
+4. Compare existing components against the required toolkit.
+5. Identify components to create, update, preserve, or improve.
+6. Reuse useful existing work.
+7. Avoid unnecessary overwrites, deletions, and duplicate files.
+
+Provide a concise inventory before or during implementation.
+
+Do not delete existing work merely to match the proposed directory structure.
+
+# 5. REQUIRED DIRECTORY STRUCTURE
+
+Use actual Claude Code conventions and create the following maintainable organization:
+
+```text
+project-root/
+│
+├── .claude/
+│   ├── skills/
+│   │   ├── claude-efficient-workflow/
+│   │   ├── project-analysis/
+│   │   ├── story-analysis/
+│   │   ├── planning-requirements/
+│   │   ├── project-module-planning/
+│   │   ├── story-generation/
+│   │   ├── figma-screen-details-analyze/
+│   │   ├── backend-module-planning/
+│   │   ├── frontend-module-planning/
+│   │   ├── module-requirement-review/
+│   │   ├── requirement-change-intake/
+│   │   ├── screen-implementation/
+│   │   ├── create-component-from-story/
+│   │   ├── story-navigation-flow/
+│   │   ├── api-integration/
+│   │   ├── ui-data-integration/
+│   │   ├── ui-update-from-requirement-doc/
+│   │   ├── ui-fix-feedback-loop/
+│   │   ├── architecture-database/
+│   │   ├── backend-engineering/
+│   │   ├── frontend-engineering/
+│   │   ├── api-engineering/
+│   │   ├── security-engineering/
+│   │   ├── testing-quality/
+│   │   ├── unit-testing-engineering/
+│   │   ├── integration-testing-engineering/
+│   │   ├── database-testing-migration/
+│   │   ├── performance-engineering/
+│   │   ├── accessibility-engineering/
+│   │   ├── git-version-control/
+│   │   ├── code-review-refactoring/
+│   │   ├── dependency-package-management/
+│   │   ├── devops-containerization/
+│   │   ├── cicd-cloud-deployment/
+│   │   ├── observability-monitoring/
+│   │   ├── backup-disaster-recovery/
+│   │   ├── qa-uat-management/
+│   │   ├── production-release-maintenance/
+│   │   ├── architecture-governance/
+│   │   ├── project-progress-management/
+│   │   ├── technical-documentation/
+│   │   ├── project-pdf-report/
+│   │   └── project-excel-report/
+│   │
+│   ├── agents/
+│   ├── commands/
+│   ├── rules/
+│   ├── references/
+│   ├── templates/
+│   └── memory/
+│
+├── project-details/
+│   └── project_details.md
+│
+├── figma_screens/
+│   ├── figma_screenshot/
+│   └── figma_screen_details/
+│
+├── project-modules/
+│   ├── backend/
+│   │   └── module_registry.md
+│   └── frontend/
+│       └── module_registry.md
+│
+├── project-stories/
+│   ├── backend/
+│   └── frontend/
+│
+├── project-management/
+│   ├── project_status.md
+│   ├── module_status.md
+│   ├── story_status.md
+│   ├── screen_status.md
+│   ├── dependency_registry.md
+│   └── decision_log.md
+│
+└── reports/
+    ├── pdf/
+    └── excel/
+```
+
+Create additional files and subdirectories only when needed for actual operation.
+
+Every skill must have its own `SKILL.md` and necessary supporting references or templates.
+
+# 6. CENTRAL PROJECT KNOWLEDGE
+
+Create `project-details/project_details.md` as the single source of truth for project-specific information.
+
+It must dynamically support different software projects.
+
+Include applicable information about:
+
+1. Project name and overview.
+2. Business domain and objectives.
+3. Problem statement and target users.
+4. Stakeholders and user roles.
+5. Functional and non-functional requirements.
+6. Business rules and permissions.
+7. Application architecture.
+8. Technology stack.
+9. Frontend and backend architecture.
+10. Database technology, schema, and relationships.
+11. APIs and external integrations.
+12. Authentication and authorization.
+13. Security and testing requirements.
+14. Infrastructure and deployment.
+15. External dependencies and constraints.
+16. Assumptions and unresolved questions.
+17. Technical decisions.
+18. Current project status.
+
+Classify important information as:
+
+- **Confirmed:** Explicitly provided or verified.
+- **Derived:** Logically derived from confirmed information.
+- **Assumption:** Proposed but not confirmed.
+- **Unresolved:** Requires clarification.
+
+Never convert assumptions into confirmed requirements without approval.
+
+Update this document when confirmed project-level information changes, preserving relevant decision history.
+
+Avoid duplicating the entire project description in module and story documents.
+
+If requirement intake identifies a central project-detail change, request separate approval before modifying this file.
+
+# 7. FIGMA SCREEN MANAGEMENT AND ANALYSIS
+
+Create the skill `figma-screen-details-analyze`.
+
+Its purpose is to analyze screenshots and their corresponding screen-description files.
+
+Input location:
+
+```text
+figma_screens/
+├── figma_screenshot/
+└── figma_screen_details/
+```
+
+Support one screen or multiple screens according to the user's requested scope.
+
+## 7.1 Screenshot-description pairing
+
+For every screen:
+
+1. Identify its screenshot and description.
+2. Compare filenames, identifiers, content, and screen information.
+3. Confirm that both represent the same screen.
+4. Assign a stable screen ID.
+5. Rename files consistently only when the match is clear.
+6. Maintain original-to-new filename mappings.
+
+If pairing is uncertain, ask for clarification. Never guess or rename uncertain pairs.
+
+## 7.2 Screen analysis
+
+Analyze applicable information:
+
+- Screen name and purpose.
+- User roles and actions.
+- Navigation and user journeys.
+- UI components and layouts.
+- Forms, fields, and validation.
+- Buttons and interactions.
+- Loading, empty, success, and error states.
+- Responsive behavior and accessibility.
+- Frontend and backend requirements.
+- APIs and data requirements.
+- Business rules and dependencies.
+- Related screens.
+
+Use only screenshot evidence, descriptions, and confirmed project information.
+
+## 7.3 Screen registry
+
+Maintain:
+
+- Screen ID and name.
+- Original and current screenshot filenames.
+- Original and current description filenames.
+- Pair-matching status.
+- Related frontend and backend modules.
+- Analysis status.
+- Implementation status.
+
+Maintain traceability to the original files.
+
+Do not automatically create modules, stories, or implementations after screen analysis. Finish and wait.
+
+# 8. MODULE PLANNING ARCHITECTURE
+
+Create `project-module-planning` as the central module-decomposition and governance skill.
+
+Actual backend and frontend module creation must be handled by separate skills.
+
+Primary planning inputs:
+
+- `project-details/project_details.md`
+- `figma_screens/figma_screen_details/`
+- Screen registry.
+- Confirmed business requirements.
+- Existing module documents.
+- Relevant technical documentation.
+
+Identify logical business capabilities, responsibilities, boundaries, and dependencies.
+
+Do not create one module for every screenshot automatically. Multiple screens may belong to one module, and a screen may interact with multiple modules.
+
+Maintain screen-to-module traceability.
+
+If descriptions are missing or insufficient, report the gaps rather than inventing requirements.
+
+## 8.1 Backend module planning
+
+Create `backend-module-planning`.
+
+Command: `/backend-module-planning`
+
+Support:
+
+- Planning one selected backend module.
+- Planning all backend modules.
+
+Analyze:
+
+- Business capabilities and rules.
+- Controllers, services, and APIs.
+- Request and response contracts.
+- Database entities and relationships.
+- Validation and transactions.
+- Authentication and authorization.
+- Error handling and security.
+- External integrations.
+- Backend dependencies.
+- Relevant frontend consumers.
+
+Create backend module documents and `project-modules/backend/module_registry.md`.
+
+Never create frontend modules in this workflow.
+
+## 8.2 Backend-first requirement
+
+Backend module planning must be completed before frontend module planning.
+
+After backend planning, stop. Start frontend planning only when the user explicitly invokes it.
+
+## 8.3 Frontend module planning
+
+Create `frontend-module-planning`.
+
+Command: `/frontend-module-planning`
+
+Support:
+
+- Planning one selected frontend module.
+- Planning all frontend modules.
+
+Use:
+
+- Project details.
+- Figma screen analysis.
+- Confirmed workflows.
+- Backend module documentation.
+- Established API contracts.
+
+Analyze:
+
+- Pages and screens.
+- Components and forms.
+- Navigation and interactions.
+- UI states and validations.
+- State management.
+- API integration.
+- Responsive behavior and accessibility.
+- Frontend dependencies.
+- Backend/API dependencies.
+
+Create frontend module documents and `project-modules/frontend/module_registry.md`.
+
+Do not invent backend endpoints or API contracts.
+
+## 8.4 Module documentation
+
+Each module document must contain applicable information:
+
+- Module ID and name.
+- Backend/frontend classification.
+- Purpose and business responsibility.
+- Scope and requirements.
+- Related screen IDs.
+- Functional behavior and business rules.
+- Technical responsibilities.
+- Data and API requirements.
+- Dependencies and related modules.
+- Security and validation.
+- Error handling.
+- Acceptance conditions.
+- Risks and unresolved questions.
+- Implementation status.
+- Related stories.
+
+Use stable IDs:
+
+- `BE-MODULE-001`
+- `FE-MODULE-001`
+
+Keep registries independent and never silently renumber existing modules.
+
+# 9. OPTIONAL MODULE REQUIREMENT REVIEW
+
+Create the independent skill `module-requirement-review`.
+
+Command: `/module-requirement-review`
+
+Role: Senior Business Analyst, Professional Requirements Analyst, Enterprise Requirements Reviewer, and Solution Architect.
+
+**This workflow is optional. Skipping it must never block story generation.**
+
+It can run after module planning or later on an existing module.
+
+Review exactly one selected backend or frontend module per execution.
+
+If the module is unclear, ask the user to identify it.
+
+## 9.1 Inputs
+
+Inspect only relevant information:
+
+- Selected module document.
+- Central project details.
+- Relevant Figma descriptions and screen registry.
+- Related modules.
+- API contracts.
+- Database documentation.
+- Confirmed business rules.
+- Technical decisions and dependencies.
+
+## 9.2 Review responsibilities
+
+Evaluate the selected module for:
+
+**A. Requirement completeness**
+- Missing functional/business requirements.
+- Missing user actions and system behavior.
+- Missing preconditions and postconditions.
+- Missing business rules and scenarios.
+
+**B. Clarity and consistency**
+- Ambiguous or vague descriptions.
+- Conflicting requirements.
+- Unclear expected behavior.
+- Requirements that cannot be tested.
+
+**C. Functional behavior**
+- Missing workflows.
+- Missing validations.
+- Negative scenarios and edge cases.
+- Success/failure behavior and user feedback.
+
+**D. Backend requirements**
+- Business logic and service responsibilities.
+- API operations and contracts.
+- Authorization and validation.
+- Error handling and transactions.
+- Data integrity and integrations.
+
+**E. Frontend requirements**
+- Screens, components, and interactions.
+- Navigation and form behavior.
+- Field validation.
+- Loading, empty, success, and error states.
+- Responsive behavior and accessibility.
+- API integration.
+
+**F. Database and data**
+- Missing data requirements.
+- Unclear entity relationships.
+- Validation and integrity.
+- Persistence and audit requirements where relevant.
+
+Never invent database tables, columns, relationships, data types, or constraints.
+
+**G. Security and quality**
+- Authentication and authorization.
+- Role permissions.
+- Security validations.
+- Performance and accessibility.
+- Testing and acceptance requirements.
+
+**H. Dependencies and integrations**
+- Module relationships.
+- Frontend/backend dependencies.
+- API and external-system dependencies.
+- Integration responsibilities and sequencing.
+
+## 9.3 Review rules
+
+1. Compare the actual module against confirmed project information.
+2. Identify existing coverage before suggesting changes.
+3. Do not repeat requirements already adequately documented.
+4. Avoid unnecessary complexity.
+5. Separate Essential, Recommended, and Optional improvements.
+6. Identify contradictions and unresolved decisions.
+7. Do not convert assumptions into confirmed requirements.
+8. Keep initial analysis read-only.
+9. Never generate stories or implement functionality during review.
+
+## 9.4 Numbered recommendations
+
+Present specific, actionable recommendations using numbered entries.
+
+Each must include:
+
+- Recommendation number and title.
+- Identified gap.
+- Proposed improvement.
+- Reason and expected benefit.
+- Impact: High, Medium, or Low.
+- Classification: Essential, Recommended, or Optional.
+- Whether business confirmation is required.
+
+Example:
+
+**1. Define account activation behavior**
+- Gap: Activation timing is unclear.
+- Recommendation: Document account activation and status transitions.
+- Reason: Prevents inconsistent activation behavior.
+- Impact: High.
+- Classification: Essential.
+- Confirmation required: Yes, if the policy is not established.
+
+Use actual module findings, not generic recommendations.
+
+## 9.5 User selection
+
+After displaying recommendations, stop and wait.
+
+Accept:
+
+- `1, 3, 5`: Apply only those recommendations.
+- `all`: Apply all suitable recommendations.
+- `skip`: Skip the review without changes.
+- `none`: Do not apply recommendations.
+- Clarifications or modifications to individual recommendations.
+
+The user must be able to select using numbers only.
+
+Validate selected numbers. Ask for clarification if invalid or ambiguous.
+
+## 9.6 Applying recommendations
+
+After selection:
+
+1. Verify selected recommendation numbers.
+2. Read the latest selected module document.
+3. Apply only approved recommendations.
+4. Preserve existing valid requirements.
+5. Avoid duplicates.
+6. Maintain module IDs and document structure.
+7. Use an `Approved Requirement Enhancements` section only when necessary.
+8. Preserve confirmed, derived, assumed, and unresolved distinctions.
+9. Mark unresolved business decisions `Pending Confirmation`.
+10. Verify the updated file.
+
+Do not modify unrelated modules, project details, stories, or source code.
+
+## 9.7 Completion
+
+Report:
+
+- Module ID and name.
+- Recommendations reviewed and selected.
+- Recommendations applied.
+- Pending confirmations.
+- Updated file path.
+- Story-generation readiness.
+
+For `skip` or `none`, make no changes and report that the review was completed without applying recommendations.
+
+Never automatically generate stories or start another skill.
+
+# 10. NEW REQUIREMENT AND CHANGE INTAKE
+
+Create the independent skill `requirement-change-intake`.
+
+Command: `/requirement-change-intake`
+
+Role: Senior Business Analyst, Requirements Engineer, Business Requirements Analyst, and Solution Architect.
+
+**Purpose:** Accept a few informal lines from the user, expand them into a complete professional requirement specification, identify affected modules, present proposed changes, and obtain explicit approval before modifying module documents.
+
+This skill is independent of module requirement review and story generation.
+
+## 10.1 Invocation and input
+
+The user explicitly invokes the skill or requests its workflow.
+
+Support:
+
+- New requirements.
+- Additional functionality.
+- Changes to existing functionality.
+
+Examples:
+
+- "When a tenant books a bed, check availability and prevent duplicate bookings."
+- "Allow owners to download monthly payment reports."
+- "Allow cancellation only before the configured cancellation deadline."
+- "Add tenant search by name and phone number."
+
+The user should not need to prepare a complete specification.
+
+## 10.2 Understand the input
+
+Identify:
+
+- New requirement or existing requirement change.
+- Business objective and problem.
+- Affected functionality.
+- Expected behavior.
+- User roles.
+- Likely screens and modules.
+
+If the input is too ambiguous, ask a concise clarification question before preparing the proposal.
+
+Do not modify files at this stage.
+
+## 10.3 Analyze existing project context
+
+Inspect only relevant information:
+
+- Central project details.
+- Backend and frontend registries.
+- Affected module documents.
+- Figma descriptions and screen information.
+- Existing API contracts.
+- Database documentation.
+- Business rules and technical decisions.
+- Related stories where applicable.
+- Relevant architecture and dependencies.
+
+Do not scan unrelated files unnecessarily.
+
+## 10.4 Expand into a detailed requirement
+
+Transform the original input into a structured specification containing applicable sections:
+
+1. Requirement ID.
+2. Title and type.
+3. Original user input.
+4. Business objective and problem statement.
+5. Requirement overview.
+6. Detailed behavior.
+7. Actors and user roles.
+8. Preconditions and triggering action.
+9. Main and alternative workflows.
+10. Expected system behavior.
+11. Business rules.
+12. Functional requirements.
+13. Validations.
+14. Frontend requirements.
+15. Backend requirements.
+16. API requirements.
+17. Database impact.
+18. Data integrity.
+19. Authentication and authorization.
+20. Security considerations.
+21. Error and success handling.
+22. Positive and negative scenarios.
+23. Edge cases.
+24. Dependencies.
+25. Non-functional requirements.
+26. Acceptance criteria.
+27. Related modules and screens.
+28. Related stories where applicable.
+29. Open questions.
+30. Assumptions.
+31. Decisions requiring confirmation.
+
+Include only relevant sections.
+
+Classify information as:
+
+- Confirmed from existing project information.
+- Explicitly provided by the user.
+- Derived from confirmed information.
+- Proposed new requirement.
+- Assumption.
+- Unresolved.
+
+Never convert proposals or assumptions into confirmed business rules.
+
+## 10.5 Backend and frontend impact analysis
+
+Identify affected modules and explain the exact proposed changes.
+
+**Backend impact:**
+- Business logic.
+- Controllers and services.
+- API endpoints and contracts.
+- Validation.
+- Database operations and integrity.
+- Authentication and authorization.
+- Transactions and error handling.
+- External integrations and dependencies.
+
+**Frontend impact:**
+- Screens and components.
+- Forms, fields, and interactions.
+- Navigation and search.
+- UI states and validations.
+- API integration.
+- Success and error messages.
+- Responsive behavior and accessibility.
+
+Also identify:
+
+- Existing backend modules to update.
+- Existing frontend modules to update.
+- Potentially necessary new modules.
+- Related screen IDs.
+- Related stories.
+- Dependencies.
+
+Do not create new modules automatically. Explain why a new module is necessary and obtain approval before creating it.
+
+If module identification is uncertain, ask for clarification.
+
+## 10.6 Conflict and impact analysis
+
+Compare the proposed requirement with existing requirements, modules, stories, and architecture.
+
+Identify:
+
+- Business-rule conflicts.
+- Existing module or story conflicts.
+- Changes to previously approved behavior.
+- API compatibility concerns.
+- Database and dependency impacts.
+- Security implications.
+- Regression risks.
+
+For an existing requirement change, explicitly explain:
+
+1. Current documented behavior.
+2. Proposed behavior.
+3. What changes.
+4. What remains unchanged.
+5. Affected modules and screens.
+6. Existing stories that may require revision.
+
+Never silently replace approved requirements.
+
+## 10.7 Present the proposal before modifying files
+
+Present the complete proposal in chat using this structure:
+
+### New Requirement / Requirement Change Proposal
+
+- Requirement ID.
+- Title.
+- Type.
+- Original user input.
+- Detailed requirement.
+- Business rules and workflows.
+- Functional requirements.
+- Validation and acceptance criteria.
+- Backend impact.
+- Frontend impact.
+- Related screens.
+- Dependencies.
+- Existing behavior impact.
+- Open questions.
+- Assumptions.
+- Exact proposed file updates and sections.
+
+The specification must be detailed enough for the user to understand every proposed change.
+
+**No project files may be modified before explicit approval.**
+
+## 10.8 Explicit approval
+
+Ask:
+
+**Do you approve adding this requirement to the identified module documents?**
+
+Accept:
+
+- `Yes` / `Approve`: Approve the complete proposal.
+- `No` / `Reject`: Reject it.
+- `Modify`: Request changes.
+- `Approve backend only`: Approve only backend changes.
+- `Approve frontend only`: Approve only frontend changes.
+- `Approve sections 1, 2, 4`: Approve selected sections.
+- Natural-language clarification or correction.
+
+Do not infer approval from silence, questions, or requests to review the proposal.
+
+If ambiguous, ask for clarification.
+
+## 10.9 Apply approved changes
+
+Only after explicit approval:
+
+1. Re-read the latest affected module documents.
+2. Verify that the proposal remains consistent with current project information.
+3. Identify the exact approved sections and behaviors.
+4. Update only approved backend and/or frontend module documents.
+5. Preserve existing valid requirements.
+6. Avoid duplicate information.
+7. Preserve module IDs and traceability.
+8. Update relevant dependencies.
+9. Record the approved requirement change.
+10. Update project tracking when actual project state changes.
+11. Verify all modifications.
+
+For existing requirement changes, preserve useful previous behavior and decision history.
+
+Do not automatically modify existing stories or source code.
+
+## 10.10 Partial approval
+
+Support approval of only selected portions.
+
+Examples:
+
+- Backend approved, frontend deferred.
+- Business rule approved, API change deferred.
+- Requirement approved, one policy decision pending.
+
+Apply only approved portions, record deferred items, and report the resulting scope.
+
+Never infer approval for related changes that were not selected.
+
+## 10.11 Rejection
+
+If rejected:
+
+- Do not modify module documents.
+- Do not change API or database documentation.
+- Do not create stories.
+- Do not implement functionality.
+- Do not record a rejection in project decision tracking unless requested.
+
+Report that no module changes were made and stop.
+
+## 10.12 Modification requests
+
+If the user requests modifications:
+
+1. Understand the correction.
+2. Revise the detailed requirement.
+3. Reassess affected modules and impacts.
+4. Present the revised proposal.
+5. Request approval again.
+
+Do not modify files until the revised proposal is approved.
+
+## 10.13 Central project details
+
+If the requirement changes `project_details.md`:
+
+- Explain why.
+- Show the exact proposed update.
+- Obtain separate explicit approval.
+- Do not assume that module-update approval includes central-document approval.
+
+## 10.14 Completion report
+
+Report:
+
+- Requirement ID and title.
+- Original input.
+- Approved detailed requirement.
+- Updated backend and frontend modules.
+- Related screens and dependencies.
+- Exact modified files and sections.
+- Deferred decisions.
+- Existing stories potentially requiring revision.
+
+**Strict boundary:** This skill must never automatically create modules, generate stories, modify stories, implement functionality, change source code, or start another skill.
+
+# 11. STORY GENERATION
+
+Create `story-generation`.
+
+Command: `/story-generation`
+
+Generate implementation-ready stories for exactly one selected module per execution.
+
+Never generate stories for all backend and frontend modules in one operation.
+
+If the module is unclear, ask the user to identify it.
+
+## 11.1 Inputs and requirements
+
+Read:
+
+- Latest selected module document.
+- Central project details.
+- Relevant screen descriptions.
+- Related modules and dependencies.
+- Approved requirement changes.
+- Existing story registry and story files.
+
+Module requirement review is optional. Do not automatically invoke it or block story generation because it was skipped.
+
+If critical information is missing, report gaps and ask for clarification. Do not invent requirements.
+
+## 11.2 Global story IDs
+
+Maintain one globally sequential story ID sequence shared by backend and frontend:
+
+`STORY-001`, `STORY-002`, `STORY-003`, etc.
+
+Before assigning IDs:
+
+1. Read the story registry.
+2. Inspect existing story files.
+3. Identify the highest valid assigned ID.
+4. Assign the next available ID.
+5. Update the registry.
+
+Never reuse or silently change existing IDs. Report historical inconsistencies and request approval before restructuring.
+
+## 11.3 Folder structure
+
+```text
+project-stories/
+├── backend/
+│   └── BE-MODULE-001_module-name/
+│       └── STORY-001.md
+└── frontend/
+    └── FE-MODULE-001_module-name/
+        └── STORY-002.md
+```
+
+## 11.4 Story content
+
+Include applicable details:
+
+- Story ID, title, and type.
+- Backend/frontend classification.
+- Parent module.
+- Related screen IDs.
+- Actor and objective.
+- Business value.
+- Description and scope.
+- Functional requirements.
+- Business rules.
+- Preconditions and postconditions.
+- Inputs and outputs.
+- Field validation.
+- API and database requirements.
+- UI behavior.
+- Error and success handling.
+- Positive and negative scenarios.
+- Edge cases.
+- Dependencies and security.
+- Implementation considerations.
+- Acceptance criteria.
+- Testing requirements.
+- Definition of Done.
+- Priority, complexity, and status.
+
+Frontend stories must include relevant UI and API integration details.
+
+Backend stories must include relevant business logic, data, API, validation, and security requirements.
+
+Stories must be small enough to implement and test, clearly scoped, traceable, and testable.
+
+## 11.5 Completion
+
+Save story files, update the global registry, module-to-story traceability, and relevant tracking.
+
+Report generated story IDs and paths.
+
+Stop without analyzing or implementing stories automatically.
+
+# 12. STORY ANALYSIS
+
+Create `story-analysis`.
+
+Command: `/story-analysis`
+
+Analyze one selected story using:
+
+- Selected story.
+- Parent module.
+- Central project details.
+- Related screen descriptions.
+- Relevant modules.
+- Dependencies.
+- Existing implementation where necessary.
+- Technical documentation.
+
+Provide:
+
+1. Summary and objective.
+2. Business value.
+3. Confirmed and derived requirements.
+4. Missing information and ambiguities.
+5. Contradictions.
+6. Frontend/backend impact.
+7. Database and API impact.
+8. Business rules.
+9. Preconditions and postconditions.
+10. Positive, negative, and edge scenarios.
+11. Error scenarios.
+12. Security and performance.
+13. Dependencies and risks.
+14. Acceptance criteria review.
+15. Testing requirements.
+16. Implementation sequence.
+17. Recommended skills and agents.
+18. Readiness assessment.
+19. Clarification questions.
+
+Classify readiness as:
+
+- Ready.
+- Ready with minor clarifications.
+- Blocked by missing information.
+
+Do not implement during analysis unless separately requested.
+
+**Distinction:** Story analysis evaluates an individual story. Module requirement review improves module documentation. Requirement change intake expands and manages new or changed requirements. Module planning creates modules.
+
+# 13. SCREEN IMPLEMENTATION
+
+Create `screen-implementation`.
+
+Command: `/screen-implementation`
+
+Create the shared guide:
+
+`.claude/references/screen_module_implementation_guide.md`
+
+The guide must provide practical implementation instructions covering:
+
+1. Locate the selected screenshot and matching description.
+2. Verify screen ID and registry.
+3. Read related frontend and backend modules.
+4. Identify relevant stories.
+5. Inspect existing source code and architecture.
+6. Discover reusable components and patterns.
+7. Check dependencies and API contracts.
+8. Prepare an implementation plan.
+9. Implement approved backend work within scope.
+10. Implement frontend screen and components.
+11. Integrate APIs.
+12. Implement validation and error handling.
+13. Implement loading, empty, success, and error states.
+14. Address responsiveness and accessibility.
+15. Run relevant tests.
+16. Compare the implementation against the Figma reference.
+17. Record evidence.
+18. Update relevant statuses.
+
+Implement only the selected screen and approved scope.
+
+If backend dependencies are unfinished, identify them and proceed only where available contracts and approved scope permit.
+
+# 14. STORY-BASED DEVELOPMENT
+
+Create and configure:
+
+- `/implement-story`
+- `/backend-development`
+- `/frontend-development`
+- `/testing`
+
+When a story is selected:
+
+1. Read the story and parent module.
+2. Read relevant project details.
+3. Inspect related screens and dependencies.
+4. Inspect existing implementation.
+5. Identify engineering standards.
+6. Load only relevant skills and agents.
+7. Prepare an implementation plan.
+8. Implement only the selected story.
+9. Run relevant tests.
+10. Review the implementation.
+11. Verify acceptance criteria.
+12. Record evidence.
+13. Update tracking.
+
+Never start another story automatically.
+
+## Backend development
+
+Follow existing architecture, module requirements, API contracts, and database schema.
+
+Respect controllers, services, repositories, DTOs, validation, authentication, authorization, transactions, exception handling, logging, security, and testing.
+
+Never invent schema fields, relationships, API fields, or business rules.
+
+## Frontend development
+
+Follow existing architecture, design system, screen descriptions, and Figma references.
+
+Respect components, navigation, responsive design, forms, validation, state management, API integration, loading/error states, and accessibility.
+
+Reuse existing components. Do not introduce major dependencies or a new design system without justification and approval.
+
+## Completion criteria
+
+A story can be marked completed only when:
+
+- Implementation is complete.
+- Relevant tests have been executed.
+- Tests pass or exceptions are documented.
+- Required code review is completed.
+- Acceptance criteria are verified.
+- Evidence is recorded.
+
+Writing code alone is not sufficient to mark a story complete.
+
+# 15. FULL-STACK ENGINEERING COVERAGE
+
+The toolkit must provide practical engineering guidance for:
+
+## Frontend
+Pages, components, forms, interactions, navigation, state management, client-side validation, APIs, UI states, error handling, responsiveness, accessibility, and frontend testing.
+
+## Backend
+Controllers, services, repositories, DTOs, business logic, APIs, HTTP methods, contracts, validation, authentication, authorization, transactions, exception handling, logging, security, and backend testing.
+
+## Database
+Tables, entities, primary and foreign keys, relationships, columns, data types, constraints, indexes, nullability, defaults, integrity, migrations, queries, transactions, and database testing.
+
+Always use the actual supplied or verified schema. Never invent database structures.
+
+## API
+Contracts, endpoints, HTTP methods, request/response structures, authentication, authorization, validation, error responses, integrations, versioning, and API testing.
+
+Maintain consistency between backend contracts and frontend consumers.
+
+# 16. SPECIALIZED SKILL INVENTORY
+
+Create all 42 specialized skills below and one foundational skill.
+
+Every skill must have its own complete `SKILL.md` and necessary supporting files.
+
+## Category A: Project analysis and planning
+
+1. `project-analysis` — Analyze project requirements, architecture, scope, constraints, and technical context.
+2. `story-analysis` — Analyze individual stories, dependencies, readiness, risks, and acceptance criteria.
+3. `planning-requirements` — Convert business needs into structured, traceable requirements.
+4. `project-module-planning` — Define module boundaries, decomposition, relationships, and dependencies.
+5. `story-generation` — Generate implementation-ready stories for one selected module.
+6. `figma-screen-details-analyze` — Analyze and manage screenshot-description pairs.
+7. `backend-module-planning` — Independently plan backend modules.
+8. `frontend-module-planning` — Plan frontend modules after backend planning.
+9. `module-requirement-review` — Review one selected module, produce numbered improvement recommendations, and apply only user-selected recommendations.
+10. `requirement-change-intake` — Expand short requirement descriptions into detailed specifications, identify affected modules, request explicit approval, and selectively apply approved changes. Support partial approval, rejection, and revision.
+
+## Category B: Frontend and UI engineering
+
+11. `create-component-from-story` — Create or update reusable components from a selected story.
+12. `story-navigation-flow` — Analyze and implement navigation and user journeys.
+13. `api-integration` — Integrate frontend and backend using confirmed contracts.
+14. `ui-data-integration` — Connect components to application data and state.
+15. `ui-update-from-requirement-doc` — Update UI based on confirmed requirements.
+16. `ui-fix-feedback-loop` — Analyze UI feedback, identify root causes, and implement approved fixes.
+17. `screen-implementation` — Implement selected screens using Figma references, modules, stories, and dependencies.
+
+## Category C: Architecture and core engineering
+
+18. `architecture-database` — Design and review application architecture and database structures.
+19. `backend-engineering` — Implement and maintain backend functionality.
+20. `frontend-engineering` — Implement and maintain frontend functionality.
+21. `api-engineering` — Design, implement, document, and validate APIs.
+22. `security-engineering` — Identify and address application security risks.
+
+## Category D: Testing and quality
+
+23. `testing-quality` — Manage testing strategy and quality assurance.
+24. `unit-testing-engineering` — Design and implement isolated unit tests.
+25. `integration-testing-engineering` — Test interactions between services and components.
+26. `database-testing-migration` — Validate database behavior, schema changes, and migrations.
+27. `performance-engineering` — Analyze and improve performance and scalability.
+28. `accessibility-engineering` — Evaluate and improve accessibility.
+
+## Category E: Code and dependency management
+
+29. `git-version-control` — Manage branches, commits, merges, and version control.
+30. `code-review-refactoring` — Review code quality and perform safe refactoring.
+31. `dependency-package-management` — Manage package versions, compatibility, and dependency risks.
+
+## Category F: DevOps and infrastructure
+
+32. `devops-containerization` — Manage containers and development infrastructure.
+33. `cicd-cloud-deployment` — Manage CI/CD and cloud deployment.
+34. `observability-monitoring` — Manage logs, metrics, tracing, and monitoring.
+35. `backup-disaster-recovery` — Manage backups, restoration, and disaster recovery.
+
+## Category G: Delivery and governance
+
+36. `qa-uat-management` — Manage QA, UAT, defects, and sign-off.
+37. `production-release-maintenance` — Manage production releases and maintenance.
+38. `architecture-governance` — Maintain architecture standards and technical decisions.
+39. `project-progress-management` — Track project, module, story, screen, and testing progress.
+40. `technical-documentation` — Create and maintain technical documentation.
+
+## Category H: Reporting
+
+41. `project-pdf-report` — Generate professional PDF project reports.
+42. `project-excel-report` — Generate structured Excel reports.
+
+## Foundational skill
+
+`claude-efficient-workflow`
+
+Guide Claude Code on project-context loading, skill and agent selection, workflow execution, and token-efficient operation.
+
+**Total: 42 specialized skills + 1 foundational skill.**
+
+# 17. SKILL IMPLEMENTATION STANDARDS
+
+Each `SKILL.md` must contain:
+
+1. Name and purpose.
+2. Responsibilities and scope.
+3. When to use it.
+4. Supported invocation method.
+5. Required and optional inputs.
+6. Scope selection.
+7. Step-by-step execution instructions.
+8. Relevant project rules and engineering standards.
+9. Files and directories to inspect.
+10. Files it may create or modify.
+11. Files it must not modify.
+12. Expected outputs.
+13. Validation requirements.
+14. Missing-information and error handling.
+15. Completion criteria.
+16. Next recommended skill, without automatic execution.
+
+Additional requirements:
+
+- Give each skill its own specific workflow.
+- Reference shared rules instead of duplicating them.
+- Create supporting files only when useful.
+- Avoid generic placeholder instructions.
+- Ensure each skill can perform its stated task independently.
+- Follow actual Claude Code skill conventions.
+- Do not rely on undocumented behavior.
+
+`SKILLS_CATALOG.md` may index the skills but cannot replace their individual instructions.
+
+# 18. SPECIALIST AGENTS
+
+Create these 12 agents:
+
+1. `dev-workflow-orchestrator`
+2. `software-architecture-reviewer`
+3. `frontend-reviewer`
+4. `backend-reviewer`
+5. `database-reviewer`
+6. `tdd-test-engineer`
+7. `frontend-debugger`
+8. `backend-debugger`
+9. `database-debugging-specialist`
+10. `state-management-debugger`
+11. `security-reviewer`
+12. `api-reviewer`
+
+Every agent must define:
+
+- Name and purpose.
+- Role and responsibilities.
+- Activation conditions.
+- Required inputs and expected outputs.
+- Relevant skills.
+- Tools and permissions.
+- Read/write boundaries.
+- Handoff rules.
+- Validation criteria.
+
+Agent rules:
+
+- Activate only relevant agents.
+- Do not activate every agent for every task.
+- Reviewers remain read-only unless modifications are requested.
+- Debugging agents investigate before proposing or applying fixes.
+- The orchestrator respects the selected scope and workflow boundaries.
+- Agents use actual project knowledge and engineering standards.
+- Agents never independently start unrelated workflows.
+- Agents cannot bypass approval requirements.
+
+# 19. SLASH COMMANDS
+
+Create practical commands using supported Claude Code conventions.
+
+| Command | Responsibility |
+|---|---|
+| `/project-analysis` | Analyze project requirements and technical context |
+| `/project-status` | Display current progress |
+| `/next-task` | Identify the next eligible task without implementing it |
+| `/figma-screen-details-analyze` | Analyze supplied screen-description pairs |
+| `/backend-module-planning` | Plan backend modules |
+| `/frontend-module-planning` | Plan frontend modules |
+| `/module-requirement-review` | Review one module and provide numbered recommendations |
+| `/requirement-change-intake` | Expand a short requirement, request approval, and apply approved changes |
+| `/generate-modules` | Route to the appropriate module-planning workflow |
+| `/story-generation` | Generate stories for one selected module |
+| `/story-analysis` | Analyze a selected story |
+| `/implement-story` | Implement one selected story |
+| `/screen-implementation` | Implement one selected screen |
+| `/backend-development` | Execute selected backend work |
+| `/frontend-development` | Execute selected frontend work |
+| `/create-component` | Create or update a component |
+| `/api-integration` | Execute selected API integration |
+| `/testing` | Execute selected testing work |
+| `/update-tests` | Update relevant tests |
+| `/debug-checklist` | Perform structured debugging |
+| `/rca` | Perform root-cause analysis |
+| `/architecture-review` | Review architecture |
+| `/code-review` | Review selected code |
+| `/release-checklist` | Prepare release checklist |
+| `/review-feedback` | Analyze and address review feedback |
+| `/project-pdf-report` | Generate a PDF report |
+| `/project-excel-report` | Generate an Excel report |
+
+Every command must define its inputs, behavior, scope, expected output, and relevant skill.
+
+Avoid duplicate commands that perform the same task.
+
+# 20. MANUAL WORKFLOW CONTROL
+
+This section takes priority over any general orchestration instructions.
+
+The user controls every independent workflow.
+
+## 20.1 Project initialization sequence
+
+The intended workflow is:
+
+1. User provides or updates `project-details/project_details.md`.
+2. User invokes `/project-analysis`.
+3. User supplies Figma screenshots and descriptions.
+4. User invokes `/figma-screen-details-analyze`.
+5. User invokes `/backend-module-planning`.
+6. Backend modules and registry are created.
+7. Workflow stops.
+8. User explicitly invokes `/frontend-module-planning`.
+9. Frontend modules and registry are created.
+10. Workflow stops.
+11. User optionally invokes `/module-requirement-review` for one module.
+12. Numbered recommendations are presented.
+13. User selects recommendation numbers or skips.
+14. Only selected recommendations are applied.
+15. Workflow stops.
+16. User selects one module and invokes `/story-generation`.
+17. Stories for that module are created.
+18. User selects a story for analysis or implementation.
+
+The user may invoke requirement change intake at any appropriate point.
+
+## 20.2 Requirement change workflow
+
+1. User provides a few lines describing a new requirement or change.
+2. The skill analyzes relevant project information.
+3. The skill expands the input into a detailed specification.
+4. It identifies affected modules and screens.
+5. It explains the proposed changes.
+6. It requests explicit approval.
+7. User approves, partially approves, rejects, or requests modifications.
+8. Only approved changes are applied.
+9. Updated files are verified.
+10. Workflow stops.
+
+## 20.3 No automatic chaining
+
+Never automatically:
+
+- Analyze all screens when only one is requested.
+- Generate modules after screen analysis without instruction.
+- Start frontend planning immediately after backend planning.
+- Run module requirement review automatically.
+- Apply recommendations without selection.
+- Invoke requirement change intake automatically.
+- Add requirements without approval.
+- Generate stories for multiple modules in one execution.
+- Move to another module after finishing the selected module.
+- Implement a story immediately after generation.
+- Implement multiple stories after one story.
+- Run project-wide testing for a single-story request.
+- Generate reports without explicit request.
+- Perform unrelated audits or refactoring.
+
+A skill may execute all internal steps required for its own task but must not silently invoke the next independent workflow.
+
+## 20.4 Scope and clarification
+
+Support:
+
+- One or all supplied screens.
+- One or all backend modules.
+- One or all frontend modules.
+- One selected module for requirement review.
+- A short new requirement or change.
+- Full or partial requirement approval.
+- One selected module for story generation.
+- One selected story or screen.
+- Selected testing and review tasks.
+
+Requirement intake may identify multiple affected modules but must explicitly list them and obtain approval before updating them.
+
+If the selected screen, module, story, or scope is unclear, ask one concise question.
+
+# 21. PROJECT TRACKING
+
+Maintain:
+
+```text
+project-management/
+├── project_status.md
+├── module_status.md
+├── story_status.md
+├── screen_status.md
+├── dependency_registry.md
+└── decision_log.md
+```
+
+Track backend and frontend separately.
+
+## Project status
+
+Include:
+
+- Project overview.
+- Overall progress.
+- Backend and frontend planning status.
+- Module, story, and screen counts/status.
+- Testing status.
+- Blockers and important decisions.
+- Last updated information.
+
+## Module status
+
+Track:
+
+- Module ID and name.
+- Backend/frontend classification.
+- Planning status.
+- Requirement-review status.
+- Requirement-change status.
+- Story-generation status.
+- Implementation and testing status.
+- Dependencies and blockers.
+
+Requirement-review statuses may include:
+
+- Not Reviewed.
+- Reviewed – Recommendations Available.
+- Partially Updated.
+- Updated.
+- Skipped.
+
+Requirement-change statuses may include:
+
+- No Pending Changes.
+- Proposal Prepared.
+- Awaiting Approval.
+- Partially Approved.
+- Approved.
+- Rejected.
+- Applied.
+- Pending Clarification.
+
+Skipped or unreviewed modules must not automatically block story generation.
+
+## Story status
+
+Track story ID, title, parent module, classification, priority, status, dependencies, implementation, testing, and acceptance.
+
+## Screen status
+
+Track screen ID, name, screenshot-description pair, related modules/stories, analysis, implementation, and validation status.
+
+## Status lifecycle
+
+Use applicable values:
+
+- Not Started.
+- Analyzing.
+- Planned.
+- Ready.
+- In Progress.
+- Blocked.
+- In Review.
+- Testing.
+- Completed.
+
+Only mark work completed when appropriate evidence exists.
+
+Update tracking when actual project state changes, not merely because a report was generated.
+
+# 22. PDF REPORTING
+
+Create `project-pdf-report`.
+
+Command: `/project-pdf-report`
+
+Generate reports only when explicitly requested.
+
+The skill must:
+
+1. Read current project details and relevant registries.
+2. Read current tracking information.
+3. Collect verified progress.
+4. Identify blockers and incomplete work.
+5. Generate a professional PDF.
+6. Save it under `reports/pdf/`.
+7. Verify that it exists and opens successfully.
+8. Report the exact output path.
+
+Include applicable information:
+
+- Project overview and objectives.
+- Architecture summary.
+- Backend and frontend module progress.
+- Requirement-review status.
+- Approved requirement changes.
+- Story and screen progress.
+- Dependencies and blockers.
+- Testing summary.
+- Risks and next eligible work.
+
+Never invent completion percentages, test results, or project information.
+
+Inspect existing reports before overwriting them.
+
+# 23. EXCEL REPORTING
+
+Create `project-excel-report`.
+
+Command: `/project-excel-report`
+
+Generate reports only when explicitly requested.
+
+Save under `reports/excel/`.
+
+Include worksheets:
+
+1. Project Overview.
+2. Module Tracking.
+3. Story Tracking.
+4. Dependencies.
+5. Development Progress.
+6. Testing Summary.
+
+Use appropriate:
+
+- Structured tables and filters.
+- Frozen header rows.
+- Suitable column widths.
+- Formulas and progress indicators.
+- Conditional formatting.
+- Consistent statuses.
+- Readable formatting.
+
+Include requirement-review and requirement-change statuses where relevant.
+
+Use actual project records. Never fabricate missing data.
+
+Verify the workbook exists and is readable. Inspect existing reports before overwriting.
+
+# 24. SHARED ENGINEERING RULES
+
+Create reusable rules under `.claude/rules/`:
+
+- `AGENT_COMMON_RULES.md`
+- `SKILL_AUTHORING_GUIDELINES.md`
+- `ENGINEERING_STANDARDS.md`
+- `PROJECT_CONTEXT_RULES.md`
+- `DOCUMENTATION_RULES.md`
+- `TESTING_STANDARDS.md`
+- `SECURITY_STANDARDS.md`
+- `ARCHITECTURE_STANDARDS.md`
+- `TOKEN_EFFICIENCY_RULES.md`
+- `UI_DESIGN_GUIDELINES.md`
+- `DESIGN_SYSTEM_GUIDELINES.md`
+- `COMPONENT_DISCOVERY_GUIDE.md`
+- `WORKFLOW_GUIDELINES.md`
+- `ARTIFACT_AUTHORING_GUIDELINES.md`
+- `PROJECT_PLANNING_GUIDELINES.md`
+- `STORY_DECOMPOSITION_GUIDELINES.md`
+- `PROJECT_TRACKING_GUIDELINES.md`
+- `REPORTING_GUIDELINES.md`
+
+Make rules practical, reusable, and non-duplicative. Reference shared rules from skills and agents.
+
+# 25. TEMPLATES AND REUSABLE ARTIFACTS
+
+Create reusable templates where appropriate.
+
+## Project planning
+- Project analysis.
+- Requirements specification.
+- Project overview.
+- Module breakdown and specification.
+- Module registry and dependency mapping.
+- Project roadmap and inventory.
+
+## Screens and stories
+- Figma screen analysis.
+- Screen registry.
+- Screen-to-module traceability.
+- Story and story-analysis templates.
+- Story readiness and clarification.
+- Story dependency mapping.
+- Global story registry.
+- Module-to-story traceability.
+- Acceptance criteria and test cases.
+
+## Module requirement review
+- Review checklist.
+- Recommendation template.
+- Numbered recommendation report.
+- Approved enhancement record.
+- Pending business-confirmation record.
+
+Support backend and frontend modules, optional recommendations, and user-controlled selection.
+
+## Requirement change intake
+- Short requirement input record.
+- New requirement specification.
+- Existing requirement change specification.
+- Requirement impact analysis.
+- Affected-module mapping.
+- Backend/frontend impact assessment.
+- Proposed module updates.
+- Full and partial approval records.
+- Rejection record.
+- Pending clarification record.
+- Approved requirement change history.
+
+Preserve traceability between original input, detailed proposal, affected modules, proposed changes, and approval decisions.
+
+Completing a template does not mean a proposed requirement has been approved.
+
+## Frontend and backend
+- Component specification.
+- Navigation flow.
+- UI state specification.
+- Form and validation specification.
+- API contract.
+- Backend service specification.
+- Database design and migration.
+- Integration specification.
+
+## Testing and quality
+- Test plan and test case.
+- Test execution result.
+- Defect report.
+- Regression checklist.
+- UAT checklist.
+- Performance report.
+- Security review.
+
+## Architecture and delivery
+- BRD, SRS, FRD, HLD, LLD.
+- Architecture decision record.
+- ER documentation.
+- Security and performance assessment.
+- Root-cause analysis.
+- Code review.
+- Deployment and release plan.
+- Rollback plan.
+- Backup and recovery plan.
+- Incident report.
+
+## Project management and reporting
+- Project, module, story, and screen status.
+- Dependency registry.
+- Decision log.
+- PDF report structure.
+- Excel workbook structure.
+
+Templates must be reusable across project types. Do not force irrelevant templates on a project.
+
+# 26. MEMORY AND PROJECT KNOWLEDGE MANAGEMENT
+
+Use only memory and context-management capabilities supported by the installed Claude Code version.
+
+Separate:
+
+1. Reusable toolkit knowledge.
+2. Project-specific knowledge.
+3. Current task context.
+4. Verified technical decisions.
+
+Store durable and useful information. Never store passwords, credentials, API keys, or secrets.
+
+If native persistent memory is unavailable or unsuitable, use organized Markdown knowledge files and explicit selective-retrieval instructions.
+
+Do not assume a Markdown memory file automatically loads into Claude Code context.
+
+Document what is stored, where it is stored, when it should be read, and when it should be updated.
+
+For requirement changes, preserve:
+
+- Original user input.
+- Detailed proposed requirement.
+- Approved requirement.
+- Partially approved requirement.
+- Rejected requirement.
+- Pending clarification.
+- Implemented change.
+
+Only approved decisions become confirmed project knowledge.
+
+# 27. TOKEN AND CONTEXT EFFICIENCY
+
+The foundational `claude-efficient-workflow` skill must:
+
+1. Read central project details when relevant.
+2. Load only the selected module and story.
+3. Read only related screen descriptions.
+4. Inspect relevant source files and dependencies.
+5. Select only necessary skills and agents.
+6. Reuse existing documentation.
+7. Avoid unnecessary rereading and broad scans.
+8. Avoid duplicating project information.
+9. Preserve important decisions.
+10. Summarize completed work and blockers clearly.
+
+Efficiency must never compromise correctness or required validation.
+
+For requirement intake, inspect only information relevant to the proposed change. Do not scan every project file unnecessarily.
+
+# 28. WORKFLOW EXAMPLES
+
+These examples define expected behavior, not automatic execution.
+
+## Example A: Project initialization
+
+User invokes `/project-analysis`.
+
+- Analyze project information.
+- Update project details and analysis.
+- Report gaps.
+- Stop.
+
+User invokes `/figma-screen-details-analyze`.
+
+- Analyze requested screenshot-description pairs.
+- Maintain registry.
+- Stop.
+
+User invokes `/backend-module-planning`.
+
+- Use project details and Figma descriptions.
+- Create backend modules.
+- Update registry.
+- Stop.
+
+User invokes `/frontend-module-planning`.
+
+- Verify backend planning is complete.
+- Use screen descriptions and backend modules.
+- Create frontend modules and dependencies.
+- Stop.
+
+## Example B: Module requirement review
+
+User invokes `/module-requirement-review` and selects a module.
+
+- Review only that module.
+- Present numbered recommendations with reasons and impact.
+- Stop.
+
+User responds `1, 3, 5`.
+
+- Apply only those recommendations.
+- Preserve existing requirements.
+- Keep unresolved decisions pending.
+- Verify the selected module.
+- Stop.
+
+User responds `skip`.
+
+- Make no changes.
+- Report the skipped review.
+- Stop.
+
+## Example C: New requirement
+
+User invokes `/requirement-change-intake` and provides:
+
+"When a tenant books a bed, check availability and prevent duplicate bookings."
+
+Expected behavior:
+
+1. Read relevant project context.
+2. Identify affected backend/frontend modules.
+3. Expand the description into a detailed requirement.
+4. Include applicable business rules, validation, API/data impact, error behavior, edge cases, and acceptance criteria.
+5. Identify missing decisions.
+6. Present the complete proposal.
+7. List proposed module updates.
+8. Ask explicit permission.
+9. Stop.
+
+If the user responds `Yes`, apply approved changes to the latest affected documents, verify them, report results, and stop.
+
+If the user responds `No`, do not modify module documents.
+
+If the user responds `Approve backend only`, update only the approved backend scope.
+
+If the user responds `Modify`, revise and present the proposal again, then request approval.
+
+## Example D: Story generation
+
+User invokes `/story-generation` and selects one module.
+
+- Read relevant module and supporting information.
+- Generate stories for that module only.
+- Assign global sequential IDs.
+- Update registries.
+- Stop.
+
+## Example E: Story analysis
+
+User invokes `/story-analysis`.
+
+- Analyze selected story.
+- Identify gaps, risks, and dependencies.
+- Provide readiness assessment.
+- Stop without implementing.
+
+## Example F: Story implementation
+
+User invokes `/implement-story`.
+
+- Inspect selected story and relevant files.
+- Implement only that story.
+- Run relevant tests.
+- Verify acceptance criteria.
+- Update tracking.
+- Stop.
+
+## Example G: Screen implementation
+
+User invokes `/screen-implementation`.
+
+- Locate selected screenshot and description.
+- Read related modules and stories.
+- Follow implementation guide.
+- Implement selected screen.
+- Validate against Figma.
+- Update tracking.
+- Stop.
+
+## Example H: Reporting
+
+User invokes `/project-pdf-report` or `/project-excel-report`.
+
+- Read current records.
+- Generate requested report.
+- Verify output.
+- Report exact path.
+- Stop.
+
+# 29. SAFETY AND CHANGE CONTROL
+
+Determine whether every change is within the explicitly requested scope.
+
+Approval is required before:
+
+- Deleting project files.
+- Destructive database operations.
+- Overwriting important implementation work.
+- Changing approved business requirements.
+- Major architecture changes.
+- Introducing major frameworks or dependencies.
+- Significant project-wide changes.
+
+When requirements conflict:
+
+1. Identify conflicting information.
+2. Explain the conflict and relevant sources.
+3. Ask for clarification when necessary.
+4. Never silently choose a potentially incorrect requirement.
+
+## Module requirement-review controls
+
+- Initial analysis is read-only.
+- Recommendations are numbered.
+- User selects recommendations.
+- Only selected recommendations are applied.
+- Unresolved decisions remain pending.
+- `skip` and `none` cause no modifications.
+- Unrelated modules remain unchanged.
+
+## Requirement change-intake controls
+
+- Initial analysis is read-only.
+- Preserve original user input.
+- Present detailed specification before modification.
+- Identify affected modules and proposed changes.
+- Require explicit approval.
+- Support partial approval and rejection.
+- Revise and resubmit proposals when requested.
+- Apply only approved changes.
+- Obtain separate approval for central project-detail changes.
+- Never automatically modify stories or source code.
+
+# 30. TOOLKIT CREATION PHASES
+
+Execute these phases in order.
+
+## Phase 1: Environment inspection
+Inspect the repository and existing Claude Code structure. Preserve useful work.
+
+## Phase 2: Foundation
+Create the skill catalog, foundational workflow skill, shared rules, and project knowledge structure.
+
+## Phase 3: Skills
+Create all 42 specialized skills and the foundational skill with complete operational instructions.
+
+Specifically verify that:
+
+- `module-requirement-review` implements numbered recommendations, user selection, and selective updates.
+- `requirement-change-intake` implements short-input expansion, detailed specifications, impact analysis, explicit approval, partial approval, rejection, revision, and selective updates.
+
+## Phase 4: Agents
+Create all 12 specialist agents with clear responsibilities and permissions.
+
+## Phase 5: Commands
+Create and validate supported slash commands, including both requirement-related commands.
+
+## Phase 6: Templates
+Create all useful reusable templates, including review, requirement proposal, impact, approval, rejection, and change-history artifacts.
+
+## Phase 7: References and memory
+Create implementation references, project knowledge guidance, and memory instructions.
+
+## Phase 8: Integration
+Connect skills, agents, commands, rules, references, and templates.
+
+Ensure module review and requirement intake remain independent workflows with separate approval rules.
+
+## Phase 9: Validation
+Verify:
+
+- Required skills and individual `SKILL.md` files exist.
+- All 12 agents exist.
+- Commands invoke the correct workflows.
+- References and templates are accessible.
+- Reusable and project-specific knowledge are separated.
+- Backend and frontend planning are independent.
+- Backend-first planning is enforced.
+- Figma descriptions are module-planning inputs.
+- Module review handles one selected module.
+- Recommendations are numbered and selectively applied.
+- Skipping review does not block story generation.
+- Requirement intake accepts short descriptions.
+- Detailed specifications and impact analysis are produced.
+- Explicit approval is required before modifications.
+- Partial approval and rejection work correctly.
+- Revised proposals require renewed approval.
+- Only approved changes are applied.
+- Story generation handles one module per execution.
+- Story IDs are globally sequential.
+- Screen-description pairing and traceability are maintained.
+- Story and screen implementation respect selected scope.
+- Tracking updates reflect verified work.
+- PDF and Excel reports generate actual files when invoked.
+
+Use safe representative validation. Do not run destructive operations or perform automatic project-wide development/testing during toolkit creation.
+
+## Phase 10: Documentation
+
+Create a complete README covering:
+
+- Toolkit purpose and directory structure.
+- Skill, agent, and command catalogs.
+- Project initialization.
+- Figma screen workflow.
+- Backend-first and frontend module planning.
+- Optional module requirement review.
+- Number-based recommendation selection and skipping.
+- New requirement and change intake.
+- Short-input expansion and approval.
+- Partial approval, rejection, and revision.
+- Story generation and analysis.
+- Story and screen implementation.
+- Progress tracking.
+- PDF and Excel reporting.
+- Extending the toolkit.
+
+# 31. FINAL ACCEPTANCE CRITERIA
+
+The toolkit is complete only after verifying the following.
+
+## Toolkit and skills
+
+- Reusable toolkit and project knowledge are separated.
+- Required structure exists.
+- Existing useful work is preserved.
+- All 42 specialized skills and one foundational skill exist.
+- Every skill has complete, task-specific instructions.
+- Skills contain actual execution workflows.
+- Skills follow supported Claude Code conventions.
+- Module review and requirement intake are independent skills.
+
+## Agents and commands
+
+- All 12 agents exist and have clear responsibilities and permissions.
+- Required commands exist and invoke the correct workflows.
+- Both requirement-related commands work according to their approval boundaries.
+
+## Project and screen management
+
+- Central project details are established.
+- Screenshot-description pairs are managed.
+- Stable screen IDs and filename mappings are maintained.
+- Screen-to-module traceability is available.
+
+## Module planning
+
+- Backend and frontend registries are separate.
+- Backend and frontend documents are stored independently.
+- Backend planning occurs first.
+- Frontend planning requires explicit instruction.
+- Figma details are used as primary module-planning inputs.
+- Dependencies and screen relationships are recorded.
+
+## Module requirement review
+
+- Reviews one selected module per execution.
+- Compares module details against project information and screens.
+- Identifies missing, ambiguous, incomplete, and improvable requirements.
+- Produces professional numbered recommendations.
+- Every recommendation contains reasons and impact.
+- Supports number-only selection.
+- Supports individual and all-recommendation selection.
+- Supports skipping.
+- Applies only selected recommendations.
+- Keeps unconfirmed decisions pending.
+- Verifies updated documents.
+- Never automatically generates stories or implements functionality.
+
+## Requirement change intake
+
+- Accepts short informal descriptions.
+- Preserves original user input.
+- Produces detailed requirement specifications.
+- Identifies affected backend and frontend modules.
+- Identifies relevant screens and dependencies.
+- Checks conflicts with existing requirements.
+- Explains proposed changes.
+- Presents proposals before file modification.
+- Requires explicit approval.
+- Supports full and partial approval.
+- Supports rejection and revision.
+- Applies only approved changes.
+- Keeps unresolved decisions pending.
+- Requires separate approval for central project-detail changes.
+- Never automatically creates stories or implements functionality.
+
+## Story management
+
+- Generates stories for one selected module per execution.
+- Stores backend and frontend stories separately.
+- Maintains globally sequential IDs.
+- Preserves existing IDs.
+- Maintains traceability.
+- Produces implementation-ready, testable stories.
+- Does not require module review.
+
+## Development
+
+- Story analysis works independently.
+- Story analysis does not create modules.
+- Story implementation is limited to the selected story.
+- Screen implementation is limited to the selected screen.
+- Relevant tests and acceptance criteria are verified.
+- Implementation skills follow the shared implementation guide.
+
+## Tracking and reporting
+
+- Project, module, story, screen, dependency, and decision tracking exist.
+- Requirement-review and requirement-change statuses are tracked.
+- Statuses reflect verified work.
+- PDF and Excel reporting create and verify actual files.
+- Reports are generated only when requested.
+
+## Documentation and validation
+
+- README is complete.
+- Rules, references, and templates are accessible.
+- Representative workflows are validated.
+- Limitations and incomplete validations are reported honestly.
+
+# 32. FINAL EXECUTION INSTRUCTIONS
+
+Now begin creating the toolkit.
+
+Follow the creation phases in order. Do not stop after creating the directory structure or skill catalog.
+
+Create the actual:
+
+- 42 specialized skills.
+- 1 foundational skill.
+- 12 specialist agents.
+- Slash commands.
+- Shared rules.
+- References.
+- Templates and artifacts.
+- Configuration.
+- Documentation.
+
+Ensure every component is practical, operational, reusable, consistent, and maintainable.
+
+Strictly preserve manual workflow control:
+
+- Do not automatically analyze all screens.
+- Do not automatically generate all modules.
+- Do not start frontend planning after backend planning without instruction.
+- Do not automatically run module requirement review.
+- Do not automatically apply recommendations.
+- Do not automatically invoke requirement change intake.
+- Do not add requirements without explicit approval.
+- Do not automatically approve proposed changes.
+- Do not generate stories for multiple modules in one execution.
+- Do not automatically implement generated stories.
+- Do not move to another screen, module, or story automatically.
+- Do not generate reports without a request.
+
+The optional module requirement-review workflow must let the user review one module, receive numbered professional recommendations, select only desired recommendations, or skip the review.
+
+The requirement-change-intake workflow must accept a few lines of informal input, expand them into a detailed requirement, identify affected modules, present proposed updates, and obtain explicit permission before modifying documents. It must support full approval, partial approval, rejection, and revision.
+
+## Final completion report
+
+After toolkit creation, provide a concise report containing:
+
+1. Created directory structure.
+2. Number of skills created and validated.
+3. Number of agents created and validated.
+4. Commands created and validated.
+5. Rules and references created.
+6. Templates and artifacts created.
+7. Module requirement-review validation results.
+8. Requirement-change-intake validation results.
+9. Overall validation results.
+10. Incomplete items and limitations.
+11. Exact locations of important files.
+12. Simple instructions for starting a new project.
+
+**FINAL RULE: Report only work actually completed and verified. Never claim that a skill, agent, command, file, or workflow works unless it has been created and validated.**

@@ -1,0 +1,37 @@
+Your actual day-to-day workflow
+Project development sequence
+1. Initialize project
+   /project-initialization
+
+2. Analyze project and requirements
+   /project-analysis
+
+3. Attach screenshots and screen details
+   /figma-screen-analysis
+
+4. Plan backend modules
+   /backend-module-planning
+
+5. Plan frontend modules
+   /frontend-module-planning
+
+6. Review and approve modules
+   /module-requirement-review
+
+7. Generate stories for one module at a time
+   /story-generation
+
+8. Review and analyze stories
+   /story-requirement-review → /story-analysis
+
+9. Implement approved stories
+   /story-implementation
+
+10. Test and review implementation
+    /testing → /code-review
+
+11. Track and document progress
+    /project-progress → /technical-documentation
+
+12. Generate reports when required
+    /pdf-report → /excel-report
