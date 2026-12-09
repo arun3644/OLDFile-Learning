@@ -1,0 +1,2363 @@
+
+select * from owners;
+
+
+
+select * from pgs;
+
+select * from buildings;
+
+select * from floors;
+
+select * from rooms;
+
+select * from beds;
+
+select * from tenants;
+
+select * from payments;
+SELECT t.pg_id, min(amount) as MINI, max(amount) MAXX, AVG(amount) AVGG, sum(amount) as summ FROM payments p JOIN 
+tenants t ON t.tenant_id = p.tenant_id GROUP BY t.pg_id ORDER BY t.pg_id;
+
+select * from bookings;
+
+-- practice
+select * from buildings b JOIN floors f on b.building_id = f.building_id where b.pg_id =1;
+
+
+SELECT o.owner_id, o.owner_name, COUNT(t.tenant_id ) FILTER (where pay.amount is not null or pay.amount > 0) FROM owners o 
+JOIN pgs p on p.owner_id = o.owner_id 
+JOIN tenants t on t.pg_id = p.pg_id
+JOIN payments pay ON pay.tenant_id = t.tenant_id;
+
+
+
+select b.building_name, count(f.floor_number) as COUNTS 
+FROM buildings b JOIN floors f ON b.building_id = f.building_id 
+where b.pg_id = 1 GROUP BY b.building_id, b.building_name;
+
+-- 3
+SELECT r.room_id, r.floor_id FROM rooms r JOIN floors f ON r.floor_id = f.floor_id 
+JOIN buildings b ON f.building_id = b.building_id JOIN pgs p ON
+b.pg_id = p.pg_id WHERE owner_id =1 AND room_id > 10 order by room_id limit 5;
+
+-- 4
+SELECT DISTINCT city, building_name from buildings b JOIN pgs p ON b.pg_id = p.pg_id 
+WHERE owner_id = 1 AND city IS NOT NULL ORDER BY city, building_name desc limit 4;
+
+-- 5
+SELECT t.tenant_id, t.tenant_name, p.amount FROM tenants t 
+JOIN payments p ON t.tenant_id = p.tenant_id 
+JOIN pgs pg ON pg.pg_id = t.pg_id 
+WHERE pg.owner_id=1 AND p.amount >= 8000 ORDER BY p.amount desc, t.tenant_name asc limit 3;
+
+-- 6
+-- Owner Arun wants to identify the different PG names associated with cities where buildings are located.
+
+-- Requirements:
+-- - Exclude buildings whose city is unknown.
+-- - Display each unique combination of PG name and city.
+-- - Sort cities alphabetically (ascending), then PG names alphabetically (descending).
+-- - Return no more than 4 rows.
+
+ SELECT distinct b.city,  p.pg_name FROM buildings b JOIN pgs p 
+ON p.pg_id = b.pg_id WHERE p.owner_id = 1 
+AND city IS NOT NULL 
+ORDER BY b.city , p.pg_name DESC limit 4;
+
+-- 7
+-- Owner Arun wants to find the room IDs and room names for rooms located in buildings in Chennai that belong to their PGs.
+
+-- Requirements:
+-- - Exclude rooms with IDs of 15 or less.
+-- - Sort by room ID from highest to lowest.
+-- - Return no more than 5 rows.
+
+SELECT r.room_id, r.room_name FROM rooms r 
+JOIN floors f ON f.floor_id = r.floor_id 
+JOIN buildings b ON f.building_id = b.building_id 
+JOIN pgs p  ON p.pg_id = b.pg_id
+WHERE  p.owner_id = 1 AND b.city = 'Chennai' AND room_id > 15
+ORDER BY room_id desc limit 5;
+
+-- 8
+-- Owner Arun wants to see tenant names and their payment amounts for tenants belonging to their PGs.
+
+-- Requirements:
+-- - Include only payments between ₹8,000 and ₹10,000, inclusive.
+-- - Sort payment amounts from lowest to highest, then tenant names alphabetically.
+-- - Return no more than 4 rows
+
+SELECT t.tenant_name, p.amount FROM tenants t JOIN payments p ON p.tenant_id = t.tenant_id JOIN pgs pg 
+ON pg.pg_id = t.pg_id WHERE pg.owner_id = 1 AND p.amount BETWEEN 8000 AND 10000 ORDER BY p.amount, t.tenant_name limit 4;
+
+-- 9
+
+-- Owner Arun wants to find the building names and cities of buildings belonging to their PGs.
+
+-- Requirements:
+-- - Exclude buildings whose city is unknown.
+-- - Show each unique combination of building name and city.
+-- - Sort cities alphabetically, then building names alphabetically.
+-- - Return no more than 5 rows.
+
+SELECT DISTINCT b.building_name, b.city FROM buildings b JOIN pgs p ON p.pg_id = b.pg_id
+WHERE p.owner_id = 1 AND b.city IS NOT NULL ORDER BY b.city, b.building_name LIMIT 5;
+
+-- 10 
+-- Owner Arun wants to find tenants whose names begin with the letter A and their corresponding PG names.
+
+-- Requirements:
+-- - Include only tenants belonging to Arun’s PGs.
+-- - Display the tenant name and PG name.
+-- - Sort tenant names alphabetically.
+-- - Return no more than 5 rows.
+
+SELECT t.tenant_name, p.pg_name FROM tenants t JOIN pgs p ON p.pg_id = t.pg_id WHERE p.owner_Id = 1 
+AND t.tenant_name LIKE 'A%' ORDER BY t.tenant_name LIMIT 5;
+
+-- 25 hard level queries
+-- 1
+-- Owner Arun wants to review the floor distribution across their PG buildings.
+
+-- Write a PostgreSQL query that retrieves the building name, city, and floor number for the relevant records.
+
+-- Requirements:
+-- - Include only buildings belonging to Owner Arun.
+-- - Include floors numbered 2 or higher.
+-- - Exclude buildings whose city is unknown.
+-- - Sort by floor number from highest to lowest, then city alphabetically.
+-- - Return no more than 5 rows.
+
+SELECT b.building_name as NAME, b.city, f.floor_number FROM buildings b JOIN floors f on f.building_id= b.building_id 
+JOIN pgs p ON p.pg_id = b.pg_id WHERE p.owner_id =1  AND f.floor_number > 2 AND b.city IS NOT NULL 
+ORDER BY f.floor_number desc, b.city limit 5;
+
+-- 2
+
+-- Write a PostgreSQL query that retrieves the booking ID, tenant name, bed number, room name, and building name for
+-- bookings associated with Arun’s PGs.
+
+-- Requirements:
+-- - Include only tenants whose IDs are greater than 5.
+-- - Exclude bookings associated with beds numbered 1.
+-- - Sort by tenant name in descending order, then booking ID in ascending order.
+-- - Return no more than 5 rows.
+
+SELECT bo.booking_id, t.tenant_name, be.bed_number, r.room_name, bu.building_name FROM bookings bo 
+JOIN tenants t ON bo.tenant_id = t.tenant_id 
+JOIN beds be ON be.bed_id = bo.bed_id
+JOIN rooms r ON r.room_id = be.room_id
+JOIN floors f ON f.floor_id = r.floor_id
+JOIN buildings bu ON bu.building_id = f.building_id
+JOIN pgs p ON p.pg_id = bu.pg_id
+WHERE p.owner_id =1 
+AND t.tenant_id > 5 
+AND be.bed_number != 1
+ORDER BY t.tenant_name desc, bo.booking_id
+limit 5;
+
+
+-- 3
+-- Owner Arun wants to audit room availability structure across their PGs.
+
+-- Write a PostgreSQL query that retrieves the building name, floor number, room ID, and room name for qualifying rooms.
+
+-- Requirements:
+-- - Include only buildings belonging to Owner Arun.
+-- - Include rooms whose IDs are between 15 and 35, inclusive.
+-- - Exclude buildings located in Chennai.
+-- - Sort by building name alphabetically, then room ID from highest to lowest.
+-- - Return no more than 6 rows.
+
+SELECT b.building_name, f.floor_number, r.room_id, r.room_name FROM buildings b
+JOIN floors f ON f.building_id = b.building_id
+JOIN rooms r ON r.floor_id = f.floor_id
+JOIN pgs p ON p.pg_id = b.pg_id
+WHERE p.owner_id = 1 
+AND r.room_id BETWEEN 15 AND 35 
+AND b.city != 'Chennai' 
+AND b.city IS NOT NULL
+AND r.room_name ILIKE 'r%'
+ORDER BY b.building_name, r.room_id desc
+limit 6;
+
+
+
+-- 10-22-2026
+-- 1
+-- Write a PostgreSQL query that displays the owner ID, owner name, number of distinct tenants who have made payments,
+-- and total payment amount for each qualifying owner.
+
+-- Requirements:
+-- - Consider only owners whose combined PG payment amount exceeds ₹20,000.
+-- - Count only tenants whose individual payment total exceeds ₹8,000.
+-- - Include only owners with at least 2 qualifying tenants.
+-- - Sort by total payment amount from highest to lowest, then owner name alphabetically.
+-- - Return at most 5 rows.
+
+
+select o.owner_id, o.owner_name, count(distinct t.tenant_id) as count_of_tenant, sum(a.amount) as total_amount 
+from owners o join pgs p on o.owner_id = p.owner_id 
+join tenants t on p.pg_id=t.pg_id
+join payments a on t.tenant_id=a.tenant_id where a.tenant_id in (select tenant_id from payments group by tenant_id 
+having sum(amount)>8000)
+group by o.owner_id
+having sum(a.amount)>20000 and count(distinct t.tenant_id)>1
+order by sum(a.amount) desc, o.owner_name limit 5;
+
+
+SELECT
+    o.owner_id,
+    o.owner_name,
+    COUNT(DISTINCT t.tenant_id) AS tenant_count,
+    SUM(pmt.amount) AS total_payment_amount
+FROM owners o
+JOIN pgs pg
+    ON o.owner_id = pg.owner_id
+JOIN tenants t
+    ON pg.pg_id = t.pg_id
+JOIN payments pmt
+    ON t.tenant_id = pmt.tenant_id
+GROUP BY o.owner_id, o.owner_name
+HAVING
+   SUM(pmt.amount) > 20000
+	   AND COUNT (DISTINCT CASE
+	   		WHEN t.tenant_id IN(
+				SELECT tenant_id 
+				FROM payments
+				GROUP BY tenant_id
+				HAVING sum(amount) > 8000
+			)
+			THEN t.tenant_id
+		END
+	   ) >=2
+ORDER BY
+    total_payment_amount DESC,
+    o.owner_name ASC
+LIMIT 5;
+
+
+-- 2
+-- StayMate wants to audit room capacity across its properties.
+
+-- Write a PostgreSQL query to display:
+-- - Owner ID and owner name
+-- - PG name
+-- - Building name and city
+-- - Total number of rooms in each building
+-- Requirements:
+-- 1. Include only owners who manage at least one PG.
+-- 2. Count only rooms whose room_id is greater than 20.
+-- 3. Exclude buildings whose city is NULL.
+-- 4. Include only buildings with at least 2 qualifying rooms.
+-- 5. Sort by room count descending, then building name ascending.
+-- 6. Return at most 5 rows.
+
+SELECT * from floors;
+SELECT o.owner_id, o.owner_name, p.pg_name 
+FROM owners o
+JOIN pgs p ON o.owner_id = p.owner_id
+JOIN buildings b ON b.pg_id = p.pg_id
+JOIN floors f ON f.building_id = b.building_id
+JOIN rooms r ON r.floor_id = r.floor_id
+
+-- 3
+Difficulty: Extreme Hard
+
+-- Write a PostgreSQL query to display:
+-- - Owner ID and owner name
+-- - PG name
+-- - Building name and city
+-- - Total number of distinct tenants in each building
+-- Requirements:
+-- 1. Include only PGs managed by owners whose owner_id is greater than 5.
+-- 2. Count only tenants whose tenant_id is greater than 10.
+-- 3. Exclude buildings located in Chennai.
+-- 4. Include only buildings with at least 2 qualifying tenants.
+-- 5. Sort by tenant count in descending order, then city in ascending order.
+-- 6. Return at most 5 rows.
+
+SELECT * from buildings;
+
+SELECT DISTINCT o.owner_id, o.owner_name, p.pg_name, b.building_name, b.city, COUNT(distinct t.tenant_id)
+FROM owners o
+JOIN pgs p ON o.owner_id = p.owner_id
+JOIN buildings b ON b.pg_id = p.pg_id
+JOIN floors f ON f.building_id = b.building_id
+JOIN rooms r ON r.floor_id = r.floor_id
+JOIN beds bed ON bed.room_id = r.room_id
+JOIN tenants t ON t.bed_id = bed.bed_id
+GROUP BY
+	b.building_id,
+	o.owner_id,
+	o.owner_name,
+	p.pg_name,
+	b.building_name, 
+	b.city
+
+
+
+ALter table tenants add column bed_id integer REFERENCES beds(bed_id);
+-- __________________________________________________________________________________________________
+
+CREATE TABLE owners (
+    owner_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    owner_name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    password_hash TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_owners PRIMARY KEY (owner_id),
+    CONSTRAINT uq_owners_email UNIQUE (email),
+    CONSTRAINT uq_owners_phone UNIQUE (phone),
+    CONSTRAINT ck_owners_name
+        CHECK (LENGTH(TRIM(owner_name)) > 0)
+);
+
+CREATE TABLE pgs (
+    pg_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    pg_name VARCHAR(150) NOT NULL,
+    owner_id BIGINT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_pgs PRIMARY KEY (pg_id),
+
+    CONSTRAINT fk_pgs_owner
+        FOREIGN KEY (owner_id)
+        REFERENCES owners(owner_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_pgs_pg_owner
+        UNIQUE (pg_id, owner_id),
+
+    CONSTRAINT ck_pgs_name
+        CHECK (LENGTH(TRIM(pg_name)) > 0)
+);
+
+
+CREATE TABLE buildings (
+    building_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    pg_id BIGINT NOT NULL,
+    building_name VARCHAR(120) NOT NULL,
+    address_line VARCHAR(255) NOT NULL,
+    area VARCHAR(120),
+    city VARCHAR(100) NOT NULL,
+    state VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(12) NOT NULL,
+
+    CONSTRAINT pk_buildings PRIMARY KEY (building_id),
+
+    CONSTRAINT fk_buildings_pg
+        FOREIGN KEY (pg_id)
+        REFERENCES pgs(pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_buildings_name_pg
+        UNIQUE (pg_id, building_name),
+
+    CONSTRAINT uq_buildings_id_pg
+        UNIQUE (building_id, pg_id),
+
+    CONSTRAINT ck_buildings_name
+        CHECK (LENGTH(TRIM(building_name)) > 0)
+);
+
+CREATE TABLE floors (
+    floor_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    building_id BIGINT NOT NULL,
+    pg_id BIGINT NOT NULL,
+    floor_number SMALLINT NOT NULL,
+
+    CONSTRAINT pk_floors PRIMARY KEY (floor_id),
+
+    CONSTRAINT fk_floors_building_pg
+        FOREIGN KEY (building_id, pg_id)
+        REFERENCES buildings(building_id, pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_floors_building_number
+        UNIQUE (building_id, floor_number),
+
+    CONSTRAINT uq_floors_id_pg
+        UNIQUE (floor_id, pg_id),
+
+    CONSTRAINT ck_floors_number
+        CHECK (floor_number BETWEEN 0 AND 100)
+);
+
+
+CREATE TABLE rooms (
+    room_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    floor_id BIGINT NOT NULL,
+    pg_id BIGINT NOT NULL,
+    room_number VARCHAR(20) NOT NULL,
+    room_type VARCHAR(20) NOT NULL,
+    capacity SMALLINT NOT NULL,
+    room_status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+
+    CONSTRAINT pk_rooms PRIMARY KEY (room_id),
+
+    CONSTRAINT fk_rooms_floor_pg
+        FOREIGN KEY (floor_id, pg_id)
+        REFERENCES floors(floor_id, pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_rooms_floor_number
+        UNIQUE (floor_id, room_number),
+
+    CONSTRAINT uq_rooms_id_pg
+        UNIQUE (room_id, pg_id),
+
+    CONSTRAINT ck_rooms_type
+        CHECK (room_type IN ('2_SHARING', '3_SHARING', '4_SHARING')),
+
+    CONSTRAINT ck_rooms_capacity
+        CHECK (
+            (room_type = '2_SHARING' AND capacity = 2)
+            OR (room_type = '3_SHARING' AND capacity = 3)
+            OR (room_type = '4_SHARING' AND capacity = 4)
+        ),
+
+    CONSTRAINT ck_rooms_status
+        CHECK (room_status IN ('ACTIVE', 'INACTIVE', 'MAINTENANCE'))
+);
+
+
+CREATE TABLE beds (
+    bed_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    room_id BIGINT NOT NULL,
+    pg_id BIGINT NOT NULL,
+    bed_number VARCHAR(20) NOT NULL,
+    bed_status VARCHAR(20) NOT NULL DEFAULT 'AVAILABLE',
+
+    CONSTRAINT pk_beds PRIMARY KEY (bed_id),
+
+    CONSTRAINT fk_beds_room_pg
+        FOREIGN KEY (room_id, pg_id)
+        REFERENCES rooms(room_id, pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_beds_room_number
+        UNIQUE (room_id, bed_number),
+
+    CONSTRAINT uq_beds_id_pg
+        UNIQUE (bed_id, pg_id),
+
+    CONSTRAINT ck_beds_status
+        CHECK (
+            bed_status IN ('AVAILABLE', 'OCCUPIED', 'MAINTENANCE')
+        )
+);
+
+
+CREATE TABLE tenants (
+    tenant_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    pg_id BIGINT NOT NULL,
+    bed_id BIGINT,
+    tenant_name VARCHAR(100) NOT NULL,
+    email VARCHAR(255),
+    phone VARCHAR(20) NOT NULL,
+    joining_date DATE NOT NULL,
+    tenant_status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_tenants PRIMARY KEY (tenant_id),
+
+    CONSTRAINT fk_tenants_pg
+        FOREIGN KEY (pg_id)
+        REFERENCES pgs(pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_tenants_bed_pg
+        FOREIGN KEY (bed_id, pg_id)
+        REFERENCES beds(bed_id, pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_tenants_id_pg
+        UNIQUE (tenant_id, pg_id),
+
+    CONSTRAINT uq_tenants_email
+        UNIQUE (email),
+
+    CONSTRAINT ck_tenants_name
+        CHECK (LENGTH(TRIM(tenant_name)) > 0),
+
+    CONSTRAINT ck_tenants_status
+        CHECK (
+            tenant_status IN ('ACTIVE', 'INACTIVE', 'CHECKED_OUT')
+        )
+);
+
+
+CREATE UNIQUE INDEX uq_tenants_active_bed
+ON tenants (bed_id)
+WHERE tenant_status = 'ACTIVE'
+  AND bed_id IS NOT NULL;
+
+
+
+
+CREATE TABLE payments (
+    payment_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    tenant_id BIGINT NOT NULL,
+    pg_id BIGINT NOT NULL,
+    amount NUMERIC(10, 2) NOT NULL,
+    payment_date TIMESTAMPTZ,
+    billing_month DATE NOT NULL,
+    payment_method VARCHAR(20),
+    payment_status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    transaction_reference VARCHAR(100),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_payments PRIMARY KEY (payment_id),
+
+    CONSTRAINT fk_payments_tenant_pg
+        FOREIGN KEY (tenant_id, pg_id)
+        REFERENCES tenants(tenant_id, pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT uq_payments_tenant_period
+        UNIQUE (tenant_id, billing_month),
+
+    CONSTRAINT uq_payments_transaction
+        UNIQUE (transaction_reference),
+
+    CONSTRAINT ck_payments_amount
+        CHECK (amount > 0),
+
+    CONSTRAINT ck_payments_billing_month
+        CHECK (EXTRACT(DAY FROM billing_month) = 1),
+
+    CONSTRAINT ck_payments_method
+        CHECK (
+            payment_method IS NULL
+            OR payment_method IN (
+                'CASH', 'UPI', 'BANK_TRANSFER', 'CARD'
+            )
+        ),
+
+    CONSTRAINT ck_payments_status
+        CHECK (
+            payment_status IN ('PAID', 'PENDING', 'FAILED')
+        ),
+
+    CONSTRAINT ck_payments_paid_date
+        CHECK (
+            payment_status <> 'PAID'
+            OR payment_date IS NOT NULL
+        )
+);
+
+
+
+CREATE TABLE bookings (
+    booking_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    tenant_id BIGINT NOT NULL,
+    bed_id BIGINT NOT NULL,
+    pg_id BIGINT NOT NULL,
+    booking_date TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expected_check_in DATE NOT NULL,
+    booking_status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    advance_amount NUMERIC(10, 2) NOT NULL DEFAULT 0,
+    transaction_reference VARCHAR(100),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT pk_bookings PRIMARY KEY (booking_id),
+
+    CONSTRAINT fk_bookings_tenant_pg
+        FOREIGN KEY (tenant_id, pg_id)
+        REFERENCES tenants(tenant_id, pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_bookings_bed_pg
+        FOREIGN KEY (bed_id, pg_id)
+        REFERENCES beds(bed_id, pg_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT ck_bookings_status
+        CHECK (
+            booking_status IN (
+                'PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED'
+            )
+        ),
+
+    CONSTRAINT ck_bookings_advance
+        CHECK (advance_amount >= 0),
+
+    CONSTRAINT uq_bookings_transaction
+        UNIQUE (transaction_reference)
+);
+
+
+CREATE UNIQUE INDEX uq_bookings_active_bed
+ON bookings (bed_id)
+WHERE booking_status IN ('PENDING', 'CONFIRMED');
+
+
+
+
+CREATE INDEX idx_pgs_owner_id
+    ON pgs (owner_id);
+
+CREATE INDEX idx_buildings_pg_id
+    ON buildings (pg_id);
+
+CREATE INDEX idx_floors_building_id
+    ON floors (building_id);
+
+CREATE INDEX idx_rooms_floor_id
+    ON rooms (floor_id);
+
+CREATE INDEX idx_beds_room_id
+    ON beds (room_id);
+
+CREATE INDEX idx_tenants_pg_status
+    ON tenants (pg_id, tenant_status);
+
+CREATE INDEX idx_payments_tenant_status
+    ON payments (tenant_id, payment_status);
+
+CREATE INDEX idx_bookings_bed_status
+    ON bookings (bed_id, booking_status);
+
+
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_type = 'BASE TABLE'
+  AND table_name IN (
+      'owners',
+      'pgs',
+      'buildings',
+      'floors',
+      'rooms',
+      'beds',
+      'tenants',
+      'payments',
+      'bookings'
+  )
+ORDER BY table_name;
+
+-- _________________________________________________________________________________________
+
+-- owner:1
+BEGIN;
+
+INSERT INTO owners (
+    owner_id,
+    owner_name,
+    email,
+    phone,
+    password_hash
+)
+OVERRIDING SYSTEM VALUE
+VALUES (
+    1,
+    'Arun',
+    'arun.owner1@example.com',
+    '+91-9000000001',
+    'REPLACE_WITH_HASH_GENERATED_BY_YOUR_APP'
+);
+
+INSERT INTO pgs (
+    pg_id,
+    pg_name,
+    owner_id
+)
+OVERRIDING SYSTEM VALUE
+VALUES (
+    1,
+    'Sunrise PG',
+    1
+);
+
+
+___________________
+
+INSERT INTO buildings (
+    building_id,
+    pg_id,
+    building_name,
+    address_line,
+    area,
+    city,
+    state,
+    postal_code
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(
+    1, 1, 'Sunrise Residency',
+    '12 Main Road', 'Velachery',
+    'Chennai', 'Tamil Nadu', '600042'
+),
+(
+    2, 1, 'Sunrise Annex',
+    '25 Lake View Road', 'Peelamedu',
+    'Coimbatore', 'Tamil Nadu', '641004'
+);
+
+
+___________________________________
+
+INSERT INTO floors (
+    floor_id,
+    building_id,
+    pg_id,
+    floor_number
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(1, 1, 1, 0),
+(2, 1, 1, 1),
+(3, 1, 1, 2),
+(4, 2, 1, 0),
+(5, 2, 1, 1),
+(6, 2, 1, 2);
+
+____________________________________
+
+INSERT INTO rooms (
+    room_id,
+    floor_id,
+    pg_id,
+    room_number,
+    room_type,
+    capacity,
+    room_status
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(1, 1, 1, 'G01', '2_SHARING', 2, 'ACTIVE'),
+(2, 1, 1, 'G02', '3_SHARING', 3, 'ACTIVE'),
+(3, 1, 1, 'G03', '4_SHARING', 4, 'ACTIVE'),
+
+(4, 2, 1, '101', '2_SHARING', 2, 'ACTIVE'),
+(5, 2, 1, '102', '3_SHARING', 3, 'ACTIVE'),
+(6, 2, 1, '103', '4_SHARING', 4, 'ACTIVE'),
+
+(7, 3, 1, '201', '2_SHARING', 2, 'ACTIVE'),
+(8, 3, 1, '202', '3_SHARING', 3, 'ACTIVE'),
+(9, 3, 1, '203', '4_SHARING', 4, 'ACTIVE'),
+
+(10, 4, 1, 'G01', '2_SHARING', 2, 'ACTIVE'),
+(11, 4, 1, 'G02', '3_SHARING', 3, 'ACTIVE'),
+(12, 4, 1, 'G03', '4_SHARING', 4, 'ACTIVE'),
+
+(13, 5, 1, '101', '2_SHARING', 2, 'ACTIVE'),
+(14, 5, 1, '102', '3_SHARING', 3, 'ACTIVE'),
+(15, 5, 1, '103', '4_SHARING', 4, 'ACTIVE'),
+
+(16, 6, 1, '201', '2_SHARING', 2, 'ACTIVE'),
+(17, 6, 1, '202', '3_SHARING', 3, 'ACTIVE'),
+(18, 6, 1, '203', '4_SHARING', 4, 'ACTIVE');
+
+
+____________________________________
+
+INSERT INTO beds (
+    bed_id,
+    room_id,
+    pg_id,
+    bed_number,
+    bed_status
+)
+OVERRIDING SYSTEM VALUE
+SELECT
+    ROW_NUMBER() OVER (
+        ORDER BY r.room_id, b.bed_no
+    ) AS bed_id,
+    r.room_id,
+    r.pg_id,
+    'B' || b.bed_no AS bed_number,
+    CASE
+        WHEN ROW_NUMBER() OVER (
+            ORDER BY r.room_id, b.bed_no
+        ) <= 38
+        THEN 'OCCUPIED'
+        ELSE 'AVAILABLE'
+    END AS bed_status
+FROM rooms r
+CROSS JOIN LATERAL
+    generate_series(1, r.capacity) AS b(bed_no)
+WHERE r.pg_id = 1;
+
+
+
+______________________________________
+
+INSERT INTO tenants (
+    tenant_id,
+    pg_id,
+    bed_id,
+    tenant_name,
+    email,
+    phone,
+    joining_date,
+    tenant_status
+)
+OVERRIDING SYSTEM VALUE
+SELECT
+    v.tenant_id,
+    1,
+    CASE
+        WHEN v.tenant_id <= 38 THEN v.tenant_id
+        ELSE NULL
+    END,
+    v.tenant_name,
+    LOWER(REPLACE(v.tenant_name, ' ', '.'))
+        || '@example.com',
+    '+91-91000'
+        || LPAD(v.tenant_id::TEXT, 5, '0'),
+    v.joining_date,
+    CASE
+        WHEN v.tenant_id <= 38 THEN 'ACTIVE'
+        ELSE 'INACTIVE'
+    END
+FROM (
+    VALUES
+    (1, 'Karthik Raman', DATE '2026-01-05'),
+    (2, 'Priya Sharma', DATE '2026-01-08'),
+    (3, 'Vijay Kumar', DATE '2026-01-12'),
+    (4, 'Ananya Rao', DATE '2026-01-15'),
+    (5, 'Suresh Babu', DATE '2026-01-20'),
+    (6, 'Meena Krishnan', DATE '2026-01-22'),
+    (7, 'Arjun Nair', DATE '2026-02-01'),
+    (8, 'Divya Mohan', DATE '2026-02-04'),
+    (9, 'Rahul Verma', DATE '2026-02-09'),
+    (10, 'Sneha Reddy', DATE '2026-02-12'),
+    (11, 'Prakash Raj', DATE '2026-02-18'),
+    (12, 'Keerthana S', DATE '2026-02-21'),
+    (13, 'Manoj Das', DATE '2026-03-01'),
+    (14, 'Pooja Menon', DATE '2026-03-05'),
+    (15, 'Naveen George', DATE '2026-03-10'),
+    (16, 'Lakshmi Devi', DATE '2026-03-13'),
+    (17, 'Ajay Patel', DATE '2026-03-18'),
+    (18, 'Swathi Iyer', DATE '2026-03-22'),
+    (19, 'Rohit Singh', DATE '2026-04-01'),
+    (20, 'Deepa Nair', DATE '2026-04-04'),
+    (21, 'Gokul Raj', DATE '2026-04-08'),
+    (22, 'Harini Kumar', DATE '2026-04-12'),
+    (23, 'Sanjay Bose', DATE '2026-04-16'),
+    (24, 'Nithya Anand', DATE '2026-04-20'),
+    (25, 'Madhan Kumar', DATE '2026-05-02'),
+    (26, 'Aishwarya Paul', DATE '2026-05-06'),
+    (27, 'Vignesh S', DATE '2026-05-10'),
+    (28, 'Ramya Krishnan', DATE '2026-05-14'),
+    (29, 'Dinesh Kumar', DATE '2026-05-18'),
+    (30, 'Janani Raj', DATE '2026-05-22'),
+    (31, 'Surya Prakash', DATE '2026-06-01'),
+    (32, 'Monisha Devi', DATE '2026-06-05'),
+    (33, 'Bharath R', DATE '2026-06-09'),
+    (34, 'Kavya Suresh', DATE '2026-06-13'),
+    (35, 'Ashwin Thomas', DATE '2026-06-17'),
+    (36, 'Sowmya Raj', DATE '2026-06-21'),
+    (37, 'Praveen Kumar', DATE '2026-07-01'),
+    (38, 'Ishita Sharma', DATE '2026-07-05'),
+    (39, 'Adithya Menon', DATE '2026-10-26'),
+    (40, 'Ritika Jain', DATE '2026-10-26'),
+    (41, 'Charles David', DATE '2026-10-26'),
+    (42, 'Nandhini Raj', DATE '2026-10-26')
+) AS v(tenant_id, tenant_name, joining_date);
+___________________________________
+
+INSERT INTO bookings (
+    booking_id,
+    tenant_id,
+    bed_id,
+    pg_id,
+    booking_date,
+    expected_check_in,
+    booking_status,
+    advance_amount,
+    transaction_reference
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(
+    1, 39, 39, 1,
+    TIMESTAMPTZ '2026-10-26 09:00:00+05:30',
+    DATE '2026-11-01', 'CONFIRMED',
+    2000.00, 'STY-BOOK-0001'
+),
+(
+    2, 40, 40, 1,
+    TIMESTAMPTZ '2026-10-26 09:30:00+05:30',
+    DATE '2026-11-03', 'PENDING',
+    0.00, NULL
+),
+(
+    3, 41, 41, 1,
+    TIMESTAMPTZ '2026-10-26 10:00:00+05:30',
+    DATE '2026-11-05', 'CONFIRMED',
+    1500.00, 'STY-BOOK-0003'
+),
+(
+    4, 42, 42, 1,
+    TIMESTAMPTZ '2026-10-26 10:30:00+05:30',
+    DATE '2026-11-08', 'PENDING',
+    0.00, NULL
+);
+
+____________________________________
+
+
+
+SELECT setval(
+    pg_get_serial_sequence('public.owners', 'owner_id'),
+    (SELECT MAX(owner_id) FROM owners),
+    true
+);
+
+SELECT setval(
+    pg_get_serial_sequence('public.pgs', 'pg_id'),
+    (SELECT MAX(pg_id) FROM pgs),
+    true
+);
+
+SELECT setval(
+    pg_get_serial_sequence('public.buildings', 'building_id'),
+    (SELECT MAX(building_id) FROM buildings),
+    true
+);
+
+SELECT setval(
+    pg_get_serial_sequence('public.floors', 'floor_id'),
+    (SELECT MAX(floor_id) FROM floors),
+    true
+);
+
+SELECT setval(
+    pg_get_serial_sequence('public.rooms', 'room_id'),
+    (SELECT MAX(room_id) FROM rooms),
+    true
+);
+
+SELECT setval(
+    pg_get_serial_sequence('public.beds', 'bed_id'),
+    (SELECT MAX(bed_id) FROM beds),
+    true
+);
+
+SELECT setval(
+    pg_get_serial_sequence('public.tenants', 'tenant_id'),
+    (SELECT MAX(tenant_id) FROM tenants),
+    true
+);
+
+SELECT setval(
+    pg_get_serial_sequence('public.payments', 'payment_id'),
+    (SELECT MAX(payment_id) FROM payments),
+    true
+);
+
+SELECT setval(
+    pg_get_serial_sequence('public.bookings', 'booking_id'),
+    (SELECT MAX(booking_id) FROM bookings),
+    true
+);
+
+COMMIT;
+____________________________________
+
+SELECT 'owners' AS table_name, COUNT(*) AS total
+FROM owners WHERE owner_id = 1
+
+UNION ALL
+SELECT 'pgs', COUNT(*)
+FROM pgs WHERE owner_id = 1
+
+UNION ALL
+SELECT 'buildings', COUNT(*)
+FROM buildings WHERE pg_id = 1
+
+UNION ALL
+SELECT 'floors', COUNT(*)
+FROM floors WHERE pg_id = 1
+
+UNION ALL
+SELECT 'rooms', COUNT(*)
+FROM rooms WHERE pg_id = 1
+
+UNION ALL
+SELECT 'beds', COUNT(*)
+FROM beds WHERE pg_id = 1
+
+UNION ALL
+SELECT 'tenants', COUNT(*)
+FROM tenants WHERE pg_id = 1
+
+UNION ALL
+SELECT 'payments', COUNT(*)
+FROM payments WHERE pg_id = 1
+
+UNION ALL
+SELECT 'bookings', COUNT(*)
+FROM bookings WHERE pg_id = 1
+
+ORDER BY table_name;
+
+
+
+______________________________________
+
+SELECT
+    b.building_name,
+    b.city,
+    COUNT(DISTINCT f.floor_id) AS total_floors,
+    COUNT(DISTINCT r.room_id) AS total_rooms
+FROM buildings b
+JOIN floors f
+    ON f.building_id = b.building_id
+JOIN rooms r
+    ON r.floor_id = f.floor_id
+WHERE b.pg_id = 1
+GROUP BY b.building_id, b.building_name, b.city
+ORDER BY b.building_id;
+
+
+___________________________________
+
+SELECT
+    r.room_id,
+    r.room_number,
+    r.room_type,
+    r.capacity,
+    COUNT(bed.bed_id) AS actual_beds,
+    CASE
+        WHEN COUNT(bed.bed_id) = r.capacity THEN 'PASS'
+        ELSE 'FAIL'
+    END AS validation
+FROM rooms r
+LEFT JOIN beds bed
+    ON bed.room_id = r.room_id
+WHERE r.pg_id = 1
+GROUP BY
+    r.room_id,
+    r.room_number,
+    r.room_type,
+    r.capacity
+ORDER BY r.room_id;
+
+
+____________________________________
+
+
+
+SELECT
+    COUNT(*) AS total_beds,
+    COUNT(*) FILTER (
+        WHERE bed_status = 'OCCUPIED'
+    ) AS allocated_beds,
+    ROUND(
+        100.0 * COUNT(*) FILTER (
+            WHERE bed_status = 'OCCUPIED'
+        ) / NULLIF(COUNT(*), 0),
+        2
+    ) AS bed_allocation_percentage
+FROM beds
+WHERE pg_id = 1;
+____________________________________
+
+
+SELECT
+    COUNT(*) AS total_tenants,
+    COUNT(*) FILTER (
+        WHERE EXISTS (
+            SELECT 1
+            FROM payments p
+            WHERE p.tenant_id = t.tenant_id
+              AND p.pg_id = t.pg_id
+              AND p.payment_status = 'PAID'
+        )
+    ) AS tenants_with_paid_payments,
+    ROUND(
+        100.0 * COUNT(*) FILTER (
+            WHERE EXISTS (
+                SELECT 1
+                FROM payments p
+                WHERE p.tenant_id = t.tenant_id
+                  AND p.pg_id = t.pg_id
+                  AND p.payment_status = 'PAID'
+            )
+        ) / NULLIF(COUNT(*), 0),
+        2
+    ) AS paid_tenant_percentage
+FROM tenants t
+WHERE t.pg_id = 1;
+
+
+______________________________________
+
+SELECT
+    b.bed_id,
+    b.bed_status,
+    COUNT(t.tenant_id) FILTER (
+        WHERE t.tenant_status = 'ACTIVE'
+    ) AS active_tenants
+FROM beds b
+LEFT JOIN tenants t
+    ON t.bed_id = b.bed_id
+   AND t.pg_id = b.pg_id
+WHERE b.pg_id = 1
+GROUP BY b.bed_id, b.bed_status
+HAVING
+    (b.bed_status = 'OCCUPIED'
+     AND COUNT(t.tenant_id) FILTER (
+         WHERE t.tenant_status = 'ACTIVE'
+     ) <> 1)
+    OR
+    (b.bed_status <> 'OCCUPIED'
+     AND COUNT(t.tenant_id) FILTER (
+         WHERE t.tenant_status = 'ACTIVE'
+     ) > 0);
+
+
+___________________________________
+SELECT
+    bk.booking_id,
+    bk.bed_id,
+    bk.booking_status
+FROM bookings bk
+JOIN beds b
+    ON b.bed_id = bk.bed_id
+   AND b.pg_id = bk.pg_id
+WHERE bk.pg_id = 1
+  AND bk.booking_status IN ('PENDING', 'CONFIRMED')
+  AND b.bed_status = 'OCCUPIED';
+
+
+____________________________________
+
+
+BEGIN;
+
+-- Owner 2
+INSERT INTO owners (
+    owner_id, owner_name, email, phone, password_hash
+)
+OVERRIDING SYSTEM VALUE
+VALUES (
+    2,
+    'Priya',
+    'priya.owner2@example.com',
+    '+91-9000000002',
+    'REPLACE_WITH_HASH_GENERATED_BY_YOUR_APP'
+);
+
+-- Owner 2's PG
+INSERT INTO pgs (
+    pg_id, pg_name, owner_id
+)
+OVERRIDING SYSTEM VALUE
+VALUES (
+    2, 'Green Nest PG', 2
+);
+
+
+
+____________________________________
+
+
+INSERT INTO buildings (
+    building_id, pg_id, building_name,
+    address_line, area, city, state, postal_code
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(
+    3, 2, 'Green Nest Residency',
+    '18 Avinashi Road', 'Peelamedu',
+    'Coimbatore', 'Tamil Nadu', '641004'
+),
+(
+    4, 2, 'Green Nest Gardens',
+    '42 Sathy Road', 'Ganapathy',
+    'Coimbatore', 'Tamil Nadu', '641006'
+);
+
+
+______________________________________
+
+INSERT INTO floors (
+    floor_id, building_id, pg_id, floor_number
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(7, 3, 2, 0),
+(8, 3, 2, 1),
+(9, 3, 2, 2),
+(10, 4, 2, 0),
+(11, 4, 2, 1),
+(12, 4, 2, 2);
+select * from floors;
+
+___________________________________
+
+INSERT INTO rooms (
+    room_id, floor_id, pg_id, room_number,
+    room_type, capacity, room_status
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(19, 7, 2, 'G01', '2_SHARING', 2, 'ACTIVE'),
+(20, 7, 2, 'G02', '3_SHARING', 3, 'ACTIVE'),
+(21, 7, 2, 'G03', '4_SHARING', 4, 'ACTIVE'),
+
+(22, 8, 2, '101', '2_SHARING', 2, 'ACTIVE'),
+(23, 8, 2, '102', '3_SHARING', 3, 'ACTIVE'),
+(24, 8, 2, '103', '4_SHARING', 4, 'ACTIVE'),
+
+(25, 9, 2, '201', '2_SHARING', 2, 'ACTIVE'),
+(26, 9, 2, '202', '3_SHARING', 3, 'ACTIVE'),
+(27, 9, 2, '203', '4_SHARING', 4, 'ACTIVE'),
+
+(28, 10, 2, 'G01', '2_SHARING', 2, 'ACTIVE'),
+(29, 10, 2, 'G02', '3_SHARING', 3, 'ACTIVE'),
+(30, 10, 2, 'G03', '4_SHARING', 4, 'ACTIVE'),
+
+(31, 11, 2, '101', '2_SHARING', 2, 'ACTIVE'),
+(32, 11, 2, '102', '3_SHARING', 3, 'ACTIVE'),
+(33, 11, 2, '103', '4_SHARING', 4, 'ACTIVE'),
+
+(34, 12, 2, '201', '2_SHARING', 2, 'ACTIVE'),
+(35, 12, 2, '202', '3_SHARING', 3, 'ACTIVE'),
+(36, 12, 2, '203', '4_SHARING', 4, 'ACTIVE');
+
+____________________________________
+
+INSERT INTO beds (
+    bed_id, room_id, pg_id, bed_number, bed_status
+)
+OVERRIDING SYSTEM VALUE
+SELECT
+    54 + ROW_NUMBER() OVER (
+        ORDER BY r.room_id, s.bed_no
+    ),
+    r.room_id,
+    r.pg_id,
+    'B' || s.bed_no,
+    CASE
+        WHEN ROW_NUMBER() OVER (
+            ORDER BY r.room_id, s.bed_no
+        ) <= 38
+        THEN 'OCCUPIED'
+        ELSE 'AVAILABLE'
+    END
+FROM rooms r
+CROSS JOIN LATERAL
+    generate_series(1, r.capacity) AS s(bed_no)
+WHERE r.pg_id = 2;
+
+
+
+____________________________________
+
+
+
+INSERT INTO tenants (
+    tenant_id, pg_id, bed_id, tenant_name,
+    email, phone, joining_date, tenant_status
+)
+OVERRIDING SYSTEM VALUE
+SELECT
+    v.tenant_id,
+    2,
+    CASE
+        WHEN v.tenant_id <= 80
+        THEN v.tenant_id + 12
+        ELSE NULL
+    END,
+    v.tenant_name,
+    LOWER(REPLACE(v.tenant_name, ' ', '.'))
+        || '@example.com',
+    '+91-92000' || LPAD(v.tenant_id::TEXT, 5, '0'),
+    v.joining_date,
+    CASE
+        WHEN v.tenant_id <= 80 THEN 'ACTIVE'
+        ELSE 'INACTIVE'
+    END
+FROM (
+    VALUES
+    (43, 'Mithun Raj', DATE '2026-01-04'),
+    (44, 'Shalini Devi', DATE '2026-01-08'),
+    (45, 'Kiran Kumar', DATE '2026-01-12'),
+    (46, 'Reshma Paul', DATE '2026-01-16'),
+    (47, 'Sathish Babu', DATE '2026-01-20'),
+    (48, 'Nivetha R', DATE '2026-01-24'),
+    (49, 'Vimal Anand', DATE '2026-02-02'),
+    (50, 'Abinaya S', DATE '2026-02-06'),
+    (51, 'Dharun Kumar', DATE '2026-02-10'),
+    (52, 'Swetha Mohan', DATE '2026-02-14'),
+    (53, 'Girish Nair', DATE '2026-02-18'),
+    (54, 'Anitha Raj', DATE '2026-02-22'),
+    (55, 'Lokesh B', DATE '2026-03-02'),
+    (56, 'Malarvizhi S', DATE '2026-03-06'),
+    (57, 'Siddharth Rao', DATE '2026-03-10'),
+    (58, 'Revathi Kumar', DATE '2026-03-14'),
+    (59, 'Mohan Das', DATE '2026-03-18'),
+    (60, 'Pavithra Devi', DATE '2026-03-22'),
+    (61, 'Nishanth Raj', DATE '2026-04-02'),
+    (62, 'Geetha Mohan', DATE '2026-04-06'),
+    (63, 'Saravanan P', DATE '2026-04-10'),
+    (64, 'Akshaya Nair', DATE '2026-04-14'),
+    (65, 'Prem Kumar', DATE '2026-04-18'),
+    (66, 'Sangeetha R', DATE '2026-04-22'),
+    (67, 'Vasanth Raj', DATE '2026-05-02'),
+    (68, 'Bhavya Menon', DATE '2026-05-06'),
+    (69, 'Ramesh Babu', DATE '2026-05-10'),
+    (70, 'Sowmika S', DATE '2026-05-14'),
+    (71, 'Naveena Raj', DATE '2026-05-18'),
+    (72, 'Gautham Nair', DATE '2026-05-22'),
+    (73, 'Aparna Devi', DATE '2026-06-02'),
+    (74, 'Dinesh Raj', DATE '2026-06-06'),
+    (75, 'Megha Suresh', DATE '2026-06-10'),
+    (76, 'Pranav Kumar', DATE '2026-06-14'),
+    (77, 'Yamini Raj', DATE '2026-06-18'),
+    (78, 'Sridhar Anand', DATE '2026-06-22'),
+    (79, 'Koushik R', DATE '2026-07-02'),
+    (80, 'Vaishnavi S', DATE '2026-07-06'),
+    (81, 'Harish Menon', DATE '2026-10-26'),
+    (82, 'Tanya Sharma', DATE '2026-10-26'),
+    (83, 'Joel Mathew', DATE '2026-10-26'),
+    (84, 'Dhanya Raj', DATE '2026-10-26')
+) AS v(tenant_id, tenant_name, joining_date);
+
+______________________________________
+
+INSERT INTO payments (
+    payment_id, tenant_id, pg_id, amount,
+    payment_date, billing_month, payment_method,
+    payment_status, transaction_reference
+)
+OVERRIDING SYSTEM VALUE
+SELECT
+    g.tenant_id,
+    g.tenant_id,
+    2,
+    CASE
+        WHEN g.tenant_id % 3 = 0 THEN 10000.00
+        WHEN g.tenant_id % 3 = 1 THEN 9000.00
+        ELSE 9500.00
+    END,
+    CASE
+        WHEN g.tenant_id <= 74
+        THEN TIMESTAMPTZ '2026-10-05 10:00:00+05:30'
+             + (g.tenant_id - 42) * INTERVAL '1 hour'
+        ELSE NULL
+    END,
+    DATE '2026-10-01',
+    CASE WHEN g.tenant_id <= 74 THEN 'UPI' ELSE NULL END,
+    CASE
+        WHEN g.tenant_id <= 74 THEN 'PAID'
+        WHEN g.tenant_id <= 80 THEN 'PENDING'
+        ELSE 'FAILED'
+    END,
+    CASE
+        WHEN g.tenant_id <= 74
+        THEN 'GNP-PAY-' || LPAD(g.tenant_id::TEXT, 4, '0')
+        ELSE NULL
+    END
+FROM GENERATE_SERIES(43, 84) AS g(tenant_id);
+
+
+___________________________________
+
+INSERT INTO bookings (
+    booking_id, tenant_id, bed_id, pg_id,
+    booking_date, expected_check_in,
+    booking_status, advance_amount, transaction_reference
+)
+OVERRIDING SYSTEM VALUE
+VALUES
+(
+    5, 81, 93, 2,
+    TIMESTAMPTZ '2026-10-26 11:00:00+05:30',
+    DATE '2026-11-01', 'CONFIRMED',
+    2000.00, 'GNP-BOOK-0005'
+),
+(
+    6, 82, 94, 2,
+    TIMESTAMPTZ '2026-10-26 11:15:00+05:30',
+    DATE '2026-11-03', 'PENDING',
+    0.00, NULL
+),
+(
+    7, 83, 95, 2,
+    TIMESTAMPTZ '2026-10-26 11:30:00+05:30',
+    DATE '2026-11-05', 'CONFIRMED',
+    1500.00, 'GNP-BOOK-0007'
+),
+(
+    8, 84, 96, 2,
+    TIMESTAMPTZ '2026-10-26 11:45:00+05:30',
+    DATE '2026-11-08', 'PENDING',
+    0.00, NULL
+);
+
+____________________________________
+
+SELECT 'owners' AS table_name, COUNT(*) AS total
+FROM owners WHERE owner_id = 2
+
+UNION ALL
+SELECT 'pgs', COUNT(*)
+FROM pgs WHERE owner_id = 2
+
+UNION ALL
+SELECT 'buildings', COUNT(*)
+FROM buildings WHERE pg_id = 2
+
+UNION ALL
+SELECT 'floors', COUNT(*)
+FROM floors WHERE pg_id = 2
+
+UNION ALL
+SELECT 'rooms', COUNT(*)
+FROM rooms WHERE pg_id = 2
+
+UNION ALL
+SELECT 'beds', COUNT(*)
+FROM beds WHERE pg_id = 2
+
+UNION ALL
+SELECT 'tenants', COUNT(*)
+FROM tenants WHERE pg_id = 2
+
+UNION ALL
+SELECT 'payments', COUNT(*)
+FROM payments WHERE pg_id = 2
+
+UNION ALL
+SELECT 'bookings', COUNT(*)
+FROM bookings WHERE pg_id = 2
+
+ORDER BY table_name;
+
+
+____________________________________
+SELECT
+    COUNT(*) AS total_beds,
+    COUNT(*) FILTER (
+        WHERE bed_status = 'OCCUPIED'
+    ) AS occupied_beds,
+    ROUND(
+        100.0 * COUNT(*) FILTER (
+            WHERE bed_status = 'OCCUPIED'
+        ) / NULLIF(COUNT(*), 0),
+        2
+    ) AS allocation_percentage
+FROM beds
+WHERE pg_id = 2;
+
+
+
+
+______________________________________
+
+SELECT
+    COUNT(*) AS total_tenants,
+    COUNT(*) FILTER (
+        WHERE EXISTS (
+            SELECT 1
+            FROM payments p
+            WHERE p.tenant_id = t.tenant_id
+              AND p.pg_id = t.pg_id
+              AND p.payment_status = 'PAID'
+        )
+    ) AS paid_tenants,
+    ROUND(
+        100.0 * COUNT(*) FILTER (
+            WHERE EXISTS (
+                SELECT 1
+                FROM payments p
+                WHERE p.tenant_id = t.tenant_id
+                  AND p.pg_id = t.pg_id
+                  AND p.payment_status = 'PAID'
+            )
+        ) / NULLIF(COUNT(*), 0),
+        2
+    ) AS paid_percentage
+FROM tenants t
+WHERE t.pg_id = 2;
+
+
+___________________________________
+
+```sql
+BEGIN;
+
+-- 1. OWNER 3
+INSERT INTO owners
+    (owner_id, owner_name, email, phone, password_hash, created_at)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (3, 'Karthik', 'karthik.owner3@example.com',
+     '+91-9000000003', 'REPLACE_WITH_HASH_GENERATED_BY_YOUR_APP',
+     TIMESTAMP '2026-01-15 10:30:00');
+
+
+-- 2. PG
+INSERT INTO pgs (pg_id, pg_name, owner_id)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (3, 'Royal Comfort PG', 3);
+
+
+-- 3. BUILDINGS
+INSERT INTO buildings
+    (building_id, pg_id, building_name, address_line,
+     area, city, state, postal_code)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (5, 3, 'Royal Comfort Residency',
+     '12 Lake View Road', 'KK Nagar',
+     'Madurai', 'Tamil Nadu', '625020'),
+
+    (6, 3, 'Royal Comfort Heights',
+     '45 Green Park Street', 'Thillai Nagar',
+     'Tiruchirappalli', 'Tamil Nadu', '620018');
+
+
+-- 4. FLOORS
+INSERT INTO floors
+    (floor_id, building_id, pg_id, floor_number)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (13, 5, 3, 0),
+    (14, 5, 3, 1),
+    (15, 5, 3, 2),
+    (16, 6, 3, 0),
+    (17, 6, 3, 1),
+    (18, 6, 3, 2);
+
+
+-- 5. ROOMS: 18 ROOMS, WITH 2-, 3- AND 4-SHARING CAPACITIES
+INSERT INTO rooms
+    (room_id, floor_id, pg_id, room_number,
+     room_type, capacity, room_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    36 + ROW_NUMBER() OVER (ORDER BY f.floor_id, r.room_order),
+    f.floor_id,
+    3,
+    r.room_number,
+    r.room_type,
+    r.capacity,
+    'ACTIVE'
+FROM floors f
+CROSS JOIN (
+    VALUES
+        (1, 'G01', '2_SHARING', 2),
+        (2, 'G02', '3_SHARING', 3),
+        (3, 'G03', '4_SHARING', 4)
+) AS r(room_order, room_number, room_type, capacity)
+WHERE f.pg_id = 3;
+
+
+-- 6. BEDS: 54 BEDS, FIRST 38 OCCUPIED
+INSERT INTO beds
+    (bed_id, room_id, pg_id, bed_number, bed_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    108 + ROW_NUMBER() OVER (ORDER BY x.room_id, x.bed_number),
+    x.room_id,
+    3,
+    x.bed_number,
+    CASE
+        WHEN ROW_NUMBER() OVER (ORDER BY x.room_id, x.bed_number) <= 38
+            THEN 'OCCUPIED'
+        ELSE 'AVAILABLE'
+    END
+FROM (
+    SELECT r.room_id, gs.bed_number
+    FROM rooms r
+    CROSS JOIN LATERAL generate_series(1, r.capacity) AS gs(bed_number)
+    WHERE r.pg_id = 3
+) AS x;
+
+
+-- 7. TENANTS: 38 ACTIVE AND 4 INACTIVE/PROSPECTIVE
+WITH tenant_names AS (
+    SELECT *
+    FROM (VALUES
+        (85, 'Vikram Raj'),
+        (86, 'Sanjay Kumar'),
+        (87, 'Praveen Anand'),
+        (88, 'Arun Prakash'),
+        (89, 'Dinesh Babu'),
+        (90, 'Manoj Kumar'),
+        (91, 'Sathish Kumar'),
+        (92, 'Naveen Raj'),
+        (93, 'Ramesh Kumar'),
+        (94, 'Karthik Raj'),
+        (95, 'Ajay Prasad'),
+        (96, 'Bala Murugan'),
+        (97, 'Gokul Krishna'),
+        (98, 'Hari Prasad'),
+        (99, 'Jeevan Kumar'),
+        (100, 'Lokesh Anand'),
+        (101, 'Madhan Raj'),
+        (102, 'Nithin Kumar'),
+        (103, 'Prakash Raj'),
+        (104, 'Raghav Kumar'),
+        (105, 'Saravanan Raj'),
+        (106, 'Tamil Selvan'),
+        (107, 'Udhay Kumar'),
+        (108, 'Varun Prakash'),
+        (109, 'Yogesh Anand'),
+        (110, 'Abinash Kumar'),
+        (111, 'Bharath Raj'),
+        (112, 'Chandru Kumar'),
+        (113, 'Deepak Anand'),
+        (114, 'Elango Raj'),
+        (115, 'Faisal Ahmed'),
+        (116, 'Ganesh Kumar'),
+        (117, 'Harish Raj'),
+        (118, 'Iniyan Kumar'),
+        (119, 'Jagan Prasad'),
+        (120, 'Kavin Raj'),
+        (121, 'Mohan Kumar'),
+        (122, 'Naren Prasad'),
+        (123, 'Rohit Sharma'),
+        (124, 'Suresh Anand'),
+        (125, 'Vijay Kumar'),
+        (126, 'Zahir Ahmed')
+    ) AS t(tenant_id, tenant_name)
+)
+INSERT INTO tenants
+    (tenant_id, pg_id, bed_id, tenant_name, email,
+     phone, joining_date, tenant_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    tenant_id,
+    3,
+    CASE WHEN tenant_id <= 122 THEN tenant_id + 24 ELSE NULL END,
+    tenant_name,
+    LOWER(REPLACE(tenant_name, ' ', '.'))
+        || '.owner3@example.com',
+    '+91-93000' || LPAD(tenant_id::TEXT, 5, '0'),
+    DATE '2026-06-01' + ((tenant_id - 85) * 2),
+    CASE WHEN tenant_id <= 122 THEN 'ACTIVE' ELSE 'INACTIVE' END
+FROM tenant_names;
+
+
+-- 8. PAYMENTS: 32 PAID, 6 PENDING, 4 FAILED
+INSERT INTO payments
+    (payment_id, tenant_id, pg_id, amount, payment_date,
+     billing_month, payment_method, payment_status,
+     transaction_reference)
+OVERRIDING SYSTEM VALUE
+SELECT
+    tenant_id,
+    tenant_id,
+    3,
+    CASE
+        WHEN tenant_id % 3 = 0 THEN 10000.00
+        WHEN tenant_id % 3 = 1 THEN 9000.00
+        ELSE 9500.00
+    END,
+    CASE
+        WHEN tenant_id <= 116
+            THEN DATE '2026-10-05' + ((tenant_id - 85) % 20)
+        ELSE NULL
+    END,
+    DATE '2026-10-01',
+    CASE WHEN tenant_id <= 116 THEN 'UPI' ELSE NULL END,
+    CASE
+        WHEN tenant_id <= 116 THEN 'PAID'
+        WHEN tenant_id <= 122 THEN 'PENDING'
+        ELSE 'FAILED'
+    END,
+    CASE
+        WHEN tenant_id <= 116
+            THEN 'RC3-UPI-' || LPAD(tenant_id::TEXT, 5, '0')
+        ELSE NULL
+    END
+FROM generate_series(85, 126) AS s(tenant_id);
+
+
+-- 9. BOOKINGS FOR FOUR PROSPECTIVE TENANTS
+INSERT INTO bookings
+    (booking_id, tenant_id, bed_id, pg_id, booking_date,
+     expected_check_in, booking_status, advance_amount,
+     transaction_reference)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (9, 123, 147, 3, DATE '2026-10-20',
+     DATE '2026-11-01', 'CONFIRMED', 3000.00,
+     'RC3-BOOK-00009'),
+
+    (10, 124, 148, 3, DATE '2026-10-21',
+     DATE '2026-11-05', 'PENDING', 0.00,
+     NULL),
+
+    (11, 125, 149, 3, DATE '2026-10-22',
+     DATE '2026-11-10', 'CONFIRMED', 2500.00,
+     'RC3-BOOK-00011'),
+
+    (12, 126, 150, 3, DATE '2026-10-23',
+     DATE '2026-11-15', 'PENDING', 0.00,
+     NULL);
+
+
+-- 10. UPDATE ALL IDENTITY SEQUENCES
+SELECT setval(pg_get_serial_sequence('owners', 'owner_id'),
+              (SELECT MAX(owner_id) FROM owners), true);
+
+SELECT setval(pg_get_serial_sequence('pgs', 'pg_id'),
+              (SELECT MAX(pg_id) FROM pgs), true);
+
+SELECT setval(pg_get_serial_sequence('buildings', 'building_id'),
+              (SELECT MAX(building_id) FROM buildings), true);
+
+SELECT setval(pg_get_serial_sequence('floors', 'floor_id'),
+              (SELECT MAX(floor_id) FROM floors), true);
+
+SELECT setval(pg_get_serial_sequence('rooms', 'room_id'),
+              (SELECT MAX(room_id) FROM rooms), true);
+
+SELECT setval(pg_get_serial_sequence('beds', 'bed_id'),
+              (SELECT MAX(bed_id) FROM beds), true);
+
+SELECT setval(pg_get_serial_sequence('tenants', 'tenant_id'),
+              (SELECT MAX(tenant_id) FROM tenants), true);
+
+SELECT setval(pg_get_serial_sequence('payments', 'payment_id'),
+              (SELECT MAX(payment_id) FROM payments), true);
+
+SELECT setval(pg_get_serial_sequence('bookings', 'booking_id'),
+              (SELECT MAX(booking_id) FROM bookings), true);
+
+COMMIT;
+```
+ROLLBACK;
+
+____________________________________
+
+
+```sql
+BEGIN;
+
+-- 1. OWNER 4
+INSERT INTO owners
+    (owner_id, owner_name, email, phone, password_hash, created_at)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (4, 'Deepak', 'deepak.owner4@example.com',
+     '+91-9000000004', 'REPLACE_WITH_HASH_GENERATED_BY_YOUR_APP',
+     TIMESTAMP '2026-02-10 09:30:00');
+
+
+-- 2. PG
+INSERT INTO pgs (pg_id, pg_name, owner_id)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (4, 'Comfort Living PG', 4);
+
+
+-- 3. BUILDINGS
+INSERT INTO buildings
+    (building_id, pg_id, building_name, address_line,
+     area, city, state, postal_code)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (7, 4, 'Comfort Living Residency',
+     '18 Garden Road', 'Anna Nagar',
+     'Chennai', 'Tamil Nadu', '600040'),
+
+    (8, 4, 'Comfort Living Heights',
+     '27 Station Road', 'Gandhipuram',
+     'Coimbatore', 'Tamil Nadu', '641012');
+
+
+-- 4. FLOORS
+INSERT INTO floors
+    (floor_id, building_id, pg_id, floor_number)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (19, 7, 4, 0),
+    (20, 7, 4, 1),
+    (21, 7, 4, 2),
+    (22, 8, 4, 0),
+    (23, 8, 4, 1),
+    (24, 8, 4, 2);
+
+
+-- 5. ROOMS: 18 ROOMS
+INSERT INTO rooms
+    (room_id, floor_id, pg_id, room_number,
+     room_type, capacity, room_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    54 + ROW_NUMBER() OVER (ORDER BY f.floor_id, r.room_order),
+    f.floor_id,
+    4,
+    r.room_number,
+    r.room_type,
+    r.capacity,
+    'ACTIVE'
+FROM floors f
+CROSS JOIN (
+    VALUES
+        (1, 'G01', '2_SHARING', 2),
+        (2, 'G02', '3_SHARING', 3),
+        (3, 'G03', '4_SHARING', 4)
+) AS r(room_order, room_number, room_type, capacity)
+WHERE f.pg_id = 4;
+
+
+-- 6. BEDS: 54 BEDS
+-- First 38 occupied; remaining 16 available.
+INSERT INTO beds
+    (bed_id, room_id, pg_id, bed_number, bed_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    162 + ROW_NUMBER() OVER (ORDER BY x.room_id, x.bed_number),
+    x.room_id,
+    4,
+    x.bed_number,
+    CASE
+        WHEN ROW_NUMBER() OVER (ORDER BY x.room_id, x.bed_number) <= 38
+            THEN 'OCCUPIED'
+        ELSE 'AVAILABLE'
+    END
+FROM (
+    SELECT r.room_id, gs.bed_number
+    FROM rooms r
+    CROSS JOIN LATERAL generate_series(1, r.capacity) AS gs(bed_number)
+    WHERE r.pg_id = 4
+) AS x;
+
+
+-- 7. TENANTS: 38 ACTIVE, 4 INACTIVE
+WITH tenant_names AS (
+    SELECT *
+    FROM (VALUES
+        (127, 'Adithya Kumar'),
+        (128, 'Bharath Kumar'),
+        (129, 'Charan Raj'),
+        (130, 'Dhanush Kumar'),
+        (131, 'Ezhil Arasan'),
+        (132, 'Farooq Ahmed'),
+        (133, 'Girish Anand'),
+        (134, 'Harish Kumar'),
+        (135, 'Indrajith Raj'),
+        (136, 'Jeeva Prakash'),
+        (137, 'Kishore Kumar'),
+        (138, 'Loganathan Raj'),
+        (139, 'Muralidharan'),
+        (140, 'Nandakumar Raj'),
+        (141, 'Om Prakash'),
+        (142, 'Pranav Kumar'),
+        (143, 'Rajesh Anand'),
+        (144, 'Sakthivel Raj'),
+        (145, 'Tharun Kumar'),
+        (146, 'Umesh Anand'),
+        (147, 'Vasanth Kumar'),
+        (148, 'Yuvan Raj'),
+        (149, 'Abdul Rahman'),
+        (150, 'Balaji Prasad'),
+        (151, 'Chandran Kumar'),
+        (152, 'Deva Anand'),
+        (153, 'Gautham Raj'),
+        (154, 'Immanuel Raj'),
+        (155, 'Jothi Prakash'),
+        (156, 'Kamal Hassan'),
+        (157, 'Mithun Raj'),
+        (158, 'Naveen Prakash'),
+        (159, 'Pradeep Kumar'),
+        (160, 'Ranjith Anand'),
+        (161, 'Sandeep Raj'),
+        (162, 'Senthil Kumar'),
+        (163, 'Vignesh Anand'),
+        (164, 'Yashwanth Raj'),
+        (165, 'Akash Sharma'),
+        (166, 'Kiran Kumar'),
+        (167, 'Rohit Anand'),
+        (168, 'Suresh Babu')
+    ) AS t(tenant_id, tenant_name)
+)
+INSERT INTO tenants
+    (tenant_id, pg_id, bed_id, tenant_name, email,
+     phone, joining_date, tenant_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    tenant_id,
+    4,
+    CASE
+        WHEN tenant_id <= 164 THEN tenant_id + 36
+        ELSE NULL
+    END,
+    tenant_name,
+    LOWER(REPLACE(tenant_name, ' ', '.'))
+        || '.owner4@example.com',
+    '+91-94000' || LPAD(tenant_id::TEXT, 5, '0'),
+    DATE '2026-06-01' + ((tenant_id - 127) * 2),
+    CASE
+        WHEN tenant_id <= 164 THEN 'ACTIVE'
+        ELSE 'INACTIVE'
+    END
+FROM tenant_names;
+
+
+-- 8. PAYMENTS: 32 PAID, 6 PENDING, 4 FAILED
+INSERT INTO payments
+    (payment_id, tenant_id, pg_id, amount, payment_date,
+     billing_month, payment_method, payment_status,
+     transaction_reference)
+OVERRIDING SYSTEM VALUE
+SELECT
+    tenant_id,
+    tenant_id,
+    4,
+    CASE
+        WHEN tenant_id % 3 = 0 THEN 10000.00
+        WHEN tenant_id % 3 = 1 THEN 9000.00
+        ELSE 9500.00
+    END,
+    CASE
+        WHEN tenant_id <= 158
+            THEN DATE '2026-10-05' + ((tenant_id - 127) % 20)
+        ELSE NULL
+    END,
+    DATE '2026-10-01',
+    CASE
+        WHEN tenant_id <= 158 THEN 'UPI'
+        ELSE NULL
+    END,
+    CASE
+        WHEN tenant_id <= 158 THEN 'PAID'
+        WHEN tenant_id <= 164 THEN 'PENDING'
+        ELSE 'FAILED'
+    END,
+    CASE
+        WHEN tenant_id <= 158
+            THEN 'CL4-UPI-' || LPAD(tenant_id::TEXT, 5, '0')
+        ELSE NULL
+    END
+FROM generate_series(127, 168) AS s(tenant_id);
+
+
+-- 9. BOOKINGS FOR FOUR PROSPECTIVE TENANTS
+INSERT INTO bookings
+    (booking_id, tenant_id, bed_id, pg_id, booking_date,
+     expected_check_in, booking_status, advance_amount,
+     transaction_reference)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (13, 165, 201, 4, DATE '2026-10-20',
+     DATE '2026-11-01', 'CONFIRMED', 3000.00,
+     'CL4-BOOK-00013'),
+
+    (14, 166, 202, 4, DATE '2026-10-21',
+     DATE '2026-11-05', 'PENDING', 0.00,
+     NULL),
+
+    (15, 167, 203, 4, DATE '2026-10-22',
+     DATE '2026-11-10', 'CONFIRMED', 2500.00,
+     'CL4-BOOK-00015'),
+
+    (16, 168, 204, 4, DATE '2026-10-23',
+     DATE '2026-11-15', 'PENDING', 0.00,
+     NULL);
+
+
+-- 10. SYNCHRONIZE IDENTITY SEQUENCES
+SELECT setval(pg_get_serial_sequence('owners', 'owner_id'),
+              (SELECT MAX(owner_id) FROM owners), true);
+
+SELECT setval(pg_get_serial_sequence('pgs', 'pg_id'),
+              (SELECT MAX(pg_id) FROM pgs), true);
+
+SELECT setval(pg_get_serial_sequence('buildings', 'building_id'),
+              (SELECT MAX(building_id) FROM buildings), true);
+
+SELECT setval(pg_get_serial_sequence('floors', 'floor_id'),
+              (SELECT MAX(floor_id) FROM floors), true);
+
+SELECT setval(pg_get_serial_sequence('rooms', 'room_id'),
+              (SELECT MAX(room_id) FROM rooms), true);
+
+SELECT setval(pg_get_serial_sequence('beds', 'bed_id'),
+              (SELECT MAX(bed_id) FROM beds), true);
+
+SELECT setval(pg_get_serial_sequence('tenants', 'tenant_id'),
+              (SELECT MAX(tenant_id) FROM tenants), true);
+
+SELECT setval(pg_get_serial_sequence('payments', 'payment_id'),
+              (SELECT MAX(payment_id) FROM payments), true);
+
+SELECT setval(pg_get_serial_sequence('bookings', 'booking_id'),
+              (SELECT MAX(booking_id) FROM bookings), true);
+
+COMMIT;
+```
+
+
+select * from pgs;
+____________________________________
+
+```sql
+BEGIN;
+
+-- 1. OWNER 2
+INSERT INTO owners
+    (owner_id, owner_name, email, phone, password_hash, created_at)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (2, 'Priya', 'priya.owner2@example.com',
+     '+91-9000000002', 'REPLACE_WITH_HASH_GENERATED_BY_YOUR_APP',
+     TIMESTAMP '2026-01-20 10:00:00');
+
+
+-- 2. PG
+INSERT INTO pgs (pg_id, pg_name, owner_id)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (2, 'Green Nest PG', 2);
+
+
+-- 3. BUILDINGS
+INSERT INTO buildings
+    (building_id, pg_id, building_name, address_line,
+     area, city, state, postal_code)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (3, 2, 'Green Nest Residency',
+     '24 Lake Road', 'Saibaba Colony',
+     'Coimbatore', 'Tamil Nadu', '641011'),
+
+    (4, 2, 'Green Nest Gardens',
+     '16 Park Avenue', 'Saravanampatti',
+     'Coimbatore', 'Tamil Nadu', '641035');
+
+
+-- 4. FLOORS
+INSERT INTO floors
+    (floor_id, building_id, pg_id, floor_number)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (7, 3, 2, 0),
+    (8, 3, 2, 1),
+    (9, 3, 2, 2),
+    (10, 4, 2, 0),
+    (11, 4, 2, 1),
+    (12, 4, 2, 2);
+
+
+-- 5. ROOMS: 18 ROOMS
+INSERT INTO rooms
+    (room_id, floor_id, pg_id, room_number,
+     room_type, capacity, room_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    18 + ROW_NUMBER() OVER (ORDER BY f.floor_id, r.room_order),
+    f.floor_id,
+    2,
+    r.room_number,
+    r.room_type,
+    r.capacity,
+    'ACTIVE'
+FROM floors f
+CROSS JOIN (
+    VALUES
+        (1, 'G01', '2_SHARING', 2),
+        (2, 'G02', '3_SHARING', 3),
+        (3, 'G03', '4_SHARING', 4)
+) AS r(room_order, room_number, room_type, capacity)
+WHERE f.pg_id = 2;
+
+
+-- 6. BEDS: 54 BEDS
+-- First 38 occupied; remaining 16 available.
+INSERT INTO beds
+    (bed_id, room_id, pg_id, bed_number, bed_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    54 + ROW_NUMBER() OVER (ORDER BY x.room_id, x.bed_number),
+    x.room_id,
+    2,
+    x.bed_number,
+    CASE
+        WHEN ROW_NUMBER() OVER (ORDER BY x.room_id, x.bed_number) <= 38
+            THEN 'OCCUPIED'
+        ELSE 'AVAILABLE'
+    END
+FROM (
+    SELECT r.room_id, gs.bed_number
+    FROM rooms r
+    CROSS JOIN LATERAL generate_series(1, r.capacity) AS gs(bed_number)
+    WHERE r.pg_id = 2
+) AS x;
+
+
+-- 7. TENANTS: 38 ACTIVE, 4 INACTIVE
+WITH tenant_names AS (
+    SELECT *
+    FROM (VALUES
+        (43, 'Anand Kumar'),
+        (44, 'Balaji Raj'),
+        (45, 'Chandru Anand'),
+        (46, 'Dinesh Kumar'),
+        (47, 'Elango Raj'),
+        (48, 'Feroz Ahmed'),
+        (49, 'Gokul Raj'),
+        (50, 'Hari Kumar'),
+        (51, 'Inba Sekar'),
+        (52, 'Jeevan Raj'),
+        (53, 'Kavin Kumar'),
+        (54, 'Lokesh Raj'),
+        (55, 'Mohan Kumar'),
+        (56, 'Naveen Raj'),
+        (57, 'Praveen Kumar'),
+        (58, 'Raghu Anand'),
+        (59, 'Sanjay Raj'),
+        (60, 'Thiru Kumar'),
+        (61, 'Udhay Raj'),
+        (62, 'Vijay Anand'),
+        (63, 'Yogesh Kumar'),
+        (64, 'Aravind Raj'),
+        (65, 'Bharath Kumar'),
+        (66, 'Deepan Raj'),
+        (67, 'Gautham Kumar'),
+        (68, 'Imran Ahmed'),
+        (69, 'Jagan Raj'),
+        (70, 'Karthik Anand'),
+        (71, 'Manikandan Raj'),
+        (72, 'Nithish Kumar'),
+        (73, 'Prakash Anand'),
+        (74, 'Ramesh Raj'),
+        (75, 'Sathish Kumar'),
+        (76, 'Tamil Arasan'),
+        (77, 'Vasanth Raj'),
+        (78, 'Yuvan Kumar'),
+        (79, 'Abdul Rahim'),
+        (80, 'Sarath Kumar'),
+        (81, 'Ajith Raj'),
+        (82, 'Kiran Anand'),
+        (83, 'Rohit Kumar'),
+        (84, 'Suresh Raj')
+    ) AS t(tenant_id, tenant_name)
+)
+INSERT INTO tenants
+    (tenant_id, pg_id, bed_id, tenant_name, email,
+     phone, joining_date, tenant_status)
+OVERRIDING SYSTEM VALUE
+SELECT
+    tenant_id,
+    2,
+    CASE
+        WHEN tenant_id <= 80 THEN tenant_id + 12
+        ELSE NULL
+    END,
+    tenant_name,
+    LOWER(REPLACE(tenant_name, ' ', '.'))
+        || '.owner2@example.com',
+    '+91-92000' || LPAD(tenant_id::TEXT, 5, '0'),
+    DATE '2026-05-01' + ((tenant_id - 43) * 2),
+    CASE
+        WHEN tenant_id <= 80 THEN 'ACTIVE'
+        ELSE 'INACTIVE'
+    END
+FROM tenant_names;
+
+
+-- 8. PAYMENTS: 32 PAID, 6 PENDING, 4 FAILED
+INSERT INTO payments
+    (payment_id, tenant_id, pg_id, amount, payment_date,
+     billing_month, payment_method, payment_status,
+     transaction_reference)
+OVERRIDING SYSTEM VALUE
+SELECT
+    tenant_id,
+    tenant_id,
+    2,
+    CASE
+        WHEN tenant_id % 3 = 0 THEN 10000.00
+        WHEN tenant_id % 3 = 1 THEN 9000.00
+        ELSE 9500.00
+    END,
+    CASE
+        WHEN tenant_id <= 74
+            THEN DATE '2026-10-05' + ((tenant_id - 43) % 20)
+        ELSE NULL
+    END,
+    DATE '2026-10-01',
+    CASE WHEN tenant_id <= 74 THEN 'UPI' ELSE NULL END,
+    CASE
+        WHEN tenant_id <= 74 THEN 'PAID'
+        WHEN tenant_id <= 80 THEN 'PENDING'
+        ELSE 'FAILED'
+    END,
+    CASE
+        WHEN tenant_id <= 74
+            THEN 'GN2-UPI-' || LPAD(tenant_id::TEXT, 5, '0')
+        ELSE NULL
+    END
+FROM generate_series(43, 84) AS s(tenant_id);
+
+
+-- 9. BOOKINGS FOR FOUR PROSPECTIVE TENANTS
+INSERT INTO bookings
+    (booking_id, tenant_id, bed_id, pg_id, booking_date,
+     expected_check_in, booking_status, advance_amount,
+     transaction_reference)
+OVERRIDING SYSTEM VALUE
+VALUES
+    (5, 81, 93, 2, DATE '2026-10-20',
+     DATE '2026-11-01', 'CONFIRMED', 3000.00,
+     'GN2-BOOK-00005'),
+
+    (6, 82, 94, 2, DATE '2026-10-21',
+     DATE '2026-11-05', 'PENDING', 0.00,
+     NULL),
+
+    (7, 83, 95, 2, DATE '2026-10-22',
+     DATE '2026-11-10', 'CONFIRMED', 2500.00,
+     'GN2-BOOK-00007'),
+
+    (8, 84, 96, 2, DATE '2026-10-23',
+     DATE '2026-11-15', 'PENDING', 0.00,
+     NULL);
+
+
+-- 10. SYNCHRONIZE IDENTITY SEQUENCES
+SELECT setval(pg_get_serial_sequence('owners', 'owner_id'),
+              (SELECT MAX(owner_id) FROM owners), true);
+
+SELECT setval(pg_get_serial_sequence('pgs', 'pg_id'),
+              (SELECT MAX(pg_id) FROM pgs), true);
+
+SELECT setval(pg_get_serial_sequence('buildings', 'building_id'),
+              (SELECT MAX(building_id) FROM buildings), true);
+
+SELECT setval(pg_get_serial_sequence('floors', 'floor_id'),
+              (SELECT MAX(floor_id) FROM floors), true);
+
+SELECT setval(pg_get_serial_sequence('rooms', 'room_id'),
+              (SELECT MAX(room_id) FROM rooms), true);
+
+SELECT setval(pg_get_serial_sequence('beds', 'bed_id'),
+              (SELECT MAX(bed_id) FROM beds), true);
+
+SELECT setval(pg_get_serial_sequence('tenants', 'tenant_id'),
+              (SELECT MAX(tenant_id) FROM tenants), true);
+
+SELECT setval(pg_get_serial_sequence('payments', 'payment_id'),
+              (SELECT MAX(payment_id) FROM payments), true);
+
+SELECT setval(pg_get_serial_sequence('bookings', 'booking_id'),
+              (SELECT MAX(booking_id) FROM bookings), true);
+
+COMMIT;
+```
+
+
+
+
+______________________________________
+
+
+
+
+___________________________________
+
+
+
+
+____________________________________
+
+
+
+
+____________________________________
+
+
+
+
+
+______________________________________
+
+
+
+
+___________________________________
+
+
+
+____________________________________
+
+
+
+
+____________________________________
+
+
+
+
+
+______________________________________
+
+
+
+
+___________________________________
+
+
+
+____________________________________
+
+
+
+
+____________________________________
+
+
+
+
+
+______________________________________
+
+
+
+
+___________________________________
+
+
+
+____________________________________
+
+
+
+
+____________________________________
+
+
+
+
+
+______________________________________
+
+
+
+
+
+___________________________________
+
+
+
+____________________________________
+
+
+
+
+____________________________________
+
+
+
+
+
+______________________________________

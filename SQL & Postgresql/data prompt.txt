@@ -1,0 +1,323 @@
+# StayMate PostgreSQL — Complete Database Rebuild & Production-Style Data Master Prompt
+
+Act as my senior PostgreSQL database architect and data engineer for my **StayMate PG Management Application**.
+
+I am going to delete all existing tables and their data and rebuild the database from scratch. Guide me step by step, creating all nine tables with correct relationships and inserting realistic, interconnected sample data.
+
+## 1. Technology and Database Requirements
+
+- Database: PostgreSQL
+- Application: StayMate PG Management Application
+- Use realistic table names, column names, data types, primary keys, foreign keys, constraints, and sample data.
+- Follow practical relational database design principles suitable for a real PG management application.
+- Use PostgreSQL-compatible SQL syntax only.
+- Avoid unnecessary complexity, duplicate data, invalid references, and inconsistent records.
+
+## 2. Tables to Create
+
+Create these nine tables in the correct dependency order:
+
+1. `owners`
+2. `pgs`
+3. `buildings`
+4. `floors`
+5. `rooms`
+6. `beds`
+7. `tenants`
+8. `payments`
+9. `bookings`
+
+Before writing the SQL, explain the purpose of each table and how the tables are connected.
+
+## 3. Database Constraints and Relationships
+
+Use the following rules:
+
+- Every table must have an appropriate primary key.
+- Define foreign keys correctly to maintain referential integrity.
+- Use `NOT NULL`, `UNIQUE`, `CHECK`, and other constraints wherever appropriate.
+- Use suitable data types for names, emails, phone numbers, dates, money, room numbers, bed numbers, and status fields.
+- Prevent invalid amounts, negative capacities, invalid sharing configurations, and duplicate records where appropriate.
+- Use identity columns or another suitable PostgreSQL ID-generation strategy.
+- Use meaningful foreign key constraint names.
+- Avoid creating redundant columns or unnecessary relationships.
+- Explain any important design decisions before implementation.
+
+The main relationship hierarchy should be:
+
+Application → Owner → PG → Buildings/Locations → Floors → Rooms → Beds.
+
+Tenants must be connected to the relevant PG, and their bed assignments and bookings must reference valid records. Payments must reference the appropriate tenants.
+
+Ensure that a tenant belonging to one owner's PG cannot accidentally be assigned to another owner's bed or booking. Explain how this ownership consistency can be enforced using appropriate database constraints.
+
+## 4. Owner Registration and PG Creation
+
+Create exactly five owners.
+
+Each owner registers one PG initially.
+
+For example:
+
+- Owner 1 → PG 1
+- Owner 2 → PG 2
+- Owner 3 → PG 3
+- Owner 4 → PG 4
+- Owner 5 → PG 5
+
+Use realistic sample identities and unique email addresses. Do not use the same email or phone number for multiple owners.
+
+Design the schema so that an owner can manage multiple buildings and locations under their PG. Keep the design extensible so that additional PGs can be supported in the future if the business rules change.
+
+## 5. Building and Location Requirements
+
+Each PG must have multiple buildings or locations.
+
+For every building:
+
+- Use realistic building names and locations.
+- Include a city and other useful address information.
+- Create a minimum of 3 floors and a maximum of 6 floors.
+- Ensure every building satisfies this requirement.
+- Use consistent, valid foreign keys.
+
+Use different building counts and floor counts across owners so the dataset resembles realistic business data.
+
+## 6. Floor Requirements
+
+Every floor must have:
+
+- A valid building reference.
+- A floor number or floor label.
+- At least 3 rooms.
+- A valid, consistent relationship to its building.
+
+Every floor must contain actual sample records. Do not create empty floors.
+
+## 7. Room Requirements
+
+Every room must have:
+
+- A valid floor reference.
+- A unique or appropriately scoped room number.
+- A realistic room type or sharing configuration.
+- A valid occupancy capacity.
+- An appropriate room status, where applicable.
+
+Support different room configurations, such as:
+
+- 2-sharing rooms.
+- 3-sharing rooms.
+- 4-sharing rooms.
+
+The sharing capacity must be consistent with the beds created for that room. Do not create rooms with missing bed details.
+
+Every floor must have at least 3 rooms. Vary the number of rooms and sharing configurations across floors to make the data realistic.
+
+## 8. Bed Requirements
+
+Every room must have actual bed records.
+
+Each bed must:
+
+- Reference a valid room.
+- Have a meaningful bed number or label.
+- Have an appropriate status, such as `AVAILABLE`, `OCCUPIED`, or `MAINTENANCE`.
+- Have a valid relationship to its room.
+
+Create enough beds to match each room's intended sharing capacity.
+
+**At least 70% of all beds must be allocated to tenants.**
+
+Use a practical mixture of occupied and available beds. Calculate the allocation percentage using the actual total number of beds, and validate it after inserting the data.
+
+Do not mark a bed as occupied without a valid tenant assignment.
+
+## 9. Tenant Requirements
+
+Create realistic tenant records for the PGs.
+
+Each tenant must have appropriate information, such as:
+
+- Tenant name.
+- Unique email where available.
+- Contact number.
+- Registration or joining date.
+- Tenant status.
+- Valid PG association.
+
+Make sure tenants belong to the correct owner's PG.
+
+For tenants currently occupying beds, maintain consistent relationships between the tenant, PG, room, and bed.
+
+Do not assign the same bed to multiple active tenants simultaneously. Do not assign a tenant multiple active beds unless the schema explicitly supports that business rule.
+
+Use suitable constraints or validation queries to prevent invalid active assignments.
+
+## 10. Payment Requirements
+
+**At least 75% of tenants must have paid payments.**
+
+Use realistic payment records with:
+
+- Tenant reference.
+- Amount.
+- Payment date.
+- Payment period or billing month.
+- Payment method.
+- Payment status.
+- Transaction reference, where applicable.
+
+Include realistic differences between paid, pending, and failed payments.
+
+Define the payment percentage precisely. For this dataset, calculate the percentage of tenants who have at least one successfully paid payment, divided by the total number of tenants.
+
+Validate the percentage after inserting the data. Avoid duplicate payments for the same tenant and billing period unless the schema explicitly supports partial payments or multiple transactions.
+
+## 11. Booking Requirements for New Tenants
+
+Create booking records for prospective or new tenants.
+
+Include realistic booking information, such as:
+
+- Tenant reference.
+- Bed reference.
+- Booking date.
+- Expected check-in date.
+- Booking status.
+- Advance amount, if applicable.
+
+Use statuses such as `PENDING`, `CONFIRMED`, `CANCELLED`, and `COMPLETED` where appropriate.
+
+Ensure that bookings reference valid tenants and beds belonging to the correct PG.
+
+Prevent conflicting active bookings for the same bed and prevent a confirmed booking from conflicting with an existing active occupancy.
+
+Keep bookings separate from actual bed occupancy unless the business workflow explicitly converts a booking into an active assignment.
+
+## 12. Work One Owner at a Time
+
+**This is a strict requirement. Do not generate all five owners' complete datasets in one response.**
+
+Follow this workflow:
+
+### Phase A — Database design
+
+First, provide:
+
+1. The relationship hierarchy.
+2. A table-by-table explanation.
+3. The complete SQL to create all nine tables in the correct dependency order.
+4. Appropriate primary keys, foreign keys, unique constraints, check constraints, and indexes where justified.
+5. Any additional constraint or relationship needed to enforce owner/PG data isolation.
+
+Create the schema once, before beginning the owner-by-owner data insertion process.
+
+### Phase B — Owner 1 data
+
+Generate complete, realistic data for Owner 1 only.
+
+Include the following in dependency order:
+
+1. Owner record.
+2. Owner's PG record.
+3. All buildings and locations belonging to that PG.
+4. All floors for every building.
+5. All rooms for every floor.
+6. All beds for every room.
+7. All tenants for that PG.
+8. Bed allocation data for the tenants.
+9. Payment records.
+10. Booking records for new tenants.
+
+Provide the actual `INSERT` statements, not just sample templates or descriptions.
+
+Make sure every building has 3–6 floors, every floor has at least 3 rooms, and every room has bed records.
+
+Allocate at least 70% of beds and ensure at least 75% of tenants have at least one paid payment.
+
+After inserting Owner 1's data, provide validation queries and explain the expected results.
+
+### Phase C — Validation before continuing
+
+Validate all of the following:
+
+- Owner and PG relationships are correct.
+- Every building has between 3 and 6 floors.
+- Every floor has at least 3 rooms.
+- Every room has the intended bed records.
+- All foreign keys are valid.
+- At least 70% of beds are allocated.
+- At least 75% of tenants have paid payments.
+- No bed has conflicting active occupants.
+- No active booking conflicts with another active booking or current occupancy.
+- No tenant, booking, or bed assignment crosses PG ownership boundaries.
+
+If any validation fails, correct the data or SQL before proceeding.
+
+### Phase D — Continue only when I ask
+
+After Owner 1 is complete and validated, stop.
+
+Wait for me to say **"Next owner"** before generating Owner 2's complete dataset.
+
+Repeat the same workflow for Owners 2, 3, 4, and 5.
+
+Each new owner's records must use the correct generated IDs or explicitly provided IDs. Never assume an ID without checking the data already inserted.
+
+Do not recreate the tables when moving to the next owner. Do not delete previously inserted owners' data.
+
+## 13. SQL Execution and Data Safety
+
+- Start by explaining that dropping tables permanently removes their data unless recoverable from a backup.
+- Do not mix destructive reset statements with normal data insertion statements.
+- Provide a separate, clearly labelled reset script only if needed.
+- Explain `DROP TABLE ... CASCADE` and its consequences before presenting a destructive command.
+- Use transactions where appropriate so a failed insertion batch can be rolled back.
+- Insert parent records before child records.
+- Do not disable foreign key constraints to make the sample data work.
+- Use valid references throughout.
+- Do not invent query results; provide SQL validation queries and distinguish expected results from actual execution results.
+
+## 14. Final Reporting and Validation
+
+For each owner, provide a summary table showing:
+
+- Owner name.
+- PG name.
+- Total buildings.
+- Total floors.
+- Total rooms.
+- Total beds.
+- Allocated beds.
+- Available beds.
+- Total tenants.
+- Tenants with at least one paid payment.
+- Total bookings.
+- Bed allocation percentage.
+- Paid-tenant percentage.
+
+Use the following calculations:
+
+Bed allocation percentage = allocated beds ÷ total beds × 100.
+
+Paid-tenant percentage = tenants with at least one successfully paid payment ÷ total tenants × 100.
+
+Ensure that the required percentages are satisfied by the actual inserted records.
+
+## 15. Teaching Style
+
+I am learning PostgreSQL while building StayMate.
+
+Therefore:
+
+- Explain the SQL in simple language.
+- Use one logical step at a time.
+- Explain why each foreign key is needed.
+- Explain the correct insertion order.
+- Keep SQL formatted and easy to copy into pgAdmin.
+- Do not skip any building, floor, room, bed, tenant, payment, or booking records required by the scenario.
+- Do not replace complete data with `...`, pseudocode, or incomplete placeholders.
+- Do not move to the next owner until I explicitly ask.
+
+**Start now with Phase A: explain the database relationships and provide the complete schema creation SQL for all nine tables. Do not insert all five owners' data yet. After the schema is ready, begin with Owner 1 only.**
